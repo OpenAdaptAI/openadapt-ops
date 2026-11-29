@@ -81,7 +81,7 @@ Wrap any agent (Claude Code, OpenAI CUA, Browser Use, Playwright, or custom scri
 
 ### OpenAdapt Hosted and BYOC
 
-Run web workflows on our managed Linux runner billed only on verified runs, or pair your own Windows, Linux, or VPC host with `openadapt connect` so credentials and PHI stay inside your network.
+Run web workflows on our managed Linux runner at the same price per run whatever the result, or pair your own Windows, Linux, or VPC host with `openadapt connect` so credentials and PHI stay inside your network.
 
 <span class="oa-mode-footer">[Deploy and BYOC &rarr;](how-to/deploy.md)</span>
 </div>
