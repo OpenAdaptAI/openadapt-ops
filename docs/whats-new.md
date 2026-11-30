@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-11-30 20:16 UTC*
+> *Last updated: 2026-11-30 22:14 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -15,12 +15,15 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(transducer): do not promote intermediate commits to VERIFIED on step-cap timeout](https://github.com/OpenAdaptAI/OpenAdapt/pull/2797) (#2797), merged 2026-11-30
 - [fix(wrap): trust wrap receipts only through a pinned key](https://github.com/OpenAdaptAI/OpenAdapt/pull/2783) (#2783), merged 2026-11-30
 - [build: make openadapt-kernel an optional, capped alpha extra; run its suite in ci](https://github.com/OpenAdaptAI/OpenAdapt/pull/2782) (#2782), merged 2026-11-30
-- [fix(kernel): autopilot requires a signed VERIFIED_AUTOPILOT pack](https://github.com/OpenAdaptAI/OpenAdapt/pull/2779) (#2779), merged 2026-11-30
 
 ### Merged, not released yet
 
+- [chore: add funding.json manifest for open-source funders](https://github.com/OpenAdaptAI/OpenAdapt/pull/2829) (#2829), merged 2026-11-30
+- [docs(audit): refresh the realism audit's status column](https://github.com/OpenAdaptAI/OpenAdapt/pull/2814) (#2814), merged 2026-11-30
+- [refactor(flow): register each command from its docs/commands group module](https://github.com/OpenAdaptAI/OpenAdapt/pull/2806) (#2806), merged 2026-11-30, openadapt-flow
 - [fix(desktop): remove the PHI mode switch that nothing read](https://github.com/OpenAdaptAI/OpenAdapt/pull/2803) (#2803), merged 2026-11-30
 - [docs(benchmarks): generate README results block from the public ledgers](https://github.com/OpenAdaptAI/OpenAdapt/pull/2802) (#2802), merged 2026-11-30
+- [fix(desktop): send engine events only to clients that sent the session token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2801) (#2801), merged 2026-11-30
 - [fix(flow): approve Windows grid windows, and bind native fault receipts to what the detector reads](https://github.com/OpenAdaptAI/OpenAdapt/pull/2795) (#2795), merged 2026-11-30, openadapt-flow
 - [feat(flow): match icon-only targets across a light/dark theme change](https://github.com/OpenAdaptAI/OpenAdapt/pull/2790) (#2790), merged 2026-11-30, openadapt-flow
 - [fix(win_agent): recheck the bound scope around each source read, not each getter](https://github.com/OpenAdaptAI/OpenAdapt/pull/2788) (#2788), merged 2026-11-30, openadapt-flow
@@ -29,9 +32,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(flow): readiness import reads minimized network captures](https://github.com/OpenAdaptAI/OpenAdapt/pull/2785) (#2785), merged 2026-11-30, openadapt-flow
 - [fix(verify): one strict evidence matcher and an adversarial corpus](https://github.com/OpenAdaptAI/OpenAdapt/pull/2784) (#2784), merged 2026-11-30, openadapt-types
 - [ci: required review-verdict check that reads the newest Grok/Codex review](https://github.com/OpenAdaptAI/OpenAdapt/pull/2781) (#2781), merged 2026-11-30, openadapt-flow
-- [fix(desktop): ask before a connect link pairs this computer](https://github.com/OpenAdaptAI/OpenAdapt/pull/2780) (#2780), merged 2026-11-30, openadapt-flow
-- [fix(flow): pixel commit observer reads only new text in the changed region](https://github.com/OpenAdaptAI/OpenAdapt/pull/2778) (#2778), merged 2026-11-30, openadapt-flow
-- [fix(flow): refuse an exposed Windows agent bind without a token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2777) (#2777), merged 2026-11-30, openadapt-flow
 
 ## openadapt-evals
 
