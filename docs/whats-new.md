@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-11-30 05:27 UTC*
+> *Last updated: 2026-11-30 08:17 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -9,8 +9,14 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 ### Merged, not released yet
 
+- [fix(flow): keep the strict UIA census inside the client timeout; fix the approval e2e](https://github.com/OpenAdaptAI/OpenAdapt/pull/2787) (#2787), merged 2026-11-30, openadapt-flow
+- [fix(flow): identity gate refuses lookalike values before a guarded write](https://github.com/OpenAdaptAI/OpenAdapt/pull/2786) (#2786), merged 2026-11-30, openadapt-flow
 - [fix(wrap): trust wrap receipts only through a pinned key](https://github.com/OpenAdaptAI/OpenAdapt/pull/2783) (#2783), merged 2026-11-30
+- [build: make openadapt-kernel an optional, capped alpha extra; run its suite in ci](https://github.com/OpenAdaptAI/OpenAdapt/pull/2782) (#2782), merged 2026-11-30
+- [ci: required review-verdict check that reads the newest Grok/Codex review](https://github.com/OpenAdaptAI/OpenAdapt/pull/2781) (#2781), merged 2026-11-30, openadapt-flow
 - [fix(kernel): autopilot requires a signed VERIFIED_AUTOPILOT pack](https://github.com/OpenAdaptAI/OpenAdapt/pull/2779) (#2779), merged 2026-11-30
+- [fix(flow): refuse an exposed Windows agent bind without a token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2777) (#2777), merged 2026-11-30, openadapt-flow
+- [fix(transducer): route re-prompts through the gates and stop four false VERIFIED paths](https://github.com/OpenAdaptAI/OpenAdapt/pull/2776) (#2776), merged 2026-11-30
 - [feat(transducer): add MonotoneFactLedger, FormCommitLatch, step-cap grace audit, and CLI quiet mode](https://github.com/OpenAdaptAI/OpenAdapt/pull/2774) (#2774), merged 2026-11-29
 - [feat(transducer): add prompt deliverable checker, passive wire receipts, and read-only OS stat probes](https://github.com/OpenAdaptAI/OpenAdapt/pull/2773) (#2773), merged 2026-11-29
 - [feat(flow): add synthetic ophthalmology VDI/canvas pre-flight harness](https://github.com/OpenAdaptAI/OpenAdapt/pull/2772) (#2772), merged 2026-11-29, openadapt-flow
@@ -23,12 +29,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(flow): close Grok's #2751 and #2753 blockers (hover edge, frame settle, modal guard, shifted-row pruning)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2761) (#2761), merged 2026-11-29, openadapt-flow
 - [fix(transducer): close shell stdin/pipe/copy gaps and egress fail-open paths from #2752 review](https://github.com/OpenAdaptAI/OpenAdapt/pull/2760) (#2760), merged 2026-11-29
 - [fix(flow): token-level PHI masking, raw-OCR leak audit, fingerprinted anchor cache (#2747 follow-up)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2759) (#2759), merged 2026-11-30, openadapt-flow
-- [fix(flow): exact closed-loop read-back; never retype without a verified clear](https://github.com/OpenAdaptAI/OpenAdapt/pull/2758) (#2758), merged 2026-11-29, openadapt-flow
-- [feat(flow): Set-of-Mark tagging in ZdrVlmGrounder, Arm B bakeoff, and Qwen3-VL Colab notebook](https://github.com/OpenAdaptAI/OpenAdapt/pull/2757) (#2757), merged 2026-11-29, openadapt-flow
-- [feat(flow): relative postconditions, constellation wiring, and semantic whole-run pixel gates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2756) (#2756), merged 2026-11-30, openadapt-flow
-- [feat(flow): upgrade ConstellationGrounder with glyph normalization, row-band weighting, and dynamic pruning](https://github.com/OpenAdaptAI/OpenAdapt/pull/2755) (#2755), merged 2026-11-29, openadapt-flow
-- [feat(flow): add closed-loop focus-before-write verification](https://github.com/OpenAdaptAI/OpenAdapt/pull/2754) (#2754), merged 2026-11-28, openadapt-flow
-- [feat(flow): add living program coincidence pruning and guarded branch splicing](https://github.com/OpenAdaptAI/OpenAdapt/pull/2753) (#2753), merged 2026-11-28, openadapt-flow
 
 ## openadapt-evals
 
