@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[v1.25.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.25.0)** (2026-11-30)
+  Features
 - **[v1.24.1](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.24.1)** (2026-11-26)
   Requirements
 - **[openadapt-kernel-v0.1.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-kernel-v0.1.0)** (2026-11-26)
@@ -13,8 +15,6 @@
   Native Windows qualification
 - **[v1.24.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.24.0)** (2026-11-25)
   Requirements
-- **[openadapt-flow-v4.0.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.0.0)** (2026-11-25)
-  Breaking Changes
 
 ## openadapt-flow
 
