@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 04:24 UTC*
+> *Last updated: 2026-12-01 09:19 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -27,14 +27,14 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 ### Merged, not released yet
 
+- [test(flow): encrypted quickstart test follows #2840's act 3](https://github.com/OpenAdaptAI/OpenAdapt/pull/2866) (#2866), merged 2026-12-01, openadapt-flow
 - [feat(seal): say when a sample-app Seal may be listed in the gallery, and offer an opt-out](https://github.com/OpenAdaptAI/OpenAdapt/pull/2860) (#2860), merged 2026-12-01, openadapt-flow
+- [fix(flow): declare constellations.json so wrap publish keeps it intact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2848) (#2848), merged 2026-12-01, openadapt-flow
+- [feat(seal): report Cloud's synthetic-target marker in seal verify](https://github.com/OpenAdaptAI/OpenAdapt/pull/2846) (#2846), merged 2026-12-01, openadapt-flow
+- [fix(flow): confirming a draft's parameters recompiles it in plaintext](https://github.com/OpenAdaptAI/OpenAdapt/pull/2842) (#2842), merged 2026-12-01, openadapt-flow
 - [feat(quickstart): replace act 3 with a crash and restart of a batch](https://github.com/OpenAdaptAI/OpenAdapt/pull/2840) (#2840), merged 2026-12-01, openadapt-agent
+- [feat(flow): wrap --person admits in two questions (one consent, one admit)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2837) (#2837), merged 2026-12-01, openadapt-flow
 - [refactor(flow): register each command from its docs/commands group module](https://github.com/OpenAdaptAI/OpenAdapt/pull/2806) (#2806), merged 2026-11-30, openadapt-flow
-- [fix(flow): approve Windows grid windows, and bind native fault receipts to what the detector reads](https://github.com/OpenAdaptAI/OpenAdapt/pull/2795) (#2795), merged 2026-11-30, openadapt-flow
-- [feat(flow): match icon-only targets across a light/dark theme change](https://github.com/OpenAdaptAI/OpenAdapt/pull/2790) (#2790), merged 2026-11-30, openadapt-flow
-- [fix(win_agent): recheck the bound scope around each source read, not each getter](https://github.com/OpenAdaptAI/OpenAdapt/pull/2788) (#2788), merged 2026-11-30, openadapt-flow
-- [fix(flow): keep the strict UIA census inside the client timeout; fix the approval e2e](https://github.com/OpenAdaptAI/OpenAdapt/pull/2787) (#2787), merged 2026-11-30, openadapt-flow
-- [fix(flow): identity gate refuses lookalike values before a guarded write](https://github.com/OpenAdaptAI/OpenAdapt/pull/2786) (#2786), merged 2026-11-30, openadapt-flow
 
 ## openadapt-evals
 
