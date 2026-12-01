@@ -1,11 +1,22 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 03:22 UTC*
+> *Last updated: 2026-12-01 04:24 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
 ## OpenAdapt
+
+### Released in OpenAdapt 1.26.0
+
+- [release(launcher): openadapt 1.26.0 ships the crash-and-restart quickstart](https://github.com/OpenAdaptAI/OpenAdapt/pull/2865) (#2865), merged 2026-12-01
+- [fix(scripts): build_results_table rejects abbreviated options](https://github.com/OpenAdaptAI/OpenAdapt/pull/2845) (#2845), merged 2026-11-30
+- [fix(transducer): do not verify at step cap when the episode made no save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2836) (#2836), merged 2026-11-30
+- [chore: add funding.json manifest for open-source funders](https://github.com/OpenAdaptAI/OpenAdapt/pull/2829) (#2829), merged 2026-11-30
+- [docs(audit): refresh the realism audit's status column](https://github.com/OpenAdaptAI/OpenAdapt/pull/2814) (#2814), merged 2026-11-30
+- [fix(desktop): remove the PHI mode switch that nothing read](https://github.com/OpenAdaptAI/OpenAdapt/pull/2803) (#2803), merged 2026-11-30
+- [docs(benchmarks): generate README results block from the public ledgers](https://github.com/OpenAdaptAI/OpenAdapt/pull/2802) (#2802), merged 2026-11-30
+- [fix(desktop): send engine events only to clients that sent the session token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2801) (#2801), merged 2026-11-30
 
 ### Released in OpenAdapt 1.25.0
 
@@ -16,17 +27,9 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 ### Merged, not released yet
 
-- [release(launcher): openadapt 1.26.0 ships the crash-and-restart quickstart](https://github.com/OpenAdaptAI/OpenAdapt/pull/2865) (#2865), merged 2026-12-01
 - [feat(seal): say when a sample-app Seal may be listed in the gallery, and offer an opt-out](https://github.com/OpenAdaptAI/OpenAdapt/pull/2860) (#2860), merged 2026-12-01, openadapt-flow
-- [fix(scripts): build_results_table rejects abbreviated options](https://github.com/OpenAdaptAI/OpenAdapt/pull/2845) (#2845), merged 2026-11-30
 - [feat(quickstart): replace act 3 with a crash and restart of a batch](https://github.com/OpenAdaptAI/OpenAdapt/pull/2840) (#2840), merged 2026-12-01, openadapt-agent
-- [fix(transducer): do not verify at step cap when the episode made no save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2836) (#2836), merged 2026-11-30
-- [chore: add funding.json manifest for open-source funders](https://github.com/OpenAdaptAI/OpenAdapt/pull/2829) (#2829), merged 2026-11-30
-- [docs(audit): refresh the realism audit's status column](https://github.com/OpenAdaptAI/OpenAdapt/pull/2814) (#2814), merged 2026-11-30
 - [refactor(flow): register each command from its docs/commands group module](https://github.com/OpenAdaptAI/OpenAdapt/pull/2806) (#2806), merged 2026-11-30, openadapt-flow
-- [fix(desktop): remove the PHI mode switch that nothing read](https://github.com/OpenAdaptAI/OpenAdapt/pull/2803) (#2803), merged 2026-11-30
-- [docs(benchmarks): generate README results block from the public ledgers](https://github.com/OpenAdaptAI/OpenAdapt/pull/2802) (#2802), merged 2026-11-30
-- [fix(desktop): send engine events only to clients that sent the session token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2801) (#2801), merged 2026-11-30
 - [fix(flow): approve Windows grid windows, and bind native fault receipts to what the detector reads](https://github.com/OpenAdaptAI/OpenAdapt/pull/2795) (#2795), merged 2026-11-30, openadapt-flow
 - [feat(flow): match icon-only targets across a light/dark theme change](https://github.com/OpenAdaptAI/OpenAdapt/pull/2790) (#2790), merged 2026-11-30, openadapt-flow
 - [fix(win_agent): recheck the bound scope around each source read, not each getter](https://github.com/OpenAdaptAI/OpenAdapt/pull/2788) (#2788), merged 2026-11-30, openadapt-flow
