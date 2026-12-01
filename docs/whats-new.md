@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 20:27 UTC*
+> *Last updated: 2026-12-01 21:17 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -18,7 +18,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [feat(receipts): the post-save screen check earns VERIFIED, with basis post_save_screen](https://github.com/OpenAdaptAI/OpenAdapt/pull/2849) (#2849), merged 2026-12-01
 - [fix(flow): declare constellations.json so wrap publish keeps it intact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2848) (#2848), merged 2026-12-01
 - [feat(seal): report Cloud's synthetic-target marker in seal verify](https://github.com/OpenAdaptAI/OpenAdapt/pull/2846) (#2846), merged 2026-12-01
-- [fix(flow): confirming a draft's parameters recompiles it in plaintext](https://github.com/OpenAdaptAI/OpenAdapt/pull/2842) (#2842), merged 2026-12-01
 
 ### Released in OpenAdapt 1.26.0
 
@@ -27,6 +26,7 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 ### Merged, not released yet
 
+- [release(launcher): openadapt 1.27.0 ships the reproducible tutorial bundle](https://github.com/OpenAdaptAI/OpenAdapt/pull/2893) (#2893), merged 2026-12-01
 - [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2889) (#2889), merged 2026-12-01
 - [fix(wrap): placeholder probes never certify; option to let only attached verifiers certify](https://github.com/OpenAdaptAI/OpenAdapt/pull/2876) (#2876), merged 2026-12-01
 - [docs(readme): link the Screenshots Are Not State preprint](https://github.com/OpenAdaptAI/OpenAdapt/pull/2875) (#2875), merged 2026-12-01
