@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[v1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.27.0)** (2026-12-01)
+  Features
 - **[v1.26.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.26.0)** (2026-12-01)
   Features
 - **[openadapt-flow-v4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.1.0)** (2026-12-01)
@@ -13,8 +15,6 @@
   OpenAdapt Desktop 0.35.4: the PyPI package and the native installers.
 - **[v1.25.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.25.0)** (2026-11-30)
   Features
-- **[v1.24.1](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.24.1)** (2026-11-26)
-  Requirements
 
 ## openadapt-flow
 
