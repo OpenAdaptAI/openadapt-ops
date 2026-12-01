@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 01:27 UTC*
+> *Last updated: 2026-12-01 03:22 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -16,6 +16,8 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 ### Merged, not released yet
 
+- [release(launcher): openadapt 1.26.0 ships the crash-and-restart quickstart](https://github.com/OpenAdaptAI/OpenAdapt/pull/2865) (#2865), merged 2026-12-01
+- [feat(seal): say when a sample-app Seal may be listed in the gallery, and offer an opt-out](https://github.com/OpenAdaptAI/OpenAdapt/pull/2860) (#2860), merged 2026-12-01, openadapt-flow
 - [fix(scripts): build_results_table rejects abbreviated options](https://github.com/OpenAdaptAI/OpenAdapt/pull/2845) (#2845), merged 2026-11-30
 - [feat(quickstart): replace act 3 with a crash and restart of a batch](https://github.com/OpenAdaptAI/OpenAdapt/pull/2840) (#2840), merged 2026-12-01, openadapt-agent
 - [fix(transducer): do not verify at step cap when the episode made no save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2836) (#2836), merged 2026-11-30
@@ -30,8 +32,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(win_agent): recheck the bound scope around each source read, not each getter](https://github.com/OpenAdaptAI/OpenAdapt/pull/2788) (#2788), merged 2026-11-30, openadapt-flow
 - [fix(flow): keep the strict UIA census inside the client timeout; fix the approval e2e](https://github.com/OpenAdaptAI/OpenAdapt/pull/2787) (#2787), merged 2026-11-30, openadapt-flow
 - [fix(flow): identity gate refuses lookalike values before a guarded write](https://github.com/OpenAdaptAI/OpenAdapt/pull/2786) (#2786), merged 2026-11-30, openadapt-flow
-- [fix(flow): readiness import reads minimized network captures](https://github.com/OpenAdaptAI/OpenAdapt/pull/2785) (#2785), merged 2026-11-30, openadapt-flow
-- [fix(verify): one strict evidence matcher and an adversarial corpus](https://github.com/OpenAdaptAI/OpenAdapt/pull/2784) (#2784), merged 2026-11-30, openadapt-types
 
 ## openadapt-evals
 
