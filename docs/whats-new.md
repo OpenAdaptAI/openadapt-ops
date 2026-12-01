@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-11-30 22:14 UTC*
+> *Last updated: 2026-12-01 01:27 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -13,11 +13,12 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [ci(main): pin checkout and setup-python by SHA; read-only token](https://github.com/OpenAdaptAI/OpenAdapt/pull/2799) (#2799), merged 2026-11-30
 - [release(launcher): openadapt 1.25.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2798) (#2798), merged 2026-11-30
 - [fix(transducer): do not promote intermediate commits to VERIFIED on step-cap timeout](https://github.com/OpenAdaptAI/OpenAdapt/pull/2797) (#2797), merged 2026-11-30
-- [fix(wrap): trust wrap receipts only through a pinned key](https://github.com/OpenAdaptAI/OpenAdapt/pull/2783) (#2783), merged 2026-11-30
-- [build: make openadapt-kernel an optional, capped alpha extra; run its suite in ci](https://github.com/OpenAdaptAI/OpenAdapt/pull/2782) (#2782), merged 2026-11-30
 
 ### Merged, not released yet
 
+- [fix(scripts): build_results_table rejects abbreviated options](https://github.com/OpenAdaptAI/OpenAdapt/pull/2845) (#2845), merged 2026-11-30
+- [feat(quickstart): replace act 3 with a crash and restart of a batch](https://github.com/OpenAdaptAI/OpenAdapt/pull/2840) (#2840), merged 2026-12-01, openadapt-agent
+- [fix(transducer): do not verify at step cap when the episode made no save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2836) (#2836), merged 2026-11-30
 - [chore: add funding.json manifest for open-source funders](https://github.com/OpenAdaptAI/OpenAdapt/pull/2829) (#2829), merged 2026-11-30
 - [docs(audit): refresh the realism audit's status column](https://github.com/OpenAdaptAI/OpenAdapt/pull/2814) (#2814), merged 2026-11-30
 - [refactor(flow): register each command from its docs/commands group module](https://github.com/OpenAdaptAI/OpenAdapt/pull/2806) (#2806), merged 2026-11-30, openadapt-flow
@@ -31,7 +32,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(flow): identity gate refuses lookalike values before a guarded write](https://github.com/OpenAdaptAI/OpenAdapt/pull/2786) (#2786), merged 2026-11-30, openadapt-flow
 - [fix(flow): readiness import reads minimized network captures](https://github.com/OpenAdaptAI/OpenAdapt/pull/2785) (#2785), merged 2026-11-30, openadapt-flow
 - [fix(verify): one strict evidence matcher and an adversarial corpus](https://github.com/OpenAdaptAI/OpenAdapt/pull/2784) (#2784), merged 2026-11-30, openadapt-types
-- [ci: required review-verdict check that reads the newest Grok/Codex review](https://github.com/OpenAdaptAI/OpenAdapt/pull/2781) (#2781), merged 2026-11-30, openadapt-flow
 
 ## openadapt-evals
 
