@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 21:44 UTC*
+> *Last updated: 2026-12-01 22:14 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -18,11 +18,7 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [feat(receipts): the post-save screen check earns VERIFIED, with basis post_save_screen](https://github.com/OpenAdaptAI/OpenAdapt/pull/2849) (#2849), merged 2026-12-01
 - [fix(flow): declare constellations.json so wrap publish keeps it intact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2848) (#2848), merged 2026-12-01
 
-### Released in OpenAdapt 1.26.0
-
-- [release(launcher): openadapt 1.26.0 ships the crash-and-restart quickstart](https://github.com/OpenAdaptAI/OpenAdapt/pull/2865) (#2865), merged 2026-12-01
-
-### Merged, not released yet
+### Released in OpenAdapt 1.27.0
 
 - [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
 - [release(launcher): openadapt 1.27.0 ships the reproducible tutorial bundle](https://github.com/OpenAdaptAI/OpenAdapt/pull/2893) (#2893), merged 2026-12-01
@@ -35,6 +31,10 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [Pre-action policy gate and a versioned ST-WebAgentBench rerun](https://github.com/OpenAdaptAI/OpenAdapt/pull/2861) (#2861), merged 2026-12-01
 - [fix(transducer): let a fill that does not save clear a field](https://github.com/OpenAdaptAI/OpenAdapt/pull/2853) (#2853), merged 2026-12-01
 - [fix(transducer): keep step-cap VERIFIED blocked while compiled obligations are open](https://github.com/OpenAdaptAI/OpenAdapt/pull/2852) (#2852), merged 2026-12-01
+
+### Released in OpenAdapt 1.26.0
+
+- [release(launcher): openadapt 1.26.0 ships the crash-and-restart quickstart](https://github.com/OpenAdaptAI/OpenAdapt/pull/2865) (#2865), merged 2026-12-01
 
 ## openadapt-evals
 
