@@ -18,6 +18,8 @@
 
 ## openadapt-flow
 
+- **[v4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v410-2026-11-30)** (2026-11-30)
+  `openadapt wrap --person` admits a program in two questions. Before the
 - **[v4.0.1](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v401-2026-11-25)** (2026-11-25)
   Native Windows qualification campaigns use the observed Windows environment
 - **[v4.0.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v400-2026-11-24)** (2026-11-24)
@@ -26,8 +28,6 @@
   Agent-to-agent handoffs. `openadapt-flow handoff send` attaches a run's
 - **[v3.3.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v330-2026-11-19)** (2026-11-19)
   Screen text read from the clock is checked against the run's clock. A
-- **[v3.2.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v320-2026-11-19)** (2026-11-19)
-  A checkpoint store derives its at-rest key once, under one salt, instead
 
 ## openadapt-desktop
 
