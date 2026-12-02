@@ -1,11 +1,15 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-01 22:14 UTC*
+> *Last updated: 2026-12-02 01:26 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
 ## OpenAdapt
+
+### Released in openadapt-types 0.24.3
+
+- [release(types): openadapt-types 0.24.3 (post-save screen bases for Flow 4.1.0)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2897) (#2897), merged 2026-12-02
 
 ### Released in openadapt-flow 4.1.0
 
@@ -16,7 +20,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [feat(seal): say when a sample-app Seal may be listed in the gallery, and offer an opt-out](https://github.com/OpenAdaptAI/OpenAdapt/pull/2860) (#2860), merged 2026-12-01
 - [release(flow): openadapt-flow 4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2850) (#2850), merged 2026-12-01
 - [feat(receipts): the post-save screen check earns VERIFIED, with basis post_save_screen](https://github.com/OpenAdaptAI/OpenAdapt/pull/2849) (#2849), merged 2026-12-01
-- [fix(flow): declare constellations.json so wrap publish keeps it intact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2848) (#2848), merged 2026-12-01
 
 ### Released in OpenAdapt 1.27.0
 
