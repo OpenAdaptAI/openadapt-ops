@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[openadapt-types-v0.24.3](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-types-v0.24.3)** (2026-12-02)
+  Compatibility: for every input 0.24.2 accepts, `outcome_word` and
 - **[v1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.27.0)** (2026-12-01)
   Features
 - **[v1.26.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.26.0)** (2026-12-01)
@@ -13,8 +15,6 @@
   Self-serve wrap
 - **[openadapt-desktop-v0.35.4](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.4)** (2026-12-01)
   OpenAdapt Desktop 0.35.4: the PyPI package and the native installers.
-- **[v1.25.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.25.0)** (2026-11-30)
-  Features
 
 ## openadapt-flow
 
@@ -96,6 +96,8 @@
 
 ## openadapt-types
 
+- **[v0.24.3](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/types/CHANGELOG.md#v0243-2026-12-01)** (2026-12-01)
+  Compatibility: for every input 0.24.2 accepts, `outcome_word` and
 - **[v0.24.2](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/types/CHANGELOG.md#v0242-2026-11-23)** (2026-11-23)
   0.24.1 was stamped on main but never published. 0.24.2 is the first
 - **[v0.24.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/types/CHANGELOG.md#v0240-2026-10-20)** (2026-10-20)
@@ -104,8 +106,6 @@
   First release from the [OpenAdapt monorepo](https://github.com/OpenAdaptAI/OpenAdapt) (`packages/types`). The models now live in `openadapt_flow.contracts`; this package re-exports them, so `import openadapt_types` keeps working. It requires `openadapt-flow>=2.2.0,<3`.
 - **[v0.22.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/types/CHANGELOG.md#v0220-2026-10-17)** (2026-10-17)
   **readme**: A person or an agent shows the task; drop 'once'
-- **[v0.21.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/types/CHANGELOG.md#v0210-2026-10-15)** (2026-10-15)
-  **execute**: Opt-in execution.halted webhook
 
 ## openadapt-grounding
 
