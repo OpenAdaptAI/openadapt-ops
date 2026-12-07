@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-06 23:15 UTC*
+> *Last updated: 2026-12-07 22:38 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -45,5 +45,4 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 - [docs: publish headline counts for the Screenshots Are Not State paper](https://github.com/OpenAdaptAI/openadapt-evals/pull/362) (#362), merged 2026-12-01
 - [docs(readme): link the Screenshots Are Not State preprint](https://github.com/OpenAdaptAI/openadapt-evals/pull/361) (#361), merged 2026-12-01
-- [fix(adapters): correct ContinualGUIAdapter attribution and pin real 4-app Docker drift pairs](https://github.com/OpenAdaptAI/openadapt-evals/pull/358) (#358), merged 2026-11-29
 
