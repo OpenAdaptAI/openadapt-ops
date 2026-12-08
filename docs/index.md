@@ -193,7 +193,7 @@ Attach to Browserbase, E2B, Daytona, or Browser Use over `--cdp-url` and stream 
 
 ### Demonstrate the task
 
-Run `openadapt record` on a web page, desktop app, or remote session (once for a simple path, or a few times with `openadapt compile --induce` to cover variations), or let an AI agent perform the task once while OpenAdapt records it, ideally on test data.
+Run `openadapt record` on a web page, desktop app, or remote session (one or more times; use `openadapt compile --induce` to cover variations), or let an AI agent perform the task while OpenAdapt records it, ideally on test data.
 
 </div>
 
