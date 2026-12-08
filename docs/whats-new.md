@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 12:42 UTC*
+> *Last updated: 2026-12-08 12:58 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -24,11 +24,7 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 - [feat(agent): release 2.3.0 with Python 3.13 and 3.14 support (#2907)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2923) (#2923), merged 2026-12-08
 
-### Released in OpenAdapt 1.27.0
-
-- [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
-
-### Merged, not released yet
+### Released in OpenAdapt 1.28.0
 
 - [docs(launcher): document macOS 14 requirement for Apple Silicon Python 3.14](https://github.com/OpenAdaptAI/OpenAdapt/pull/2930) (#2930), merged 2026-12-08
 - [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
@@ -41,6 +37,10 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(transducer): refuse a script edited earlier in the same command (follow-up to #2766)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2903) (#2903), merged 2026-12-08
 - [feat(transducer): shared work lease and bounded settle-and-reconcile](https://github.com/OpenAdaptAI/OpenAdapt/pull/2902) (#2902), merged 2026-12-02
 - [fix(transducer): step-cap VERIFIED needs a Rung 2 or Rung 3 pass and every required fact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2900) (#2900), merged 2026-12-03
+
+### Released in OpenAdapt 1.27.0
+
+- [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
 
 ## openadapt-evals
 
