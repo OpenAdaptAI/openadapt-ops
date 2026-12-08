@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 11:23 UTC*
+> *Last updated: 2026-12-08 12:23 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -32,20 +32,21 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 ### Merged, not released yet
 
 - [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
+- [Synthesize a single-record program from demonstrations and run it over a worklist](https://github.com/OpenAdaptAI/OpenAdapt/pull/2916) (#2916), merged 2026-12-08
 - [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2912) (#2912), merged 2026-12-05
 - [chore(deps-dev): bump vite from 8.4.0 to 8.4.1 in /packages/desktop in the npm-desktop group](https://github.com/OpenAdaptAI/OpenAdapt/pull/2911) (#2911), merged 2026-12-05
+- [release(launcher): openadapt 1.28.0 adds Python 3.13 and 3.14 support](https://github.com/OpenAdaptAI/OpenAdapt/pull/2908) (#2908), merged 2026-12-08
 - [feat(wrap-ts): autoCompile for TypeScript browser agents](https://github.com/OpenAdaptAI/OpenAdapt/pull/2906) (#2906), merged 2026-12-04
 - [feat(auto-compile): run an agent once, replay it with no agent and no YAML](https://github.com/OpenAdaptAI/OpenAdapt/pull/2904) (#2904), merged 2026-12-04
 - [fix(transducer): refuse a script edited earlier in the same command (follow-up to #2766)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2903) (#2903), merged 2026-12-08
 - [feat(transducer): shared work lease and bounded settle-and-reconcile](https://github.com/OpenAdaptAI/OpenAdapt/pull/2902) (#2902), merged 2026-12-02
 - [fix(transducer): step-cap VERIFIED needs a Rung 2 or Rung 3 pass and every required fact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2900) (#2900), merged 2026-12-03
-- [fix(verify): admit a fresh view only from fetches the runtime observed](https://github.com/OpenAdaptAI/OpenAdapt/pull/2892) (#2892), merged 2026-12-08
-- [ci(release): accept a later first-parent commit's green run on the same package tree (proposal A)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2891) (#2891), merged 2026-12-08
 
 ## openadapt-evals
 
 ### Merged, not released yet
 
+- [feat(evidence): publish Flow 4.2.0 local evidence; supersede 1.35.1](https://github.com/OpenAdaptAI/openadapt-evals/pull/364) (#364), merged 2026-12-08
 - [docs: publish headline counts for the Screenshots Are Not State paper](https://github.com/OpenAdaptAI/openadapt-evals/pull/362) (#362), merged 2026-12-01
 - [docs(readme): link the Screenshots Are Not State preprint](https://github.com/OpenAdaptAI/openadapt-evals/pull/361) (#361), merged 2026-12-01
 
