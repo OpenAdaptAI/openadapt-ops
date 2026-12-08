@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 05:11 UTC*
+> *Last updated: 2026-12-08 07:20 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -14,8 +14,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 ### Released in openadapt-flow 4.1.0
 
 - [test(flow): forget noted handoff ledgers around every test](https://github.com/OpenAdaptAI/OpenAdapt/pull/2890) (#2890), merged 2026-12-01
-- [fix(flow): sign a native fault frame only once it outlasts a caret blink](https://github.com/OpenAdaptAI/OpenAdapt/pull/2882) (#2882), merged 2026-12-01
-- [feat: reproducible compile for the quickstart tutorial bundle](https://github.com/OpenAdaptAI/OpenAdapt/pull/2881) (#2881), merged 2026-12-01
 
 ### Released in OpenAdapt 1.27.0
 
@@ -34,10 +32,12 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [feat(wrap-ts): autoCompile for TypeScript browser agents](https://github.com/OpenAdaptAI/OpenAdapt/pull/2906) (#2906), merged 2026-12-04
 - [fix(flow): tutorial --break-it demonstrates a partial save, not a lying banner](https://github.com/OpenAdaptAI/OpenAdapt/pull/2905) (#2905), merged 2026-12-04, openadapt-flow
 - [feat(auto-compile): run an agent once, replay it with no agent and no YAML](https://github.com/OpenAdaptAI/OpenAdapt/pull/2904) (#2904), merged 2026-12-04
+- [fix(transducer): refuse a script edited earlier in the same command (follow-up to #2766)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2903) (#2903), merged 2026-12-08
 - [feat(transducer): shared work lease and bounded settle-and-reconcile](https://github.com/OpenAdaptAI/OpenAdapt/pull/2902) (#2902), merged 2026-12-02
 - [fix(transducer): step-cap VERIFIED needs a Rung 2 or Rung 3 pass and every required fact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2900) (#2900), merged 2026-12-03
 - [docs(evidence): quickstart tutorial bundle digests for launcher 1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2899) (#2899), merged 2026-12-03, openadapt-flow
-- [fix(verify): require only written values, and a fresh view of the saved record, to verify a save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2877) (#2877), merged 2026-12-08
+- [fix(verify): admit a fresh view only from fetches the runtime observed](https://github.com/OpenAdaptAI/OpenAdapt/pull/2892) (#2892), merged 2026-12-08
+- [ci(release): accept a later first-parent commit's green run on the same package tree (proposal A)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2891) (#2891), merged 2026-12-08
 
 ## openadapt-evals
 
