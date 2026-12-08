@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 12:23 UTC*
+> *Last updated: 2026-12-08 12:42 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -27,10 +27,10 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 ### Released in OpenAdapt 1.27.0
 
 - [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
-- [release(launcher): openadapt 1.27.0 ships the reproducible tutorial bundle](https://github.com/OpenAdaptAI/OpenAdapt/pull/2893) (#2893), merged 2026-12-01
 
 ### Merged, not released yet
 
+- [docs(launcher): document macOS 14 requirement for Apple Silicon Python 3.14](https://github.com/OpenAdaptAI/OpenAdapt/pull/2930) (#2930), merged 2026-12-08
 - [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
 - [Synthesize a single-record program from demonstrations and run it over a worklist](https://github.com/OpenAdaptAI/OpenAdapt/pull/2916) (#2916), merged 2026-12-08
 - [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2912) (#2912), merged 2026-12-05
