@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-07 22:38 UTC*
+> *Last updated: 2026-12-08 05:11 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -22,12 +22,11 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
 - [release(launcher): openadapt 1.27.0 ships the reproducible tutorial bundle](https://github.com/OpenAdaptAI/OpenAdapt/pull/2893) (#2893), merged 2026-12-01
 - [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2889) (#2889), merged 2026-12-01
-- [fix(wrap): placeholder probes never certify; option to let only attached verifiers certify](https://github.com/OpenAdaptAI/OpenAdapt/pull/2876) (#2876), merged 2026-12-01
-- [docs(readme): link the Screenshots Are Not State preprint](https://github.com/OpenAdaptAI/OpenAdapt/pull/2875) (#2875), merged 2026-12-01
-- [fix(transducer): hold hint names what is confirmed, what is not, and where wrap looked](https://github.com/OpenAdaptAI/OpenAdapt/pull/2872) (#2872), merged 2026-12-01
 
 ### Merged, not released yet
 
+- [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
+- [test(flow): make the legacy whole-table concurrent-diff check deterministic](https://github.com/OpenAdaptAI/OpenAdapt/pull/2919) (#2919), merged 2026-12-08, openadapt-flow
 - [fix(desktop): cut unmotivated UI smells across desktop, receipt viewer, extension and docs](https://github.com/OpenAdaptAI/OpenAdapt/pull/2915) (#2915), merged 2026-12-06, openadapt-flow
 - [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2912) (#2912), merged 2026-12-05
 - [chore(deps-dev): bump vite from 8.4.0 to 8.4.1 in /packages/desktop in the npm-desktop group](https://github.com/OpenAdaptAI/OpenAdapt/pull/2911) (#2911), merged 2026-12-05
@@ -38,6 +37,7 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [feat(transducer): shared work lease and bounded settle-and-reconcile](https://github.com/OpenAdaptAI/OpenAdapt/pull/2902) (#2902), merged 2026-12-02
 - [fix(transducer): step-cap VERIFIED needs a Rung 2 or Rung 3 pass and every required fact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2900) (#2900), merged 2026-12-03
 - [docs(evidence): quickstart tutorial bundle digests for launcher 1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2899) (#2899), merged 2026-12-03, openadapt-flow
+- [fix(verify): require only written values, and a fresh view of the saved record, to verify a save](https://github.com/OpenAdaptAI/OpenAdapt/pull/2877) (#2877), merged 2026-12-08
 
 ## openadapt-evals
 
