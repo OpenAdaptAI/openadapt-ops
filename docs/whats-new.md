@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 08:41 UTC*
+> *Last updated: 2026-12-08 11:23 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -20,9 +20,9 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [fix(flow): tutorial --break-it demonstrates a partial save, not a lying banner](https://github.com/OpenAdaptAI/OpenAdapt/pull/2905) (#2905), merged 2026-12-04
 - [docs(evidence): quickstart tutorial bundle digests for launcher 1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2899) (#2899), merged 2026-12-03
 
-### Released in openadapt-flow 4.1.0
+### Released in openadapt-agent 2.3.0
 
-- [test(flow): forget noted handoff ledgers around every test](https://github.com/OpenAdaptAI/OpenAdapt/pull/2890) (#2890), merged 2026-12-01
+- [feat(agent): release 2.3.0 with Python 3.13 and 3.14 support (#2907)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2923) (#2923), merged 2026-12-08
 
 ### Released in OpenAdapt 1.27.0
 
