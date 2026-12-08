@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[openadapt-flow-v4.2.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.2.0)** (2026-12-08)
+  Python 3.13 and 3.14
 - **[openadapt-desktop-v0.35.5](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.5)** (2026-12-08)
   OpenAdapt Desktop 0.35.5: the PyPI package and the native installers.
 - **[openadapt-types-v0.24.3](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-types-v0.24.3)** (2026-12-02)
@@ -13,11 +15,11 @@
   Features
 - **[v1.26.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.26.0)** (2026-12-01)
   Features
-- **[openadapt-flow-v4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.1.0)** (2026-12-01)
-  Self-serve wrap
 
 ## openadapt-flow
 
+- **[v4.2.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v420-2026-12-08)** (2026-12-08)
+  Flow installs and runs on Python 3.13 and 3.14 (`requires-python` is now
 - **[v4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v410-2026-11-30)** (2026-11-30)
   `openadapt wrap --person` admits a program in two questions. Before the
 - **[v4.0.1](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v401-2026-11-25)** (2026-11-25)
@@ -26,8 +28,6 @@
   **Encryption at rest is now enabled by default** (`#2423`): recordings,
 - **[v3.4.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v340-2026-11-21)** (2026-11-21)
   Agent-to-agent handoffs. `openadapt-flow handoff send` attaches a run's
-- **[v3.3.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v330-2026-11-19)** (2026-11-19)
-  Screen text read from the clock is checked against the run's clock. A
 
 ## openadapt-desktop
 
