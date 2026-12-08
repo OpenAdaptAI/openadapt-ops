@@ -7,8 +7,8 @@ description: >-
 # How OpenAdapt works
 
 OpenAdapt is a compiler and a runtime for data-entry work in applications
-that have no usable API. A person or an agent shows the task once or a few
-times. OpenAdapt compiles what it saw into a program. The program runs the
+that have no usable API. A person or an agent shows OpenAdapt the task one or
+more times. OpenAdapt compiles what it saw into a program. The program runs the
 same steps every time, checks each one, and stops when it can't confirm the
 next step is safe.
 

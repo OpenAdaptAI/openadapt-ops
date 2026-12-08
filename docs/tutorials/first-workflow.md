@@ -53,7 +53,7 @@ openadapt flow record --url https://staging.your-app.example --out rec
 ```
 
 A browser window opens at that address. Sign in if you need to, then do the
-task once at a normal pace. When you're done, close the browser window or
+task at a normal pace. When you're done, close the browser window or
 press Ctrl-C in the terminal. The recording is saved in `rec/`.
 
 Password fields are never saved. To keep another typed value out of the
