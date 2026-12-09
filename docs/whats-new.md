@@ -1,24 +1,17 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-08 12:58 UTC*
+> *Last updated: 2026-12-09 04:04 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
 ## OpenAdapt
-
-### Released in openadapt-types 0.24.3
-
-- [release(types): openadapt-types 0.24.3 (post-save screen bases for Flow 4.1.0)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2897) (#2897), merged 2026-12-02
 
 ### Released in openadapt-flow 4.2.0
 
 - [chore(flow): prepare 4.2.0 release (Python 3.13 and 3.14 support)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2924) (#2924), merged 2026-12-08
 - [test(flow): make the legacy whole-table concurrent-diff check deterministic](https://github.com/OpenAdaptAI/OpenAdapt/pull/2919) (#2919), merged 2026-12-08
 - [fix(desktop): cut unmotivated UI smells across desktop, receipt viewer, extension and docs](https://github.com/OpenAdaptAI/OpenAdapt/pull/2915) (#2915), merged 2026-12-06
-- [feat(flow): run on Python 3.13 and 3.14 with rapidocr 3.8.4 on the same OCR models](https://github.com/OpenAdaptAI/OpenAdapt/pull/2907) (#2907), merged 2026-12-04
-- [fix(flow): tutorial --break-it demonstrates a partial save, not a lying banner](https://github.com/OpenAdaptAI/OpenAdapt/pull/2905) (#2905), merged 2026-12-04
-- [docs(evidence): quickstart tutorial bundle digests for launcher 1.27.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2899) (#2899), merged 2026-12-03
 
 ### Released in openadapt-agent 2.3.0
 
@@ -32,21 +25,23 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2912) (#2912), merged 2026-12-05
 - [chore(deps-dev): bump vite from 8.4.0 to 8.4.1 in /packages/desktop in the npm-desktop group](https://github.com/OpenAdaptAI/OpenAdapt/pull/2911) (#2911), merged 2026-12-05
 - [release(launcher): openadapt 1.28.0 adds Python 3.13 and 3.14 support](https://github.com/OpenAdaptAI/OpenAdapt/pull/2908) (#2908), merged 2026-12-08
-- [feat(wrap-ts): autoCompile for TypeScript browser agents](https://github.com/OpenAdaptAI/OpenAdapt/pull/2906) (#2906), merged 2026-12-04
-- [feat(auto-compile): run an agent once, replay it with no agent and no YAML](https://github.com/OpenAdaptAI/OpenAdapt/pull/2904) (#2904), merged 2026-12-04
-- [fix(transducer): refuse a script edited earlier in the same command (follow-up to #2766)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2903) (#2903), merged 2026-12-08
-- [feat(transducer): shared work lease and bounded settle-and-reconcile](https://github.com/OpenAdaptAI/OpenAdapt/pull/2902) (#2902), merged 2026-12-02
-- [fix(transducer): step-cap VERIFIED needs a Rung 2 or Rung 3 pass and every required fact](https://github.com/OpenAdaptAI/OpenAdapt/pull/2900) (#2900), merged 2026-12-03
 
-### Released in OpenAdapt 1.27.0
+### Merged, not released yet
 
-- [chore(release): record published Flow 4.1.0 in platform-manifest.json](https://github.com/OpenAdaptAI/OpenAdapt/pull/2895) (#2895), merged 2026-12-01
+- [fix(docs,flow): correct invalidated UI-drift claims, quickstart framing, and check_level fallback ladder](https://github.com/OpenAdaptAI/OpenAdapt/pull/2942) (#2942), merged 2026-12-09, openadapt-flow
+- [fix(tests): remove loaded-runner wall-clock flake in 50k seed concurrency test](https://github.com/OpenAdaptAI/OpenAdapt/pull/2940) (#2940), merged 2026-12-09, openadapt-flow
+- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2938) (#2938), merged 2026-12-09
+- [fix(ci): keep Windows WPF native row-census fixture topmost so runner windows cannot occlude it](https://github.com/OpenAdaptAI/OpenAdapt/pull/2937) (#2937), merged 2026-12-09, openadapt-flow
+- [fix(ci): keep subdirectory test files contiguous in flow_shards.py for pytest 9.1.1 conftest loading](https://github.com/OpenAdaptAI/OpenAdapt/pull/2935) (#2935), merged 2026-12-08
+- [chore(ci,release): refresh Flow shard durations and record published launcher 1.28.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2934) (#2934), merged 2026-12-08
+- [docs: say OpenAdapt learns from one or more demonstrations](https://github.com/OpenAdaptAI/OpenAdapt/pull/2933) (#2933), merged 2026-12-08, openadapt-flow
+- [chore(deps): bump the github-actions group across 1 directory with 7 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2929) (#2929), merged 2026-12-08
+- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2928) (#2928), merged 2026-12-08
+- [chore(deps): bump the uv-desktop group across 1 directory with 11 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2918) (#2918), merged 2026-12-09
 
 ## openadapt-evals
 
 ### Merged, not released yet
 
 - [feat(evidence): publish Flow 4.2.0 local evidence; supersede 1.35.1](https://github.com/OpenAdaptAI/openadapt-evals/pull/364) (#364), merged 2026-12-08
-- [docs: publish headline counts for the Screenshots Are Not State paper](https://github.com/OpenAdaptAI/openadapt-evals/pull/362) (#362), merged 2026-12-01
-- [docs(readme): link the Screenshots Are Not State preprint](https://github.com/OpenAdaptAI/openadapt-evals/pull/361) (#361), merged 2026-12-01
 
