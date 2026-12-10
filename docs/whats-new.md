@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-09 04:04 UTC*
+> *Last updated: 2026-12-10 03:00 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -22,12 +22,12 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [docs(launcher): document macOS 14 requirement for Apple Silicon Python 3.14](https://github.com/OpenAdaptAI/OpenAdapt/pull/2930) (#2930), merged 2026-12-08
 - [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
 - [Synthesize a single-record program from demonstrations and run it over a worklist](https://github.com/OpenAdaptAI/OpenAdapt/pull/2916) (#2916), merged 2026-12-08
-- [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2912) (#2912), merged 2026-12-05
-- [chore(deps-dev): bump vite from 8.4.0 to 8.4.1 in /packages/desktop in the npm-desktop group](https://github.com/OpenAdaptAI/OpenAdapt/pull/2911) (#2911), merged 2026-12-05
-- [release(launcher): openadapt 1.28.0 adds Python 3.13 and 3.14 support](https://github.com/OpenAdaptAI/OpenAdapt/pull/2908) (#2908), merged 2026-12-08
 
 ### Merged, not released yet
 
+- [docs: add CITATION.cff and BibTeX citation section](https://github.com/OpenAdaptAI/OpenAdapt/pull/2950) (#2950), merged 2026-12-10
+- [feat(audit): add openadapt audit status to replay reviewer verdicts](https://github.com/OpenAdaptAI/OpenAdapt/pull/2947) (#2947), merged 2026-12-09
+- [feat(audit): risk-limiting sampled human audit and autonomy governor](https://github.com/OpenAdaptAI/OpenAdapt/pull/2945) (#2945), merged 2026-12-09
 - [fix(docs,flow): correct invalidated UI-drift claims, quickstart framing, and check_level fallback ladder](https://github.com/OpenAdaptAI/OpenAdapt/pull/2942) (#2942), merged 2026-12-09, openadapt-flow
 - [fix(tests): remove loaded-runner wall-clock flake in 50k seed concurrency test](https://github.com/OpenAdaptAI/OpenAdapt/pull/2940) (#2940), merged 2026-12-09, openadapt-flow
 - [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2938) (#2938), merged 2026-12-09
