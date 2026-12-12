@@ -1,7 +1,7 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-10 03:00 UTC*
+> *Last updated: 2026-12-12 00:45 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
@@ -11,7 +11,6 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 - [chore(flow): prepare 4.2.0 release (Python 3.13 and 3.14 support)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2924) (#2924), merged 2026-12-08
 - [test(flow): make the legacy whole-table concurrent-diff check deterministic](https://github.com/OpenAdaptAI/OpenAdapt/pull/2919) (#2919), merged 2026-12-08
-- [fix(desktop): cut unmotivated UI smells across desktop, receipt viewer, extension and docs](https://github.com/OpenAdaptAI/OpenAdapt/pull/2915) (#2915), merged 2026-12-06
 
 ### Released in openadapt-agent 2.3.0
 
@@ -21,10 +20,11 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 
 - [docs(launcher): document macOS 14 requirement for Apple Silicon Python 3.14](https://github.com/OpenAdaptAI/OpenAdapt/pull/2930) (#2930), merged 2026-12-08
 - [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
-- [Synthesize a single-record program from demonstrations and run it over a worklist](https://github.com/OpenAdaptAI/OpenAdapt/pull/2916) (#2916), merged 2026-12-08
 
 ### Merged, not released yet
 
+- [fix(ci): relax review-verdict to four vendors, unify flow shards, track flow release drift](https://github.com/OpenAdaptAI/OpenAdapt/pull/2953) (#2953), merged 2026-12-11, openadapt-flow
+- [fix(onboarding): make every first-10-minute command work on a clean pip install](https://github.com/OpenAdaptAI/OpenAdapt/pull/2952) (#2952), merged 2026-12-12
 - [docs: add CITATION.cff and BibTeX citation section](https://github.com/OpenAdaptAI/OpenAdapt/pull/2950) (#2950), merged 2026-12-10
 - [feat(audit): add openadapt audit status to replay reviewer verdicts](https://github.com/OpenAdaptAI/OpenAdapt/pull/2947) (#2947), merged 2026-12-09
 - [feat(audit): risk-limiting sampled human audit and autonomy governor](https://github.com/OpenAdaptAI/OpenAdapt/pull/2945) (#2945), merged 2026-12-09
@@ -37,7 +37,7 @@ Items under **Merged, not released yet** are on a repository's `main` branch onl
 - [docs: say OpenAdapt learns from one or more demonstrations](https://github.com/OpenAdaptAI/OpenAdapt/pull/2933) (#2933), merged 2026-12-08, openadapt-flow
 - [chore(deps): bump the github-actions group across 1 directory with 7 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2929) (#2929), merged 2026-12-08
 - [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2928) (#2928), merged 2026-12-08
-- [chore(deps): bump the uv-desktop group across 1 directory with 11 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2918) (#2918), merged 2026-12-09
+- [feat: list-and-detail pages, OCR-only screens, and separate 10 px dialog buttons for demo synthesis](https://github.com/OpenAdaptAI/OpenAdapt/pull/2925) (#2925), merged 2026-12-11, openadapt-flow
 
 ## openadapt-evals
 
