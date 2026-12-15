@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[openadapt-desktop-v0.35.6](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.6)** (2026-12-12)
+  OpenAdapt Desktop 0.35.6: the PyPI package and the native installers.
 - **[v1.28.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.28.0)** (2026-12-08)
   Features
 - **[openadapt-flow-v4.2.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.2.0)** (2026-12-08)
@@ -13,8 +15,6 @@
   OpenAdapt Desktop 0.35.5: the PyPI package and the native installers.
 - **[openadapt-agent-v2.3.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-agent-v2.3.0)** (2026-12-08)
   - Support Python 3.13 and 3.14 (`requires-python = ">=3.11,<3.15"`), matching
-- **[openadapt-types-v0.24.3](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-types-v0.24.3)** (2026-12-02)
-  Compatibility: for every input 0.24.2 accepts, `outcome_word` and
 
 ## openadapt-flow
 
