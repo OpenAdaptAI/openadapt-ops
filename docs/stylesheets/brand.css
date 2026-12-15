@@ -122,7 +122,9 @@ body {
 .md-header__button.md-logo img,
 .md-header__button.md-logo svg {
   height: auto;
-  width: 5.4rem;
+  /* The logo is the mark plus the wordmark (144:24). 6.48rem keeps the
+     wordmark the size it was when the file held the wordmark alone. */
+  width: 6.48rem;
 }
 .md-header__button.md-logo {
   margin-right: 0.25rem;
