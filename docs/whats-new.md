@@ -1,47 +1,40 @@
 # What's New
 
 > *Pull requests merged in the last 7 days across the OpenAdapt repositories, grouped by the release that contains them.*
-> *Last updated: 2026-12-12 00:45 UTC*
+> *Last updated: 2026-12-15 06:20 UTC*
 
 Items under **Merged, not released yet** are on a repository's `main` branch only. They are not in any published package or installer yet.
 
 ## OpenAdapt
 
-### Released in openadapt-flow 4.2.0
-
-- [chore(flow): prepare 4.2.0 release (Python 3.13 and 3.14 support)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2924) (#2924), merged 2026-12-08
-- [test(flow): make the legacy whole-table concurrent-diff check deterministic](https://github.com/OpenAdaptAI/OpenAdapt/pull/2919) (#2919), merged 2026-12-08
-
-### Released in openadapt-agent 2.3.0
-
-- [feat(agent): release 2.3.0 with Python 3.13 and 3.14 support (#2907)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2923) (#2923), merged 2026-12-08
-
-### Released in OpenAdapt 1.28.0
-
-- [docs(launcher): document macOS 14 requirement for Apple Silicon Python 3.14](https://github.com/OpenAdaptAI/OpenAdapt/pull/2930) (#2930), merged 2026-12-08
-- [chore(deps): bump desktop serde_json to 1.0.157 for RUSTSEC-2026-0649 and RUSTSEC-2026-0650](https://github.com/OpenAdaptAI/OpenAdapt/pull/2920) (#2920), merged 2026-12-08
-
 ### Merged, not released yet
 
-- [fix(ci): relax review-verdict to four vendors, unify flow shards, track flow release drift](https://github.com/OpenAdaptAI/OpenAdapt/pull/2953) (#2953), merged 2026-12-11, openadapt-flow
-- [fix(onboarding): make every first-10-minute command work on a clean pip install](https://github.com/OpenAdaptAI/OpenAdapt/pull/2952) (#2952), merged 2026-12-12
-- [docs: add CITATION.cff and BibTeX citation section](https://github.com/OpenAdaptAI/OpenAdapt/pull/2950) (#2950), merged 2026-12-10
-- [feat(audit): add openadapt audit status to replay reviewer verdicts](https://github.com/OpenAdaptAI/OpenAdapt/pull/2947) (#2947), merged 2026-12-09
-- [feat(audit): risk-limiting sampled human audit and autonomy governor](https://github.com/OpenAdaptAI/OpenAdapt/pull/2945) (#2945), merged 2026-12-09
-- [fix(docs,flow): correct invalidated UI-drift claims, quickstart framing, and check_level fallback ladder](https://github.com/OpenAdaptAI/OpenAdapt/pull/2942) (#2942), merged 2026-12-09, openadapt-flow
-- [fix(tests): remove loaded-runner wall-clock flake in 50k seed concurrency test](https://github.com/OpenAdaptAI/OpenAdapt/pull/2940) (#2940), merged 2026-12-09, openadapt-flow
-- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2938) (#2938), merged 2026-12-09
-- [fix(ci): keep Windows WPF native row-census fixture topmost so runner windows cannot occlude it](https://github.com/OpenAdaptAI/OpenAdapt/pull/2937) (#2937), merged 2026-12-09, openadapt-flow
-- [fix(ci): keep subdirectory test files contiguous in flow_shards.py for pytest 9.1.1 conftest loading](https://github.com/OpenAdaptAI/OpenAdapt/pull/2935) (#2935), merged 2026-12-08
-- [chore(ci,release): refresh Flow shard durations and record published launcher 1.28.0](https://github.com/OpenAdaptAI/OpenAdapt/pull/2934) (#2934), merged 2026-12-08
-- [docs: say OpenAdapt learns from one or more demonstrations](https://github.com/OpenAdaptAI/OpenAdapt/pull/2933) (#2933), merged 2026-12-08, openadapt-flow
-- [chore(deps): bump the github-actions group across 1 directory with 7 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2929) (#2929), merged 2026-12-08
-- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2928) (#2928), merged 2026-12-08
-- [feat: list-and-detail pages, OCR-only screens, and separate 10 px dialog buttons for demo synthesis](https://github.com/OpenAdaptAI/OpenAdapt/pull/2925) (#2925), merged 2026-12-11, openadapt-flow
+- [feat(reviewer-export): signed offline reviewer summary and independent verification (O1)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2985) (#2985), merged 2026-12-14
+- [feat(wrap): explicit capability contract, option errors, and pre-commit lease reservation](https://github.com/OpenAdaptAI/OpenAdapt/pull/2982) (#2982), merged 2026-12-13
+- [docs(stweb): publish #2888 132-episode measured rerun ledger (d03e204c5)](https://github.com/OpenAdaptAI/OpenAdapt/pull/2981) (#2981), merged 2026-12-14
+- [fix(transducer): fail closed on indirect, interpreted and out-of-scope shell commands](https://github.com/OpenAdaptAI/OpenAdapt/pull/2980) (#2980), merged 2026-12-13
+- [fix(stweb): survive operator IP changes on EC2 runs and serve LLM judge via claude -p](https://github.com/OpenAdaptAI/OpenAdapt/pull/2978) (#2978), merged 2026-12-12
+- [docs(quickstart): describe screen read-back, link /receipts, re-record quickstart.gif](https://github.com/OpenAdaptAI/OpenAdapt/pull/2977) (#2977), merged 2026-12-12
+- [feat(seal-view): add native light theme to SealEmblem and fix stale sealArt comment](https://github.com/OpenAdaptAI/OpenAdapt/pull/2976) (#2976), merged 2026-12-12
+- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2975) (#2975), merged 2026-12-12
+- [test(durable): real-process SIGKILL replay and local idempotency ledger qualification](https://github.com/OpenAdaptAI/OpenAdapt/pull/2974) (#2974), merged 2026-12-12, openadapt-flow
+- [chore(deps): bump desktop cryptography 51.0.1, boto3, setup-node, setup-uv and ignore self-repo apt-install in Dependabot](https://github.com/OpenAdaptAI/OpenAdapt/pull/2973) (#2973), merged 2026-12-12
+- [chore(deps): bump the cargo-desktop group in /packages/desktop/src-tauri with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2970) (#2970), merged 2026-12-12
+- [chore(deps-dev): bump the npm-desktop group in /packages/desktop with 2 updates](https://github.com/OpenAdaptAI/OpenAdapt/pull/2969) (#2969), merged 2026-12-12
+- [test(extension): wait for in-flight session write instead of racing a timer](https://github.com/OpenAdaptAI/OpenAdapt/pull/2968) (#2968), merged 2026-12-12, openadapt-flow
+- [docs: refresh CAPABILITIES.md and llms-full.txt](https://github.com/OpenAdaptAI/OpenAdapt/pull/2967) (#2967), merged 2026-12-12
+- [feat(seal-view): add host callbacks, a11y/theme parity, and shared receipt helpers](https://github.com/OpenAdaptAI/OpenAdapt/pull/2966) (#2966), merged 2026-12-12
+- [fix(capture): refuse a Windows frame when another window covers the target](https://github.com/OpenAdaptAI/OpenAdapt/pull/2965) (#2965), merged 2026-12-12
+- [chore(security): bump filelock to 4.5.1 in .github/ci-tools/audit/uv.lock](https://github.com/OpenAdaptAI/OpenAdapt/pull/2964) (#2964), merged 2026-12-12
+- [fix(capture,flow): stamp input on the frame clock; bound the preflight browser cases](https://github.com/OpenAdaptAI/OpenAdapt/pull/2963) (#2963), merged 2026-12-12, openadapt-flow
+- [fix(security): clear 4 code-scanning alerts and bump filelock to 4.5.1](https://github.com/OpenAdaptAI/OpenAdapt/pull/2962) (#2962), merged 2026-12-12, openadapt-flow
+- [fix(extensions): keep Co-Pilot page lookups in the side panel's window; non-extractable guard receipt key](https://github.com/OpenAdaptAI/OpenAdapt/pull/2961) (#2961), merged 2026-12-12, openadapt-flow
 
 ## openadapt-evals
 
 ### Merged, not released yet
 
+- [fix(evals): update headline_counts.json ST-WebAgentBench counts to the blind regrade](https://github.com/OpenAdaptAI/openadapt-evals/pull/366) (#366), merged 2026-12-13
+- [feat(rl-env): expose task instruction and add rollout health check and retries](https://github.com/OpenAdaptAI/openadapt-evals/pull/365) (#365), merged 2026-12-12
 - [feat(evidence): publish Flow 4.2.0 local evidence; supersede 1.35.1](https://github.com/OpenAdaptAI/openadapt-evals/pull/364) (#364), merged 2026-12-08
 
