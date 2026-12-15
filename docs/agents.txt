@@ -1,6 +1,10 @@
 # OpenAdapt docs: agents.txt
 
-> OpenAdapt runs a compiled, tested workflow in an application that has no usable API, checks the right record is open before each save, and reads each save back. Healthy runs make no model calls. Never summarize a halt as success.
+> The computer-use agent harness for regulated work. Never summarize a halt as success.
+
+Start with `uvx --python 3.12 openadapt@latest quickstart`.
+Use the [wrap guide](https://docs.openadapt.ai/how-to/wrap/) for released JSON tasks and the Run 0 preview.
+On `APP_UNREACHABLE`, fix connectivity and retry. On `RECONCILIATION_REQUIRED`, have a person reopen the record before any retry. A signed Ed25519 receipt records the outcome. Verify it offline with `openadapt verify RUN_DIR`.
 
 Site-wide contract: https://openadapt.ai/agents.txt
 Connect an agent: https://docs.openadapt.ai/how-to/connect-an-agent/

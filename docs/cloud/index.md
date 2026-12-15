@@ -6,14 +6,13 @@ description: >-
 
 # OpenAdapt Cloud
 
-OpenAdapt Cloud at `app.openadapt.ai` is the optional team workspace. To
-connect a computer and send it work, see
-[Deploy](../how-to/deploy.md#openadapt-cloud). These pages cover what Cloud
-does once it is connected:
+[OpenAdapt Cloud](https://app.openadapt.ai) is the optional commercial
+workspace for team approvals, policies and audit retention.
+[Connect a runner](../how-to/deploy.md#openadapt-cloud) to send work
+to a machine you control.
 
-- [PREPARE Sign-Off Queue](prepare-queue.md): review and sign off staged
-  drafts across offices with zero-PHI previews.
-- [Get told when a run stops](stop-alerts.md): email, a phone notification,
+- [Prepare sign-off queue](prepare-queue.md) lets reviewers approve or reject a held submission and check the result.
+- [Get alerts when a run stops](stop-alerts.md): email, a phone notification,
   and the `execution.halted` webhook.
 - [Check a receipt online](verify-a-receipt.md): the public verification
   page and its API.

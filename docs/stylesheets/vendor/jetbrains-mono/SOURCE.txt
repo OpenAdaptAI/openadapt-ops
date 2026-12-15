@@ -1,0 +1,4 @@
+JetBrains Mono, Latin variable font, weights 100 to 800.
+https://www.npmjs.com/package/@fontsource-variable/jetbrains-mono/v/5.3.1
+JetBrainsMono-Variable.woff2 is files/jetbrains-mono-latin-wght-normal.woff2.
+OFL.txt is LICENSE from the same package. Both files are unmodified.

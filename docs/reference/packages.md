@@ -23,16 +23,26 @@ File issues and pull requests there.
 | `openadapt-privacy` | Scrubbing and redaction of identifiers in text and images | [`packages/privacy`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/privacy) | For scrubbing: `openadapt[privacy]` |
 | `openadapt-desktop` | The OpenAdapt Desktop app | [`packages/desktop`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/desktop) | For the desktop app; installers at [openadapt.ai/download](https://openadapt.ai/download) |
 
-OpenAdapt Cloud, the hosted workspace at `app.openadapt.ai`, isn't open
-source.
+## What the MIT license covers
+
+The [MIT harness](https://github.com/OpenAdaptAI/OpenAdapt) includes
+`openadapt.wrap(agent)`, the `openadapt wrap` CLI, local masking,
+single-machine control and the [seal-view receipt verifier](receipts.md).
+The public benchmark tools are available separately.
+
+[OpenAdapt Cloud](https://app.openadapt.ai) provides paid shared Prepare
+sign-off, role-based access, SSO and audit retention. Commercial offerings
+also include Portal Packs for specific applications, customer procedures,
+fleet management and enterprise deployment support. A business associate
+agreement (BAA) requires a separate [deployment review](../security/index.md).
+Installing the MIT packages doesn't include these services or agreements.
 
 ## How the engine packages fit together
 
-From `openadapt-flow` 2.2.0, the agent and types code is part of
-`openadapt-flow`, as `openadapt_flow.agent` and `openadapt_flow.contracts`.
-The `openadapt-agent` and `openadapt-types` packages keep their names,
-imports, and commands working, and each installs `openadapt-flow`. New code
-should import `openadapt_flow.contracts`.
+The launcher installs Flow and the agent CLI on
+[supported Python versions](compatibility.md). Flow depends on
+`openadapt-types` for shared contracts. Use the compatible versions the
+installer selects.
 
 ## Research
 

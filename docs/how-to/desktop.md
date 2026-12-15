@@ -6,39 +6,26 @@ description: >-
 
 # Install the desktop app
 
-OpenAdapt Desktop is a graphical front end for the same engine the
-`openadapt flow` commands use. You record, review, teach, and run workflows
-on your own computer. Nothing leaves the computer unless you
-connect it to [OpenAdapt Cloud](deploy.md#openadapt-cloud).
+Record a task on your computer and review the next run before it saves.
+Connecting Desktop to [Cloud](deploy.md#openadapt-cloud) is optional.
 
 ## 1. Download and install
 
-Get the installer from [openadapt.ai/download](https://openadapt.ai/download).
-The page detects your operating system and offers the right build. The
-current GitHub pre-release is `openadapt-desktop-v0.35.0`, built on the
-redesigned Linear/Raycast-inspired interface with the official OpenAdapt mark
-and bundling `openadapt-flow` 4.0.0. Its sidebar has **Workflows**, **Record**,
-**Watch Run** (with local Before/After step screenshot previews and a
-blur/privacy toggle), **Runner**, **Phone**, and **Settings**. **Runner** runs
-workflows that OpenAdapt Cloud sends to this computer; it's off until you turn
-it on.
+Choose your platform at [openadapt.ai/download](https://openadapt.ai/download).
+The [Desktop 0.35.6 release](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.6)
+includes six native installers.
 
-| Operating system | Installer |
-|---|---|
-| Windows | `.msi` or `.exe` |
-| macOS (Apple silicon or Intel) | `.dmg` |
-| Linux | `.AppImage` or `.deb` |
+| System | File | Build |
+|---|---|---|
+| macOS Apple silicon | arm64 `.dmg` | Ad hoc signature, no Apple notarization |
+| macOS Intel | x86_64 `.dmg` | Ad hoc signature, no Apple notarization |
+| Windows x64 | `.msi` or `.exe` | No publisher signature |
+| Linux x64 | `.AppImage` or `.deb` | GitHub attestation |
 
-The Windows and Linux installers are unsigned, and the macOS installers are
-ad-hoc signed, so your operating system may warn on first launch. Before you
-override that warning, check the file against the release's `SHA256SUMS`. The
-release also includes a CycloneDX software bill of materials. See
-[Release integrity](../security/release-integrity.md).
+Download `SHA256SUMS` from the same release. [Check the SHA-256 digest](../security/release-integrity.md#check-a-download)
+for the exact filename before opening it. Stop if the digest differs.
 
 ## 2. Grant permissions
-
-Until these are granted, recordings come out blank and the operating system
-shows no error.
 
 === "macOS"
 

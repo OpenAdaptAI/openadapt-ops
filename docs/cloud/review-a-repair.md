@@ -1,17 +1,14 @@
 ---
 description: >-
-  Review a repaired workflow in OpenAdapt Cloud before the runner tests it.
-  Cloud records the decision; it never applies a repair.
+  Review a proposed workflow change in OpenAdapt Cloud before the runner tests it.
 ---
 
 # Review a repair
 
-When a run stops because the application changed, a repair proposes a new
-version of the workflow. Before the runner tests it, a person reviews what
-changed. You can do that review in Cloud instead of at the runner. Cloud only
-records the decision; the runner's own steps still decide whether the repair
-is used. See [Handle a halt](../how-to/handle-a-halt.md#5-promote-the-repaired-program)
-for the full sequence.
+If the app changed and a run stopped, compare the proposed repair with
+the current workflow. Cloud records your decision. The runner tests an
+approved candidate before activating it. See
+[Handle a halt](../how-to/handle-a-halt.md#5-promote-the-repaired-program).
 
 ## 1. Send the candidate to Cloud
 

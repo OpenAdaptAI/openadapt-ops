@@ -6,9 +6,9 @@ description: >-
 
 # Build a program from several demonstrations
 
-One demonstration compiles into a straight list of steps with fixed values.
-This page covers the ways to turn that into a program that takes inputs,
-handles more than one path, repeats over a list, or crosses applications.
+Use parameters for values that change between runs. Record a second
+demonstration when the steps also change. For repeated entries, use a
+worklist. For tasks that span apps, chain programs.
 
 ## Make typed values into inputs
 

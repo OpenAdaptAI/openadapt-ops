@@ -6,11 +6,10 @@ description: >-
 
 # Verify agents in cloud sandboxes and private VPCs
 
-You can run OpenAdapt verification around any browser or sandbox agent without
-moving your agent code into OpenAdapt. `openadapt wrap` accepts a remote Chrome
-DevTools Protocol (CDP) WebSocket URL for hosted browsers, uploads signed
-receipts to `app.openadapt.ai` when you pass `--upload`, and `openadapt connect`
-links a private Windows, Linux, or VPC runner over outbound HTTPS.
+Choose a sandbox authorized for your data. The remote browser provider
+can see its session. Route browser actions through OpenAdapt's MCP
+tools for checks. A direct browser connection can bypass those checks.
+Use `--upload` only if your team permits sending the signed receipt to Cloud.
 
 ## Browserbase (remote CDP)
 
@@ -36,9 +35,9 @@ falls back to `BROWSERBASE_CONNECT_URL`.
 
 ## Browser Use
 
-Wrap any `browser-use` Python script in one line. Your script keeps its own
-model key and browser logic; OpenAdapt gates each save, reads back the target
-record, and writes a signed receipt.
+Adapt the agent to use the endpoint in `OPENADAPT_MCP_URL` and the bearer
+token in `OPENADAPT_MCP_TOKEN`. A script that only uses its own browser
+driver won't supply the wrapper with a trace.
 
 ```bash
 pip install -U openadapt browser-use
@@ -51,16 +50,10 @@ openadapt wrap \
   -- python browser_use_agent.py
 ```
 
-Inside `browser_use_agent.py`, connect your browser session to
-`os.environ["OPENADAPT_CDP_URL"]` (when driving a remote CDP browser) or call
-the local MCP endpoint in `OPENADAPT_MCP_URL`.
-
 ## E2B and Daytona sandboxes
 
 Install `openadapt` inside your E2B or Daytona container image (or at sandbox
-startup) and pass `OPENADAPT_CLOUD_KEY` as a sandbox environment variable. Each
-wrapped run verifies the write inside the container and posts the signed receipt
-to `https://app.openadapt.ai`.
+startup) and pass `OPENADAPT_CLOUD_KEY` as a sandbox environment variable. With `--upload`, OpenAdapt sends the receipt to Cloud if the run produced one.
 
 ```bash
 # Inside your E2B or Daytona sandbox

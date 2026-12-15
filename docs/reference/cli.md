@@ -1,33 +1,39 @@
 ---
 description: >-
-  Every openadapt and openadapt flow command in openadapt 1.23.0 and
-  openadapt-flow 3.3.0, what it does, and its main options.
+  Choose a command for agent tasks, local replay, approvals, verification or deployment.
 ---
 
 # Command reference
 
-`pip install openadapt` installs the `openadapt` command. It has a few
-commands of its own and passes two groups through to the engine:
+Run `uvx --python 3.12 openadapt@latest quickstart` for the local sample.
+Install with `python -m pip install --upgrade openadapt` to use the commands
+below. Check installed versions with `openadapt version`.
 
-- `openadapt flow ...` runs `openadapt-flow`, the compiler and runtime.
-- `openadapt agent ...` runs `openadapt-agent`, the MCP server.
+These examples cover OpenAdapt 1.28.0 and Flow 4.2.0. See
+[launcher and agent help](cli-help.md) and [all Flow commands](flow-commands.md)
+for the options generated from the released packages.
 
-Every command takes `--help`, which is the authority for its options. This
-page lists the commands in `openadapt` 1.23.0 and `openadapt-flow` 3.3.0.
-[All Flow commands](flow-commands.md) lists every Flow command and subcommand
-with its long options, generated from the released package.
-[Launcher and agent help](cli-help.md) has the full `--help` text of every
-`openadapt` and `openadapt agent` command.
+## Wrap an agent
+
+| Command | Purpose |
+|---|---|
+| `openadapt wrap --task task.json -- COMMAND` | Let an agent use the local MCP endpoint. Add `--person "Your Name"` before `--` for attended admission. |
+| `openadapt wrap run --task task.json` | Run an admitted program locally with its declared inputs. Add `--param NAME=VALUE` for each input. |
+| `openadapt wrap --url URL --on-screen TEXT -- COMMAND` | Run 0 preview. Review each save at the terminal. Add `--learn` to keep a trace-based YAML draft. |
+| `openadapt wrap init` | Preview. Create a starter task and fill in its required fields. |
+| `openadapt wrap pin task.draft.yaml --person NAME` | Preview. Review the task at a terminal and write the pinned file and its `.sha256` lockfile. |
+
+See [Wrap an agent](../how-to/wrap.md) for preview availability, local
+masking, temporary Claude Code and Codex configuration and retry rules.
 
 ## Launcher commands
 
 | Command | What it does |
 |---|---|
-| `openadapt quickstart [--break-it] [--watch] [--open] [--out DIR]` | Runs the bundled tutorial: records, compiles, certifies, and runs a save against a test app, then confirms it through the app's API. `--break-it` adds a second run against a backend that fakes success. The browser runs hidden; `--watch` shows its window and `--open` opens the Seal page at the end. See [Quickstart](../tutorials/quickstart.md). |
+| `openadapt quickstart [--watch] [--open] [--out DIR]` | Run the [sample](../tutorials/quickstart.md), check the saved note and resume a batch after restart. Use `--watch` to show the browser or `--open` to open the receipt. |
 | `openadapt setup [--client CLIENT] [--dry-run] [--undo]` | Adds the OpenAdapt MCP server and skill to Claude Code, Cursor, Codex, and Gemini CLI, for each one installed. Prints every change; `--undo` reverses them. |
-| `openadapt wrap` | Runs an agent task once, then reuses its checked compiled tool. |
 | `openadapt verify serve` | Serves write verification to any MCP client: each write an agent makes gets a verified receipt or a refusal. Python agents use `openadapt.verify` instead. `openadapt verify ledger` lists, reconciles, and releases writes whose outcome isn't known yet. |
-| `openadapt shadow` | Checks each write an agent makes against the system of record, without blocking it. Same as `openadapt flow shadow`. |
+| `openadapt shadow` | Checks each write an agent makes against the configured record source, without blocking it. Same as `openadapt flow shadow`. |
 | `openadapt record`, `openadapt compile`, `openadapt run` | Same as `openadapt flow record`, `compile`, and `run`, with the same options. |
 | `openadapt pull NAME [--list]` | Downloads a packaged workflow. Same as `openadapt flow pull`. |
 | `openadapt bench medplum` | A public benchmark you can rerun: your agent writes to a local Medplum and OpenAdapt checks every write. |
@@ -44,7 +50,7 @@ with its long options, generated from the released package.
 
 | Verb | What it does |
 |---|---|
-| [`demo`](#try-it) | Shows a checked run and a run where the app fakes success, side by side, on test data. |
+| [`demo`](#try-it) | Compares a verified run with a stopped run on sample data. |
 | [`tutorial`](#try-it) | The engine side of `openadapt quickstart`. |
 | [`demo-record`](#try-it) | Serves the MockMed test app and records the standard triage demonstration. |
 | [`record`](#record) | Records a demonstration in a browser, on the desktop, or in an RDP or Citrix client window. |
@@ -71,10 +77,10 @@ with its long options, generated from the released package.
 | [`certify`](#check) | Checks a bundle against a policy. |
 | [`qualify`](#check) | Manages and runs a bundle's qualification against normal and fault cases. |
 | [`propose-qualification`](#check) | Same as `qualify propose`. |
-| [`verify-run`](#check) | Reads the system of record and rules on a save that an agent, a script, or a person reported. |
-| [`known-ids`](#check) | Admits a system-of-record export as the known-ID list that look-alike identity checks use. |
+| [`verify-run`](#check) | Reads the configured record source and rules on a save that an agent, a script, or a person reported. |
+| [`known-ids`](#check) | Admits a system-of-record export as the known-ID list that identity checks use. |
 | [`reconcile`](#check) | Checks that the systems in a prior authorization or claim agree, and reports each mismatch. |
-| [`shadow`](#check) | Checks each write an agent makes against the system of record, without blocking it, and writes a report. |
+| [`shadow`](#check) | Checks each write an agent makes against the configured record source, without blocking it, and writes a report. |
 | [`countersign`](#check) | Timestamps, countersigns, and discloses fields of a receipt, and exports a dossier. |
 | [`receipt`](#check) | Checks a signed write receipt offline, or exports the keys that check it. |
 | [`redact-report`](#check) | Removes session tokens and credentials from a run's `report.json` so it can be signed again. Keeps the original locally. |
@@ -93,7 +99,7 @@ with its long options, generated from the released package.
 | [`attach-seal`](#run) | Adds Cloud's countersignature to a `VERIFIED` run's receipt. |
 | [`bench`](#inspect) | Replays a bundle many times against MockMed and summarizes. |
 | [`benchmark`](#inspect) | Compares compiled replay with a computer-use agent on MockMed. The agent side needs an Anthropic API key and costs money. |
-| [`silent-saves`](#inspect) | Scores a GUI agent on injected bad saves: how often it reports success while the record is wrong. Runs from a source checkout. |
+| [`silent-saves`](#inspect) | Runs a fault-injection test from a source checkout. |
 | [`teach`](#repair) | Turns a fix demonstration for a halted run into a guarded branch. |
 | [`teach-branch`](#repair) | Learns a guarded branch from two or more halts fixed the same way. |
 | [`teach-authorization`](#repair) | Creates, signs, or checks what a teaching agent may do, signed by a person's approver key. |
@@ -125,7 +131,20 @@ with its long options, generated from the released package.
 | [`serve-execute`](#operate) | Serves the Execute API locally. Its receipts are signed with a local key (without an OpenAdapt Cloud countersignature). |
 | [`service`](#operate) | Runs the unattended on-prem service, with health checks and restart. |
 | [`no-outbound`](#operate) | Lists and edits the allow list for strict no-outbound mode. |
-| [`serve-reward`](#operate) | Scores training episodes by reading the system of record. Its receipts are self-signed locally. |
+| [`at-rest`](#operate) | Inspect device keys and recipients or create a recovery key. |
+| [`encrypt`](#operate) | Encrypt a bundle into a new directory. |
+| [`exceptions`](#run) | Request a decision from a person and record the answer. |
+| [`flight`](#agents) | Record agent actions and hold clicks for review. |
+| [`gate`](#check) | Review shadow checks and enable enforcement when ready. |
+| [`handoff`](#agents) | Pass a result and receipt to another agent or verify an incoming handoff. |
+| [`hooks`](#agents) | Check writes from Claude Code or Codex against a declared contract. |
+| [`ledger`](#inspect) | List outcomes, timings, costs and fields per run. |
+| [`onboard`](#check) | Build and test a verification pack. |
+| [`plan`](#run) | Preview a batch of writes before applying it. |
+| [`proxy`](#agents) | Keep credentials separate from the agent that proposes writes. |
+| [`readiness`](#check) | Compare a candidate with staff tasks while holding saves. |
+| [`wrap-dispatch`](#agents) | Run an admitted task and manage holds when the screen changes. |
+| [`serve-reward`](#operate) | Scores training episodes by reading the configured record source. Its receipts are self-signed locally. |
 
 `certify`, `replay`, `run`, and `resume` all accept `--config deploy.yaml`.
 `record` and `compile` don't.
@@ -134,7 +153,7 @@ with its long options, generated from the released package.
 
 ```bash
 openadapt flow demo
-openadapt flow tutorial --break-it
+openadapt flow tutorial
 openadapt flow demo-record --out rec
 ```
 

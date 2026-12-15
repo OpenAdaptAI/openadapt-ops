@@ -6,10 +6,13 @@ description: >-
 
 # Check a receipt online
 
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run. Anyone who
-holds a receipt can check it: an auditor, a payer, or the system that asked
-for the run.
+Use [openadapt.ai/receipts](https://openadapt.ai/receipts) for browser
+verification. For private reports, open the local `seal.html` produced by
+`openadapt receipt view RUN_DIR`. The [seal-view verifier](../reference/receipts.md)
+checks the Ed25519 signature offline without sending the report to a server.
+
+The Cloud service below accepts Execute receipts. Only send material
+approved for that service.
 
 ## On the verification page
 
@@ -40,7 +43,7 @@ receipt's SHA-256.
 ```bash
 curl -s https://app.openadapt.ai/api/public/seals/verify \
   -H 'content-type: application/json' \
-  --data @runs/<run>/report.json
+  --data @runs/example/report.json
 ```
 
 The request body is at most 16 KB. A checked receipt returns
@@ -62,7 +65,7 @@ countersignature, pin Cloud's public keys once:
 ```bash
 pip install openadapt
 openadapt receipt keys pin       # compare the fingerprint before you confirm
-openadapt verify runs/<run>
+openadapt verify runs/example
 ```
 
 The keys are published at

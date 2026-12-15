@@ -61,7 +61,7 @@ TARGETS = ("agent", "capture", "cloud", "desktop", "docs", "flow", "openadapt")
 def _write_contract_docs(root):
     pages = {
         "index.md": (
-            "# OpenAdapt\n\nOne or more demonstrations: one or more demonstrations. "
+            "# OpenAdapt\n\nThe computer-use agent harness for regulated work. "
             "[Quickstart](tutorials/quickstart.md), "
             "[an agent](how-to/connect-an-agent.md), "
             "[release status](security/release-integrity.md), "
@@ -69,7 +69,7 @@ def _write_contract_docs(root):
         ),
         "tutorials/quickstart.md": (
             "# Quickstart\n\n`pip install openadapt`, then "
-            "`openadapt quickstart --break-it`. The halted rerun reads "
+            "`uvx --python 3.12 openadapt@latest quickstart`. The halted rerun reads "
             "`RECONCILIATION_REQUIRED`."
         ),
         "tutorials/first-workflow.md": (

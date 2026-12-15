@@ -6,10 +6,9 @@ description: >-
 
 # Handle a halt
 
-A run stops whenever it can't confirm the next step is safe: the screen
-changed, the wrong record is open, two records match, or the record check
-didn't find the save. Stopping is the designed behavior. This page covers
-what happens next.
+Check the whole run before retrying. A stop before the last action
+doesn't rule out an earlier save. If [wrap](wrap.md) reports
+`APP_UNREACHABLE`, the agent never started. Restore access and retry.
 
 ## 1. Find out why it stopped
 
@@ -18,8 +17,8 @@ openadapt flow explain runs/<run-dir>
 ```
 
 `explain` names the step, the check that failed, and the next command to
-run. The same detail is in `REPORT.md` in the run directory. A run that
-stopped before a save wrote nothing.
+run. The same detail is in `REPORT.md` in the run directory. Only `HALTED_BEFORE_EFFECT` confirms that every proposed change was
+absent or stopped before delivery.
 
 If the outcome is `RECONCILIATION_REQUIRED`, a save may have gone through.
 Have a person check the record in the application before anything else. No

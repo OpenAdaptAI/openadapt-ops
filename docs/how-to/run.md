@@ -6,11 +6,12 @@ description: >-
 
 # Run a workflow
 
-`openadapt flow replay` performs every step against the app you point it at,
-including saves. It never checks the record and ends `COMPLETED_UNVERIFIED` at
-best. `openadapt flow run` is the governed path. Before the first step it checks the program against its
-policy and, under the Standard and Regulated profiles, its seal and
-production admission. It refuses to start when a check fails.
+Use `openadapt flow run` for checked work. It checks the policy before
+starting and requires production admission for Standard and Regulated.
+
+`openadapt flow replay` performs the steps, including saves, without
+checking the record. Use it only on test data. Its best result is
+`COMPLETED_UNVERIFIED`.
 
 ## 1. Write a deployment file
 
@@ -58,7 +59,7 @@ happens once per workflow before production runs.
 `runtime.approval_mode` names another mode, under every profile. The MCP
 server passes the mode its operator set with `serve --approval-mode`; callers
 can't change it. Runs that OpenAdapt Cloud dispatches pass `not_gated`
-explicitly, and their reports say so. A run that waits longer than
+explicitly. [Prepare](../cloud/prepare-queue.md) separately holds staged actions for team review. A run that waits longer than
 `--approval-wait` (default 900 seconds, at most 14,400) stops before the
 save; `resume` can still use an answer given later.
 

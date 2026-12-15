@@ -6,12 +6,9 @@ description: >-
 
 # How hosted runs queue
 
-A hosted run is one that Cloud runs on its hosted browser runner (non-regulated
-web workflows only, no PHI). On the self-serve Team plan (`$499/mo` dedicated
-runner), an organization has at most one hosted run in progress at a time per
-runner. Managed Production plans (from `$2,000/mo`, with zero-egress local or
-VPC deployment) can allow custom concurrency. For prices, see
-[openadapt.ai/pricing](https://openadapt.ai/pricing).
+The managed browser runner handles non-regulated web workflows without
+protected health information. A standard hosted slot runs one job at a
+time. Check your [plan](https://openadapt.ai/pricing) for concurrency limits.
 
 ## What happens when you start a run
 

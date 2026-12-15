@@ -17,19 +17,19 @@ DOCS_DIR = ROOT / "docs"
 MKDOCS_FILE = ROOT / "mkdocs.yml"
 
 REQUIRED_PUBLIC_PAGES = {
-    # The home page routes developers and reviewers, states the demonstration
-    # model plainly, and points at the live release status and the limits.
+    # The home page routes developers and reviewers, states the harness
+    # purpose plainly, and points at the live release status and the limits.
     "index.md": (
-        "one or more demonstrations",
+        "The computer-use agent harness for regulated work.",
         "tutorials/quickstart.md",
         "how-to/connect-an-agent.md",
         "security/release-integrity.md",
         "explanation/limits.md",
     ),
-    # Fault-first onboarding: the first run shows a refused false success.
+    # The install-free sample shows when a person needs to check the record.
     "tutorials/quickstart.md": (
         "pip install",
-        "--break-it",
+        "uvx --python 3.12 openadapt@latest quickstart",
         "RECONCILIATION_REQUIRED",
     ),
     "how-to/connect-an-agent.md": (

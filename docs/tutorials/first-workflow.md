@@ -8,15 +8,13 @@ first_write_admission: qualification_required
 
 # Automate your first workflow
 
-In this tutorial you record a short task in your own web application, compile
-it into a workflow program, read what it compiled into, and replay it. You'll
-use a task that only reads data, so nothing you do here can change a record.
-Workflows that save data need a record check and qualification first; the
-last section points to those guides.
+Record a read-only task, inspect the steps and replay it in a test app.
+Choose a task that makes no changes. A workflow that saves data needs
+record checks and qualification before production use.
 
 You need:
 
-- Python 3.11 or 3.12 (`uvx --python 3.12` manages this for you).
+- [A supported Python version](../reference/compatibility.md), such as 3.12.
 - A test or staging copy of a web application you can sign in to.
 - A short task in it that doesn't save anything, such as opening a test
   record and viewing one field.

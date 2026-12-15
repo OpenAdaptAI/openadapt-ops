@@ -8,10 +8,13 @@ description: >-
 
 ## The deployment file
 
-One YAML file wires a deployment. `certify`, `replay`, `run`, and `resume`
-all read it with `--config deploy.yaml`. Command-line options override single
-fields. Every section is optional: an empty file is a valid deployment that
-runs locally, checks no records, and makes no outbound calls.
+`certify`, `replay`, `run`, and `resume` all accept `--config deploy.yaml`.
+Command-line options override the corresponding YAML fields. An empty
+file selects local execution with no configured record checks or outbound
+services.
+
+For an agent's task definition, see [Wrap an agent](../how-to/wrap.md).
+Its `--task` file has a different format.
 
 Start from a draft bound to one bundle:
 

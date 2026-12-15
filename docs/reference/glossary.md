@@ -1,14 +1,11 @@
 ---
 description: >-
-  The one list of terms the OpenAdapt docs use, each in plain words, with the
-  name the engine uses in files and commands.
+  Definitions of OpenAdapt terms and the names used in commands and reports.
 ---
 
 # Glossary
 
-<span id="in-plain-words"></span>Every page in these docs uses the terms below with these meanings. Where the
-engine uses a different name in its files or commands, that name follows in
-parentheses.
+<span id="in-plain-words"></span>
 
 <span id="admission"></span>**Admission**
 :   A signed record that one exact version of a program passed qualification
@@ -32,8 +29,9 @@ parentheses.
     it the program. `openadapt flow encrypt` writes an encrypted copy.
 
 <span id="canary"></span>**Canary**
-:   The first few runs of a repaired program after it's activated. Any wrong
-    success or failed check switches back to the previous version.
+:   A test run before wider use. In [wrap](../how-to/wrap.md), it uses
+    different inputs and can save a real record. After a repair, a failed
+    canary switches back to the previous version.
 
 <span id="certify"></span>**Certify**
 :   Check a program against a policy. A property of the program alone.
@@ -69,6 +67,10 @@ parentheses.
 :   A designed stop: the run refused to act because a check failed. The
     report says which check and why.
 
+<span id="mcp"></span>**MCP**
+:   Model Context Protocol. An agent uses it to call tools that OpenAdapt
+    exposes, such as a browser action or an admitted workflow.
+
 <span id="model-grounding"></span>**Model grounding**
 :   Asking an AI vision model where a target is when the recorded control
     can't be found. Off by default. When on, screenshots can leave the
@@ -77,6 +79,10 @@ parentheses.
 <span id="policy"></span><span id="certification-policy"></span>**Policy**
 :   A set of rules a program must meet to run, such as "every save has a
     right-record check". Built in: `clinical-write` and `permissive`.
+
+<span id="prepare"></span>**Prepare**
+:   The [Cloud queue](../cloud/prepare-queue.md) where reviewers approve
+    or reject a proposed action before submission.
 
 <span id="profile"></span>**Profile**
 :   The set of requirements a run is held to: `demo`, `standard`, or
@@ -89,21 +95,18 @@ parentheses.
     environment.
 
 <span id="receipt"></span>**Receipt**
-:   A signed, itemized record of one run: what it changed, how each change
-    was checked, and who signed it. It doesn't grade the run. It holds only
-    counts and digests (never record values). Check one with `openadapt verify`. See
-    [Receipts](receipts.md).
+:   A signed report of a run. Verify it with `openadapt verify` and
+    check the outcome separately. Share only the public summary. Keep
+    the [private receipt](receipts.md) and supporting files local.
 
 <span id="reconciliation"></span>**Reconciliation**
 :   A person checking the record after a run ended
     `RECONCILIATION_REQUIRED`, because a save may or may not have landed.
 
 **Record check** (effect check)
-:   A post-action check of the target record or screen state (`effects`),
-    graded on a four-level ladder: `system_of_record` (API, database, FHIR, or
-    file store), `separate_session`, `reopened` (idempotent reload or reopen),
-    or `same_screen` (bounded check on the settled screen). Every run report
-    and receipt records the weakest level reached as `checked_how`.
+:   Compare the saved values on the intended record with the expected ones.
+    `checked_how` records the method, such as reopening the record.
+    See [How a save is checked](../explanation/verification.md).
 
 <span id="recording"></span>**Recording**
 :   The folder `record` writes: the steps, screenshots, and what each step
@@ -117,6 +120,11 @@ parentheses.
 **Right-record check** (identity check)
 :   A check before an action that the screen shows the record the inputs
     name, for example the right patient's banner.
+
+<span id="run-0"></span>**Run 0**
+:   An [attended browser run](../how-to/wrap.md) that starts with a URL.
+    A person approves each save. The optional YAML draft describes the
+    task for review.
 
 <span id="run-report"></span>**Run report**
 :   `REPORT.md` and `report.json` in the run directory: every step, how its
@@ -133,8 +141,9 @@ parentheses.
     surface.
 
 <span id="system-of-record"></span>**System of record**
-:   The application's own store of the data, such as its database or API,
-    as opposed to what its screen shows.
+:   The app that holds the record. Flow uses the specific code
+    `system_of_record` for an independent read, such as an optional
+    read-only API or file export.
 
 <span id="teach"></span>**Teach**
 :   Record only the steps that fix a halt and add them to the program as a

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import xml.etree.ElementTree as ET
@@ -10,12 +11,10 @@ REPO = Path(__file__).parents[1]
 CSS = (REPO / "docs/stylesheets/brand.css").read_text(encoding="utf-8")
 MKDOCS = (REPO / "mkdocs.yml").read_text(encoding="utf-8")
 LOGO = (REPO / "docs/assets/logo.svg").read_text(encoding="utf-8")
-TOKENS = json.loads(
-    (REPO / "docs/stylesheets/vendor/openadapt-web/tokens.json").read_text(
-        encoding="utf-8"
-    )
-)
-COLOR = TOKENS["color"]
+THEME = (REPO / "docs/stylesheets/semantic-theme.css").read_text(encoding="utf-8")
+VENDOR = json.loads(
+    (REPO / "docs/stylesheets/vendor/semantic-theme/semantic-theme.json").read_text()
+)["themes"]
 
 
 def _luminance(hex_color: str) -> float:
@@ -27,16 +26,6 @@ def _luminance(hex_color: str) -> float:
         for channel in channels
     ]
     return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
-
-
-def _mix(foreground: str, background: str, percent: float) -> str:
-    """Reproduce `color-mix(in srgb, foreground <percent>, background)`."""
-    channels = []
-    for index in (1, 3, 5):
-        front = int(foreground[index : index + 2], 16)
-        back = int(background[index : index + 2], 16)
-        channels.append(round(front * percent + back * (1 - percent)))
-    return "#%02x%02x%02x" % tuple(channels)
 
 
 def _contrast(foreground: str, background: str) -> float:
@@ -65,82 +54,72 @@ def test_focus_and_reduced_motion_apply_beyond_document_content() -> None:
     assert "transition-duration: 0.01ms !important" in CSS
 
 
-def test_light_and_dark_link_states_meet_wcag_aa_contrast() -> None:
-    """Measure the colours brand.css actually resolves to, not a copy of them.
+def test_site_v3_palette_and_contrast() -> None:
+    for scheme, base, canvas, link in [
+        ("slate", "dark", "#05080d", "#79adff"),
+        ("default", "light", "#f7f9fc", "#1f4fbf"),
+    ]:
+        colors = VENDOR[base].copy()
+        # Apply local scheme overrides, followed by shared aliases.
+        for selector in (f'[data-md-color-scheme="{scheme}"]', "[data-md-color-scheme]"):
+            block = THEME.split(selector + " {", 1)[1].split("}", 1)[0]
+            colors.update(re.findall(r"(--oa-[\w-]+): ([^;]+);", block))
 
-    Every value below is read from the vendored canonical tokens, or derived
-    from them by the same color-mix() brand.css writes. A palette change
-    upstream is therefore re-measured here rather than silently trusted.
-    """
-    ground = COLOR["--surface"]
-    raised = COLOR["--surface-raised"]
-    inset = COLOR["--inset-bg"]
-    inset_raised = COLOR["--inset-raised"]
-    inset_text = COLOR["--inset-text"]
+        def role(name: str) -> str:
+            value = colors[f"--oa-{name}"]
+            while value.startswith("var("):
+                value = colors[value[4:-1]]
+            return value
 
-    light_states = (
-        COLOR["--accent-verified"],
-        COLOR["--accent-verified-hover"],
-        COLOR["--link-visited"],
-        COLOR["--text-secondary"],
-        COLOR["--text-tertiary"],
-    )
-    for foreground in light_states:
-        assert _contrast(foreground, ground) >= 4.5
-        assert _contrast(foreground, raised) >= 4.5
-
-    dark_states = (
-        COLOR["--inset-ok"],
-        _mix(COLOR["--inset-ok"], raised, 0.70),
-        _mix(COLOR["--link-visited"], inset_text, 0.30),
-        _mix(inset_text, inset, 0.70),
-        _mix(COLOR["--focus-ring"], inset_text, 0.35),
-    )
-    for foreground in dark_states:
-        assert _contrast(foreground, inset) >= 4.5
-        assert _contrast(foreground, inset_raised) >= 4.5
+        assert role("canvas") == canvas
+        assert role("link") == link
+        for surface in ["canvas", "surface", "surface-raised", "surface-sunken"]:
+            for text in ["text", "text-muted", "link", "link-hover", "verified-strong",
+                         "stopped-strong", "reconcile"]:
+                assert _contrast(role(text), role(surface)) >= 4.5, (scheme, text, surface)
+        for state in ["action", "action-hover"]:
+            assert _contrast(role("on-action"), role(state)) >= 4.5
+        if scheme == "slate":
+            assert role("surface-raised") == "#0b111d"
+            assert role("verified") == "#3ad69f"
+            assert role("stopped") == "#f5b640"
 
 
-def test_docs_chrome_uses_the_public_site_system_fonts_and_paper_layout() -> None:
-    assert "font: false" in MKDOCS
-    assert "generator: false" in MKDOCS
-    assert "OpenAdapt.ai ↗: https://openadapt.ai" in MKDOCS
+def test_header_uses_local_fonts_and_defaults_to_dark() -> None:
+    assert "font: false" in MKDOCS and "generator: false" in MKDOCS
     assert "OpenAdapt.AI and MLDSAI Inc." in MKDOCS
-    # The stacks themselves live in the canonical tokens. brand.css only maps
-    # them onto Material, so assert the mapping here and the value there.
-    assert TOKENS["font"]["--font-display"].startswith("'Avenir Next'")
-    assert TOKENS["font"]["--font-body"].startswith("-apple-system")
-    assert "--oa-display-font: var(--font-display)" in CSS
-    assert "--oa-body-font: var(--font-body)" in CSS
+    for host in ["openadapt.ai", "app.openadapt.ai", "blog.openadapt.ai"]:
+        assert f"↗: https://{host}" in MKDOCS
+    assert MKDOCS.index("scheme: slate") < MKDOCS.index("scheme: default")
+    assert "prefers-color-scheme" not in MKDOCS
+    assert '--oa-font-mono: "JetBrains Mono", ui-monospace' in THEME
+    assert "--oa-display-font: var(--oa-font-display)" in THEME
+    assert "--oa-body-font: var(--oa-font-body)" in THEME
     assert ".md-grid" in CSS and "max-width: 72rem" in CSS
-    assert re.search(
-        r'\[data-md-color-scheme="default"\] \.md-header\s*\{'
-        r'[^}]*background: color-mix\(in srgb, var\(--surface-raised\) 97%,'
-        r' transparent\)',
-        CSS,
-        re.DOTALL,
-    )
-    assert re.search(
-        r'\[data-md-color-scheme="default"\] \.md-footer\s*\{'
-        r'[^}]*background: var\(--oa-ground\)',
-        CSS,
-        re.DOTALL,
-    )
 
 
-def test_docs_actions_and_logo_match_the_ink_on_paper_chrome() -> None:
-    assert re.search(
-        r"\.md-typeset \.md-button\s*\{[^}]*border-radius: 9999px",
-        CSS,
-        re.DOTALL,
-    )
+def test_logo_keeps_both_apex_gate_paths_in_each_scheme() -> None:
     logo = ET.fromstring(LOGO)
-    view_box = [float(value) for value in logo.attrib["viewBox"].split()]
-    assert view_box[2] / view_box[3] >= 4.5
-    assert all(
-        "textLength" not in element.attrib and "lengthAdjust" not in element.attrib
-        for element in logo.iter()
-    )
-    assert 'content: "Docs"' in CSS
-    assert "instead of reducing it to “Docs”" in CSS
-    assert "filter: brightness(0) invert(1)" in CSS
+    favicon = ET.parse(REPO / "docs/assets/favicon.svg")
+    assert logo.attrib["viewBox"] == "0 0 40 40"
+    paths = logo.findall("{*}path")
+    assert len(paths) == 2
+    assert [p.attrib["d"] for p in paths] == [
+        p.attrib["d"] for p in favicon.findall("{*}path")
+    ]
+    assert "var(--oa-link," in paths[0].attrib["fill"]
+    assert "var(--oa-pointer," in paths[1].attrib["fill"]
+    assert "--oa-pointer: var(--oa-verified)" in THEME
+    assert "--oa-pointer: var(--oa-text)" in THEME
+    assert "filter: brightness" not in CSS
+    assert re.search(r"\.md-typeset \.md-button\s*\{[^}]*border-radius: 9999px", CSS)
+
+
+def test_local_jetbrains_mono_font_and_license() -> None:
+    fonts = REPO / "docs/stylesheets/vendor/jetbrains-mono"
+    assert "vendor/jetbrains-mono/JetBrainsMono-Variable.woff2" in THEME
+    for filename, digest in {
+        "JetBrainsMono-Variable.woff2": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+        "OFL.txt": "403581b69dac5cff4079205e01c6b467e56af449ecbd7247693ddb1baafa005b",
+    }.items():
+        assert hashlib.sha256((fonts / filename).read_bytes()).hexdigest() == digest

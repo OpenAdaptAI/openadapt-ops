@@ -17,9 +17,9 @@ can leave your network.
 | Artifact | Holds identifiers? | Where it stays |
 |---|---|---|
 | Recording, bundle, `report.json` | Yes, on purpose: the right-record check and the audit trail need the literal identifiers | Inside your boundary. Encrypt with `OPENADAPT_BUNDLE_KEY` and an encrypted disk. |
-| `REPORT.md` | Free text is scrubbed; screenshots are redacted when scrubbing is on | Inside your boundary. Review before sharing. |
+| `REPORT.md` | May contain identifiers. Scrubbing depends on settings below | Inside your boundary. Review before sharing. |
 | Sanitized copy | Reviewed and approved by a person | May go to OpenAdapt Cloud after approval |
-| Receipt | No. Only counts, digests, closed values, and versions | Safe to share |
+| Public receipt card | Counts, digests, commitments and versions | Review before sharing |
 | Halt report or decision task sent to Cloud | No. Closed values, counts, and digests; no free text or images | OpenAdapt Cloud |
 
 Treat recordings, bundles, and run folders as protected data. Limit who can
@@ -27,17 +27,23 @@ read them, and keep them on an encrypted disk.
 
 ## Scrubbing
 
-Scrubbing uses the `openadapt-privacy` package,
-which finds personal and health data with named-entity recognition, through
-one path in the engine:
+Install the local scrubber and its language model in the same Python
+environment as OpenAdapt. To require masking in a shell session:
 
-- `REPORT.md` passes every free-text field through the scrubber.
-- Saved step screenshots go through image redaction when scrubbing is on.
-- `OPENADAPT_FLOW_SCRUB=on` requires the scrubber: if it isn't installed,
-  the run stops before writing plain text. The on-premises queue refuses
-  to start without it.
-- Without the `privacy` extra, writing text that looks like an identifier
-  prints a warning so it never fails silently.
+```bash
+python -m pip install "openadapt[privacy]"
+python -m spacy download en_core_web_sm
+export OPENADAPT_FLOW_SCRUB=on
+```
+
+- `on` requires the scrubber and includes saved images. If the scrubber
+  is unavailable, the run stops.
+- `auto` uses the installed scrubber when available. Without it, text can
+  be written in clear with a warning. Set `OPENADAPT_FLOW_SCRUB_IMAGES=1`
+  for saved images.
+- Test masking on synthetic data. Inspect what the agent can see and the
+  files you intend to share. A wrapped command can contact its own model
+  service. Keep raw values out of prompts, URLs and shell arguments.
 
 The right-record check's evidence keeps literal identifiers, because
 scrubbing them would make the check impossible. That evidence stays inside
@@ -45,8 +51,7 @@ your boundary.
 
 ## Nothing raw is uploaded
 
-The only way an artifact reaches OpenAdapt Cloud is a sanitized copy that a
-person approved:
+For recording or bundle uploads, send only a sanitized copy that a person approved.
 
 1. `openadapt flow sanitize` writes a redacted copy and a list of every file
    and change. The original is never modified.
@@ -95,10 +100,11 @@ to the network; see
 
 ## Encryption
 
-- **At rest:** optional AES-256-GCM for the bundle, target crops, and
-  checkpoints with `OPENADAPT_BUNDLE_KEY`, on top of your disk encryption.
-  Regulated runs refuse an unencrypted bundle. You own key management:
-  storage, rotation, and escrow.
+- **At rest** Flow encrypts recordings, bundles and run folders by default.
+  Use `openadapt flow at-rest status` to inspect the keys and policy.
+  Back up the keys separately from the artifacts. Keep unencrypted exports
+  such as the quickstart's offline HTML page private. Regulated runs require
+  an encrypted bundle. See [configuration](../reference/configuration.md).
 - **In transit:** Cloud APIs use HTTPS. Flow refuses plain `http://` to the
   Windows agent server on any host other than `localhost`, because
   screenshots can show patient data.

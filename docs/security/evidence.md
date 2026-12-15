@@ -1,14 +1,13 @@
 ---
 description: >-
-  What OpenAdapt has been tested on, on which surface, and how, with the
-  retained report for each result.
+  Test results and source reports for browser, desktop, RDP and Citrix runs.
 ---
 
 # Evidence
 
-This page lists what has been tested and how. The systems OpenAdapt has been
-validated on, and its engineering limits, are in
-[Limits](../explanation/limits.md#validated-on).
+Each report covers the named task and environment. See
+[Limits](../explanation/limits.md#validated-on) before applying a result to
+your workflow.
 
 ## Surfaces
 
@@ -16,15 +15,17 @@ validated on, and its engineering limits, are in
 |---|---|---|
 | Web | Required CI and field runs | The full pipeline on every CI build, plus third-party OpenEMR and openIMIS runs on test copies with synthetic data |
 | macOS desktop | Counted trials | 3 of 3 TextEdit runs with exact file contents checked; refused a case with two matching windows without changing either file |
-| Windows desktop | Counted trials | 3 of 3 WinForms runs with the saved rows confirmed in SQLite; 3 of 3 refusals for stale and ambiguous targets |
+| Windows desktop | Counted trials | 3 of 3 WinForms runs completed. OpenAdapt refused 3 of 3 stale targets and 3 of 3 ambiguous targets. |
 | Linux desktop | Required CI and counted trials | A real GTK3 workflow in CI: three confirmed saves, three refusals for an ambiguous target, three for a stale one |
 | RDP | Counted trials | 3 of 3 runs over a real network into Windows 11 through the Aardwolf client, with the files checked through guest tools |
 | Citrix | Required CI and a stand-in | 3 normal and 3 drift runs on a Citrix stand-in with no web page structure, driven from pixels |
 
-The detail and the retained reports for each row:
+These reports describe specific lab setups. In your app, check the form
+closed without an error and the saved values are visible. Reopen the
+record when needed. See [How verification works](../explanation/verification.md).
 
-**Windows.** The counted `20260717-candidate-56759c8-v2` WinForms run
-completed 3/3 trials, an independent SQLite read confirmed 3/3 saves, and
+**Windows lab.** The counted `20260717-candidate-56759c8-v2` WinForms run
+completed 3/3 trials. In this test fixture an independent SQLite read confirmed 3/3 saves. The
 stale-target and ambiguous-target controls each refused 3/3, with 0 silent
 incorrect successes, 0 over-halts, and 0 model calls. The report also keeps
 earlier diagnostic runs that were rejected; they aren't counted. It covers

@@ -6,11 +6,9 @@ description: >-
 
 # Answer a halt from a phone
 
-When a run stops and waits for a person, the question can reach a phone in
-two ways: Flow's hosted lane through OpenAdapt Cloud, or the decision portal
-in OpenAdapt Desktop. In both, the phone sends back one answer. The runner
-then reads the live application again and repeats its checks before anything
-continues. An answer is never proof that a save happened.
+Answer a paused run through OpenAdapt Cloud or the Desktop decision portal.
+The runner checks the app again before continuing. If a save may have
+happened, [check the record](handle-a-halt.md) before authorizing a retry.
 
 | | Hosted lane | Desktop decision portal |
 |---|---|---|
@@ -67,7 +65,7 @@ The two are independent. A deployment can run either one, both, or neither.
 4. On the phone, open `app.openadapt.ai`, sign in, and go to
    **Attention**. To get a notification, press **Notify this browser** there.
    On an iPhone or iPad, add the page to the Home Screen first, open it from
-   there, and then press **Notify this browser**. See [Get told when a run stops](../cloud/stop-alerts.md).
+   there, and then press **Notify this browser**. See [Get alerts when a run stops](../cloud/stop-alerts.md).
 
 Each cycle, the runner publishes every open pause. When an answer comes back,
 the runner applies it only if it names a pause that is open now. An answer for

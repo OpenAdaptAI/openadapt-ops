@@ -6,11 +6,10 @@ description: >-
 
 # How OpenAdapt works
 
-OpenAdapt is a compiler and a runtime for data-entry work in applications
-that have no usable API. A person or an agent shows OpenAdapt the task one or
-more times. OpenAdapt compiles what it saw into a program. The program runs the
-same steps every time, checks each one, and stops when it can't confirm the
-next step is safe.
+OpenAdapt checks what an agent does in an app. It can mask private inputs
+locally, hold a submission for approval and reopen the record to check the
+saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
+[record a workflow](../how-to/record.md) to repeat it with new inputs.
 
 <figure class="oa-diagram-frame">
 <svg viewBox="0 0 980 280" role="img" aria-labelledby="oa-how-title oa-how-desc">
@@ -121,39 +120,20 @@ next step is safe.
 
 ## Compiled replay without a model loop
 
-A computer-use agent decides each click by sending screenshots to a model.
-OpenAdapt makes those decisions once, at compile time, from the
-demonstrations. At run time it replays the compiled steps. A healthy run makes
-zero model calls, so it costs nothing per step, does the same thing every
-time, and sends no screens anywhere.
-
-The compiled program is a file you can read. `openadapt flow visualize`
-draws each step, how it finds its target, and which checks guard it.
+A compiled workflow stores the steps, targets and checks in a bundle.
+Inspect them with `openadapt flow visualize`. An admitted program can run
+locally without sending each step to a model.
 
 ## Three checks around every save
 
-Each step that changes a record is guarded three ways:
+1. Match the identifier on screen to the record the task names.
+2. Review the proposed action and values when the approval policy asks.
+3. Check that the form closed without an error and the intended values
+   appear. Reopen the record when necessary. The report names the
+   [check method](verification.md) in `checked_how`.
 
-1. **Before acting**, a right-record check confirms the screen shows the
-   record the inputs name, for example the right patient.
-2. **The action** itself: the click or the typing, on a target found the
-   same way it was found in the demonstration.
-3. **After acting**, a record check confirms the target state on a graded
-   four-level ladder. When the app exposes an API, database view, FHIR
-   endpoint, or file export, OpenAdapt reads the system of record directly
-   (`system_of_record`). Otherwise it checks through a separate read-only
-   session (`separate_session`), an idempotent same-session reload or reopen
-   (`reopened`), or a bounded check on the settled screen (`same_screen`, for
-   in-place edits, non-idempotent flows, and closed apps without reload). Every
-   report and receipt stamps `checked_how` so you see how the change was
-   checked; `Standard` accepts any confirmed level at or above
-   `minimum_readback`, while `Regulated` requires at least `separate_session`
-   or `system_of_record`.
-
-If any check fails or can't tell, the run stops. When it stops before the
-save, nothing was written. When the save may have gone through but couldn't
-be confirmed, the run ends `RECONCILIATION_REQUIRED` and never retries on its
-own; a person checks the record.
+If a save may have gone through, the run stops for reconciliation.
+Check the record before anyone retries.
 
 ## From demonstration to production
 
@@ -163,9 +143,6 @@ own; a person checks the record.
 | Certified | The program meets a policy's rules, for example every save has a right-record check. |
 | Qualified | In a test copy of the real environment, the program saved correctly on the normal case and stopped on five deliberate faults. |
 | Admitted | A signed admission lets that exact program version run under the Standard or Regulated profile. |
-
-Compiling isn't certifying, and certifying isn't qualifying. Each stage is a
-separate gate, and the run report says which ones a run passed.
 
 ## When the screen changes
 
@@ -184,12 +161,10 @@ replaces the old one. See [Handle a halt](../how-to/handle-a-halt.md).
 
 ## What a run leaves behind
 
-Every run writes a report with each step, how its target was found, every
-check and its result, and the number of model calls. A `VERIFIED` run also
-writes a receipt that's safe to share: a signed, itemized record of what the
-run changed, how each change was checked, and who signed it. A run that
-OpenAdapt Cloud Execute tracked can also carry Cloud's countersignature.
-Anyone can check a receipt offline. See [Files and evidence](../reference/artifacts.md).
+Flow records the steps, checks, outcome and model calls in the run report.
+The signed [receipt](../reference/receipts.md) lets you verify the signer
+and the reported result offline. Keep [private files](../reference/artifacts.md)
+on the runner.
 
 ## Where it runs
 

@@ -6,12 +6,11 @@ description: >-
 
 # Subprocessors
 
-This page lists the third-party providers that OpenAdapt's hosted services
-use. It is for vendor-risk review and isn't a contractual subprocessor
-notice; ask for the current signed list for anything a contract must cite.
+Use this list for vendor review. Request the current signed list for
+contractual requirements.
 
-A fully local or on-premises deployment uses none of these providers at run
-time.
+A local deployment can run without these hosted services. Check the
+connections your agent and model provider make separately.
 
 ## Providers
 

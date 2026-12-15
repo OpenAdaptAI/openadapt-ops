@@ -165,7 +165,7 @@ def test_summarize_body_skips_licence_boilerplate():
         "### Bug Fixes\n\n"
         "- Harden rich action admission\n"
     )
-    assert summarize_body(body, "v1.24.0") == "Bug Fixes"
+    assert summarize_body(body, "v1.24.0") == "Harden rich action admission"
 
 
 def test_summarize_body_boilerplate_only_returns_empty():
@@ -251,9 +251,15 @@ def test_changelog_file_source_refuses_a_failed_read(mocker):
         )
 
 
-def test_repos_yml_reads_monorepo_package_changelogs():
-    """Flow and Types changelogs come from the monorepo package files."""
+@pytest.mark.parametrize("package", ["flow", "types", "agent", "desktop", "capture", "privacy"])
+def test_repos_yml_reads_monorepo_package_changelogs(package):
     by_name = {repo["name"]: repo for repo in load_repos()}
-    assert by_name["openadapt-flow"]["github"] == "OpenAdaptAI/OpenAdapt"
-    assert by_name["openadapt-flow"]["changelog_file"] == "packages/flow/CHANGELOG.md"
-    assert by_name["openadapt-types"]["changelog_file"] == "packages/types/CHANGELOG.md"
+    repo = by_name[f"openadapt-{package}"]
+    assert repo["github"] == "OpenAdaptAI/OpenAdapt"
+    assert repo["changelog_file"] == f"packages/{package}/CHANGELOG.md"
+    assert repo["public_updates"] is False
+
+
+def test_summary_keeps_wrapped_release_notes_together():
+    body = "### Features\n\n- Support Python 3.14 with\n  the vision extra. Other changes.\n- More."
+    assert summarize_body(body) == "Support Python 3.14 with the vision extra."

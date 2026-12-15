@@ -38,11 +38,8 @@ REQUIREMENTS = ROOT / "cli-reference/requirements.txt"
 # may show them only where it labels them as unreleased; each entry names the
 # page that does. Remove an entry when the release that ships it is pinned.
 UNRELEASED_OPTIONS: dict[str, set[str]] = {}
-# Subcommands that exist on OpenAdapt `main` but not in the pinned release,
-# with their long options. `encrypt` is the new name of `seal` (the receipt
-# rename, openadapt-internal#265). Remove an entry when the release that ships
-# it is pinned.
-UNRELEASED_COMMANDS: dict[str, set[str]] = {"encrypt": {"--out"}}
+# Remove preview commands from this list once the pinned parser includes them.
+UNRELEASED_COMMANDS: dict[str, set[str]] = {}
 # Flow rewrites `qualify <bundle> ...` to `qualify campaign <bundle> ...`
 # (`_qualify_default_form`), so that form takes the campaign's options.
 DEFAULT_SUBCOMMANDS = {"qualify": "qualify campaign"}
@@ -236,3 +233,23 @@ def test_documented_agent_commands_use_only_shipped_options() -> None:
         for problem in _problems(text, global_options, commands, _AGENT_COMMAND, {}):
             problems.append(f"{page.relative_to(ROOT)} {problem}")
     assert problems == [], "\n".join(problems)
+
+
+def test_wrap_guide_distinguishes_preview_from_released_flow():
+    guide = (DOCS / "how-to/wrap.md").read_text()
+    released, preview = guide.split("## Run 0 without a task file (preview)")
+    assert f"Flow {FLOW_VERSION}" in released
+    assert "openadapt wrap --task task.json" in released
+    assert "openadapt wrap --help" in released
+    assert "openadapt wrap --url" in preview
+    assert "openadapt wrap init" in preview
+    assert "openadapt wrap pin" in preview
+    assert "`verified: false`" in preview
+    assert "`SCREEN_TASK_ATTENDED_ONLY`" in preview
+
+
+def test_wrap_recovery_is_consistent_across_entry_points():
+    for page in ["how-to/wrap.md", "how-to/troubleshoot.md", "reference/outcomes.md"]:
+        guide = (DOCS / page).read_text()
+        assert "`APP_UNREACHABLE`" in guide
+        assert "`RECONCILIATION_REQUIRED`" in guide

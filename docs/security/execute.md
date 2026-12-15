@@ -70,10 +70,10 @@ Only `verified` is business success.
 Cloud's countersignature is an `ExecuteEvidenceReceiptV1` signed by
 OpenAdapt Cloud. It names
 the execution, the exact workflow version and digest, the qualification, the
-environment and runner, the outcome, the check level that confirmed the
-save, whether delivery was uncertain, and a digest of the evidence. Only a
-check level of 2 (the system of record) or 3 (a counterparty artifact) can
-back it.
+environment and runner, the outcome, the source of the check, whether
+delivery was uncertain and a digest of the evidence. Cloud requires an
+independent read (Cloud tier 2) or a counterparty artifact (tier 3)
+for this signature.
 
 A local run that ends `VERIFIED` is still reported as done, with
 `"proof": "local"`, to an agent; Cloud's countersignature is not required
@@ -84,7 +84,7 @@ check, timestamp, and countersign a receipt is in
 Anyone with the receipt can check it online or offline. See
 [Check a receipt online](../cloud/verify-a-receipt.md). To be told when an execution
 stops before any save, subscribe an endpoint to `execution.halted`; see
-[Get told when a run stops](../cloud/stop-alerts.md#the-executionhalted-webhook).
+[Get alerts when a run stops](../cloud/stop-alerts.md#the-executionhalted-webhook).
 
 `openadapt flow encrypt` is a different command: it encrypts a bundle for
 deployment and doesn't write a receipt. `openadapt flow seal` is its older

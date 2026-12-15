@@ -5,6 +5,8 @@
    duplicate canonical beside a hand-authored redirect tag. #}
 {% block site_meta %}
   <meta charset="utf-8">
+  <meta name="color-scheme" content="dark light">
+  <link rel="preload" href="{{ 'stylesheets/vendor/semantic-theme/fonts/InterTight-Variable.woff2' | url }}" as="font" type="font/woff2" crossorigin>
   <meta name="viewport" content="width=device-width,initial-scale=1">
   {% if page.meta and page.meta.description %}
     <meta name="description" content="{{ page.meta.description }}">

@@ -1,0 +1,22 @@
+<header class="md-header" data-md-component="header">
+  <div class="md-header__inner md-grid">
+    <label class="md-header__button md-icon" for="__drawer" aria-label="{{ lang.t('nav') }}">
+      {% include ".icons/material/menu.svg" %}
+    </label>
+    <a class="md-header__button md-logo" href="{{ nav.homepage.url | url }}" data-md-component="logo" aria-label="{{ config.site_name }}">
+      {% include "partials/logo.html" %}
+      OpenAdapt <span class="oa-docs-label">Docs</span>
+    </a>
+    {# Material updates the current topic on instant navigation. #}
+    <div class="md-header__title" data-md-component="header-title">
+      <span class="md-header__topic" data-md-component="header-topic">{{ page.title | e }}</span>
+    </div>
+    {% include "partials/tabs.html" %}
+    {% include "partials/palette.html" %}
+    {% include "partials/javascripts/palette.html" %}
+    <label class="md-header__button md-icon" for="__search" aria-label="{{ lang.t('search') }}">
+      {% include ".icons/material/magnify.svg" %}
+    </label>
+    {% include "partials/search.html" %}
+  </div>
+</header>

@@ -6,12 +6,17 @@ description: >-
 
 # Receipts
 
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run.
+An Ed25519 signature lets you check who signed a report and whether it
+changed. Read the recorded outcome separately. A signed `STOPPED` result
+still needs review.
 
-Every run gets one, including a run that stopped or couldn't tell whether a
-save landed. The receipt copies the run's outcome and never upgrades it. A
-`STOPPED` run with a valid signature is still a stopped run.
+To inspect the [quickstart](../tutorials/quickstart.md) offline, open
+`openadapt-quickstart/run-1/seal.html` or run
+`openadapt verify openadapt-quickstart/run-1`. The
+[seal-view](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/seal-view)
+viewer checks signatures in your browser without uploading private fields.
+[OpenAdapt Receipts](https://openadapt.ai/receipts) also offers a browser
+verifier.
 
 <figure class="oa-diagram-frame">
 <svg viewBox="0 0 980 245" role="img" aria-labelledby="oa-rcpt-title oa-rcpt-desc">
@@ -80,7 +85,7 @@ save landed. The receipt copies the run's outcome and never upgrades it. A
   </g>
 </svg>
 <figcaption class="oa-diagram-caption">
-  <span><strong>Cryptographic proof without data leakage:</strong> Receipts carry SHA-256 commitments, never screenshots or clear values.</span>
+  <span><strong>Public receipt</strong> Field commitments use SHA-256. Keep the private openings on the runner.</span>
   <span><a href="../../cloud/verify-a-receipt/">Verify a receipt online &rarr;</a></span>
 </figcaption>
 </figure>
@@ -138,8 +143,7 @@ A receipt never holds screenshots, typed values, URLs, or page text. Evidence
 files appear only as SHA-256 digests, and a receipt that embeds an image, a
 link, or long text is refused. Record values never appear in clear. Each one is a salted commitment, and the
 salts stay in a private file beside the receipt, so you can reveal one field
-later and keep the others hidden. How strong a check is, from a screen read
-to a read of the system of record, is in
+later and keep the others hidden. For the available checks, see
 [How a save is checked](../explanation/verification.md#how-strong-a-read-back-is).
 
 A public receipt is the same record with every field that isn't on the public
@@ -151,7 +155,7 @@ doesn't.
 ## Check a receipt
 
 ```bash
-openadapt verify runs/<run>
+openadapt verify openadapt-quickstart/run-1
 ```
 
 `openadapt verify` takes a receipt file, a run folder (or a folder of them,
@@ -179,7 +183,7 @@ browser instead, see [Check a receipt online](../cloud/verify-a-receipt.md).
   ![OpenAdapt 3-pane interactive Receipt Viewer in light mode](../assets/screenshots/receipt-viewer-light.webp#only-light){ loading=lazy }
   <figcaption class="oa-diagram-caption">
     <span><strong>Interactive 3-pane Receipt Viewer:</strong> Inspect step-by-step actions, read-back verification evidence, and Ed25519 signatures in one view.</span>
-    <span><a href="https://openadapt.ai/receipts/3fb27257dbc65e58"><strong>Open live interactive receipt &rarr;</strong></a></span>
+    <span><a href="https://openadapt.ai/receipts"><strong>Open the browser verifier &rarr;</strong></a></span>
   </figcaption>
 </figure>
 
@@ -226,19 +230,21 @@ openadapt flow run bundle --config deploy.yaml --cloud-execution-id EXECUTION_ID
 `openadapt flow attach-seal RUN_DIR --execution-id ID` adds Cloud's
 countersignature to a run that has already finished.
 
-| Check level | Source | Can Cloud countersign? |
+Cloud records a separate `OracleTier` for its countersignature. Its numbers
+differ from [Flow verification tiers](../explanation/verification.md#how-strong-a-read-back-is).
+
+| Cloud tier | Source | Can Cloud countersign? |
 |---|---|---|
 | 0 | The screen or OCR | No |
 | 1 | A second session's view of the application | No |
-| 2 | The system of record, such as its API or database | Yes |
+| 2 | An independent read from the app, such as its API | Yes |
 | 3 | A counterparty artifact, such as a payer status or a legal export | Yes |
 
 ## Check a write that something else made
 
-`verify-run` reads the system of record and decides whether a write that an
-agent, a script, or a person reported actually landed. It uses the same
-record checks as `run` and makes no model calls. It's a preview: the effect
-receipt format follows a draft specification and may change.
+Use `verify-run` to check a change made by an agent, script or person.
+It uses the same record checks as `run` and makes no model calls. The
+effect receipt format is still in preview.
 
 ```bash
 # Before the agent starts: read the store, so new rows can be told from old ones.

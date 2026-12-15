@@ -37,7 +37,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 #: The released openadapt-flow the docs describe.
-FLOW_VERSION = "3.3.0"
+FLOW_VERSION = "4.2.0"
 #: Until FLOW_VERSION is on PyPI, build it from this OpenAdapt commit instead,
 #: which holds everything the release ships. Set it to None on release day and
 #: rerun `snapshot`; the snapshot must not change.
@@ -163,7 +163,19 @@ def render(snapshot: dict) -> str:
         "together, see the [command reference](cli.md).",
         "",
     ]
-    helps = snapshot.get("help", {})
+    # Keep parser data exact in the fixture. Edit descriptions only in the
+    # published guide, including argparse's hidden-help sentinel.
+    helps = {key: text for key, text in snapshot.get("help", {}).items()
+             if text != argparse.SUPPRESS}
+    descriptions = {
+        "demo": "Compare a verified run and a stopped run on local sample data.",
+        "repair register": "Register a proposed repair. Weaker checks require a new qualification.",
+        "report-run": "Send a summary of a successful run to Cloud. The recording stays local.",
+        "silent-saves": "Run a fault-injection test from a source checkout.",
+        "tutorial": "Run a sample workflow locally, check the saved record and write a receipt.",
+        "wrap-dispatch": "Run an admitted program. If the screen changes before a write, optionally return control to the agent for review.",
+    }
+    helps.update({key: text for key, text in descriptions.items() if key in helps})
     for verb in top_level_verbs(snapshot):
         lines += [f"## `{verb}`", ""]
         if helps.get(verb):

@@ -21,13 +21,8 @@ until revoked. When the newest admission for a component has expired or been
 revoked, that component has no production release; the record never falls
 back to an older one.
 
-The admitted release can be older than the newest one on PyPI. On
-17 October 2026 the record admitted launcher 1.16.0 and Flow 1.35.1, while
-PyPI had `openadapt` 1.17.0 and `openadapt-flow` 2.1.0. A newer release isn't
-admitted until it gets its own signed admission, so these docs describe the
-newest release and this page shows which one is admitted.
-
-The table reads the record live:
+Check the exact version in the live record. A newer release on PyPI
+or GitHub needs its own signed admission.
 
 | Production target | Production status | What it is |
 |---|---|---|
@@ -86,23 +81,37 @@ customer workflow.
 **Python packages** install from PyPI. Pin the exact versions a workflow was
 qualified on.
 
-**OpenAdapt Desktop** installers are GitHub pre-releases. The current one,
-`desktop-v0.15.0`, includes:
+**OpenAdapt Desktop** [0.35.6](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.6)
+includes `SHA256SUMS`, per-platform metadata and a CycloneDX software
+bill of materials. The Apple silicon and Intel disk images have ad hoc
+signatures and lack Apple notarization. Windows installers lack a publisher
+signature. Linux installers have GitHub attestations.
 
-- `SHA256SUMS` for every installer;
-- a CycloneDX software bill of materials;
-- metadata for each platform's build.
+Download the installer and `SHA256SUMS` from the same release. In the
+download folder, replace the example filename with the exact name of your
+installer. Compare the entire SHA-256 value with the matching line in
+`SHA256SUMS`. If it differs or the filename is missing, stop.
 
-The Windows and Linux installers are unsigned, and the macOS installers are
-ad-hoc signed. Before you override a first-launch warning, put
-`SHA256SUMS` in the same folder as the installer and check it. On macOS:
+=== "macOS"
 
-```bash
-shasum -a 256 -c SHA256SUMS --ignore-missing
-```
+    ```bash
+    shasum -a 256 installer.dmg
+    ```
 
-On Linux, use `sha256sum -c SHA256SUMS --ignore-missing`. Each file you
-downloaded should print `OK`.
+=== "Windows PowerShell"
+
+    ```powershell
+    Get-FileHash .\installer.msi -Algorithm SHA256
+    ```
+
+=== "Linux"
+
+    ```bash
+    sha256sum installer.deb
+    ```
+
+A matching digest checks the download against the release file. Follow
+your organization's software signing policy before installing.
 
 ## Source and build controls
 

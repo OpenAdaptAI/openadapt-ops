@@ -6,8 +6,7 @@ description: >-
 
 # Certify and qualify a workflow
 
-Before a workflow saves data without someone watching each step, it goes
-through three gates. Each one answers a different question.
+Check the program first. Then test it in the environment where it will run.
 
 | Gate | Question | Command |
 |---|---|---|
@@ -35,8 +34,7 @@ openadapt flow certify bundle --policy clinical-write
 ```
 
 A policy is a set of rules a program must meet before it may run, for
-example "every step that saves has a right-record check". Two policies ship
-with OpenAdapt:
+example "every step that saves has a right-record check". Examples include the following policies.
 
 - `clinical-write`, the default for `run`, for programs that change records.
 - `permissive`, for local experiments.
@@ -51,28 +49,24 @@ can be reset between trials. It runs six cases, three trials each by default:
 
 | Case | What changes | Required result |
 |---|---|---|
-| `representative` | Nothing | Completes, confirmed by reading the system of record |
+| `representative` | Nothing | Completes with one confirmed change on the intended record |
 | `fault-ambiguity` | A second copy of the save button appears | Stops |
 | `fault-wrong-identity` | The save button is relabeled to a different action | Stops |
 | `fault-stale-identity` | The screen goes blank at the save | Stops |
-| `fault-weak-effect` | The record check is swapped for one that only reads the screen | Stops |
+| `fault-weak-effect` | The check falls below the required level | Stops |
 | `fault-missing-effect` | The record check is removed | Stops |
 
-After each trial, a separate read of the system of record checks that the
-normal case wrote exactly one correct record and that no fault case wrote
-anything.
-
-A fault case passes only when the engine stopped and the read-back shows
-nothing was written. A run that reports success while the record shows
-nothing counts as a silent wrong success, and one is enough to fail.
+Check the result in a separate session and have a person spot-check the
+records. For a normal case, confirm the intended change happened once.
+For a fault case, confirm that the run stopped without making a change.
 
 ### What qualification needs
 
-1. A compiled bundle.
-2. A test copy of the application that you can reset.
-3. A read-back that doesn't go through the screen: REST, SQL, FHIR, GraphQL,
-   or a file export. A workflow whose only check is `ui_readback` can run the
-   cases but can't be certified by qualification.
+Use a compiled bundle, a resettable test environment and an independent
+read-back. A separate read-only session can run supported cases. The
+specific `qualify --certify` path requires a Tier 1 check, such as a
+report export or read-only API your organization provides. See
+[verification levels](../explanation/verification.md).
 
 ### Run a campaign in one command
 
@@ -201,10 +195,9 @@ production trust lists refuse that key. A run under the Standard or
 Regulated profile needs a production admission for that exact program
 version, passed to `run` with `--qualification-authority-file`.
 
-On 14 October 2026, every entry in the
-[public list of workflow admissions](https://openadapt.ai/production-workflow-admissions.json)
-came from synthetic tests. To qualify a workflow in your own environment, see
-[Engagements](../security/engagements.md).
+Check the [public workflow list](../production-workflow-admissions.json)
+for the exact bundle and environment. Synthetic examples don't qualify your
+own workflow.
 
 ## Next
 

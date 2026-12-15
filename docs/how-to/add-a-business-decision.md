@@ -6,17 +6,10 @@ description: >-
 
 # Add a human decision during qualification
 
-Some workflows have a point where a person has to choose, for example which
-reviewed path an item follows. A business decision makes that choice part of
-the program. The run stops at the decision, an authorized person picks one of
-two to four fixed answers, and the run continues on the branch for that
-answer.
-
-A business decision is not a halt. A halt is the engine stopping because it
-can't confirm a step. A business decision is a choice you declare in advance,
-with its answers, the roles that may answer, and where each answer leads. It
-doesn't prove which record is open or that a save worked; the normal checks
-still do that. A workflow with no such choice doesn't need one.
+Define a decision when a person needs to choose between two to four
+reviewed paths. Name the roles allowed to answer and the branch for each
+answer. At run time OpenAdapt waits for that choice and then follows the
+selected branch. The usual record and approval checks still apply.
 
 ## Add one in Desktop
 

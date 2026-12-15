@@ -260,7 +260,8 @@ def generate(repos=None, docs_dir=None, days=7):
     sentences = llm_sentences(every_pr)
     for section in sections.values():
         for pr in section["unreleased"] + [pr for release in section["releases"] for pr in release["prs"]]:
-            pr["text"] = sentences.get(pr["url"], pr["title"])
+            text = sentences.get(pr["url"], pr["title"])
+            pr["text"] = re.sub(r"\bfail closed on\b", "stop on", text, flags=re.I)
 
     env = Environment(loader=FileSystemLoader(str(TEMPLATES_DIR)), trim_blocks=True, lstrip_blocks=True)
     template = env.get_template("whats_new.md.j2")

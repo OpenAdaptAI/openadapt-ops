@@ -30,14 +30,9 @@ tries them in order:
 5. **A vision model**, only when explicitly turned on. Its answer is a
    proposal and still has to pass the right-record check.
 
-A healthy step usually resolves on the first rung it can use. In a benchmark
-of 21 targets on a synthetic screen under rendering changes, the structural
-rung acted correctly on all 21, and image matching alone on 6.
-
-Structure makes the right-record check stronger, because it reads an exact
-element instead of matching pixels. RDP and Citrix have no structure on the
-local side, so every rung there works from the image, and confusable
-characters in an identifier (such as `O` and `0`) cause more stops.
+When the app exposes a control's text or identifier, OpenAdapt can use it
+directly. In a remote client window the runner may have only an image.
+It stops when the record identifier is unreadable.
 
 ## One program per surface
 
@@ -57,7 +52,7 @@ surface still needs its own qualification.
 |---|---|---|
 | Browser | Required CI on every build, plus field runs against OpenEMR and openIMIS test copies | Full record, compile, run, and check cycle; 62 of 63 OpenEMR referrals and 148 of 149 openIMIS claims saved correctly by read-back |
 | macOS | Counted trials | 3 of 3 TextEdit saves confirmed by exact file contents; refused an ambiguous two-window target |
-| Windows | Counted trials | 3 of 3 WinForms saves confirmed in SQLite; 3 of 3 refusals each for stale and ambiguous targets |
+| Windows | Counted trials | 3 of 3 WinForms saves; 3 of 3 refusals each for stale and ambiguous targets |
 | Linux (X11) | Required CI and counted trials | A GTK3 app: 3 confirmed saves, 3 ambiguous-target refusals, 3 stale-target refusals |
 | RDP | Counted trials | 3 of 3 remote-input trials into Windows 11 over a real network, confirmed by a separate file check |
 | Citrix | Required CI and a Citrix stand-in with no DOM | 3 confirmed runs and 3 stops under drift on the stand-in |
