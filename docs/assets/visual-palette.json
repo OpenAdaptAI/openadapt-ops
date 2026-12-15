@@ -6,22 +6,22 @@
     "favicon.ico": {
       "source_repository": null,
       "source_path": null,
-      "note": "Neutral greyscale mark. It carries no brand hue in either palette.",
-      "sha256": "56f16c3d7104a06436643c659cfe360b869633ebe4e1f1d49ac1a90dc0a0f03b",
+      "note": "OpenAdapt brand mark: blue ring and green pointer on the dark #05080d ground.",
+      "sha256": "19ea7013250f56fdd01b89d78356f499b9a284c1fb17a361a76607876e871050",
       "width": 48,
       "height": 48,
       "dominant_colors": [
         {
-          "hex": "#ffffff",
-          "share_percent": 68.01
+          "hex": "#05080d",
+          "share_percent": 11.46
         },
         {
-          "hex": "#595959",
-          "share_percent": 4.86
+          "hex": "#79adff",
+          "share_percent": 5.56
         },
         {
-          "hex": "#e9e9e9",
-          "share_percent": 3.73
+          "hex": "#000000",
+          "share_percent": 2.95
         }
       ]
     },
