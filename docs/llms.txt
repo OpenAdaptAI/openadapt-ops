@@ -1,6 +1,6 @@
 # OpenAdapt Documentation
 
-> The computer-use agent harness for regulated work. OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app.
+> The computer-use agent harness for regulated work. Configure masking and approvals, then check what the application saved.
 
 Start with `uvx --python 3.12 openadapt@latest quickstart` on synthetic data.
 Confirm the right record before submission. After saving, look for a closed form, no errors and the intended values. Reopen the record in the app when needed. Never summarize a halt as success.
@@ -18,7 +18,8 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 - [Automate your first workflow](https://docs.openadapt.ai/tutorials/first-workflow/): Record, compile, inspect, and replay a read-only workflow on your own application.
 
 ## How-to guides
-- [Wrap an agent](https://docs.openadapt.ai/how-to/wrap/) covers released JSON tasks and the Run 0 preview (`--url`, `init`, automatic MCP setup and `pin`).
+- [Wrap an agent](https://docs.openadapt.ai/how-to/wrap/) covers released JSON tasks with a runnable example.
+- [Run 0 preview](https://docs.openadapt.ai/how-to/run-0-preview/) requires a separate source installation.
 - [Prepare sign-off](https://docs.openadapt.ai/cloud/prepare-queue/) covers team review before submission.
 - [Receipts](https://docs.openadapt.ai/reference/receipts/) explains offline Ed25519 signature checks with seal-view.
 - [Record a demonstration](https://docs.openadapt.ai/how-to/record/): Web, macOS, Windows, Linux, RDP, and Citrix recording, parameters, secrets, and recording by an agent.
@@ -55,7 +56,7 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 - [Evidence](https://docs.openadapt.ai/security/evidence/): what has been tested on each surface.
 - [Subprocessors](https://docs.openadapt.ai/security/subprocessors/): hosted providers and what runs send to OpenAdapt.
 - [Release integrity](https://docs.openadapt.ai/security/release-integrity/): production admissions and download checksums.
-- [Engagements](https://docs.openadapt.ai/security/engagements/): acceptance tests. Prices: https://openadapt.ai/pricing
+- [Independent acceptance tests](https://docs.openadapt.ai/security/engagements/) and [direct booking](https://openadapt.ai/book#test).
 - [Execute](https://docs.openadapt.ai/security/execute/): the private-pilot API and Cloud's countersigned receipts.
 - [Procurement FAQ](https://docs.openadapt.ai/security/procurement-faq/)
 - [Vulnerability disclosure](https://docs.openadapt.ai/security/vulnerability-disclosure/)

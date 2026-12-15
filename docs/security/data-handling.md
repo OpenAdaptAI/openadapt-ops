@@ -12,6 +12,22 @@ applications it drives. In a healthcare deployment these include protected
 health information. This page says where each kind of data lives and what
 can leave your network.
 
+<figure class="oa-diagram-frame oa-map" aria-label="Where information goes">
+<div class="oa-route">
+<a class="oa-stage" href="../deployment-boundaries/" data-command="openadapt flow run" data-input="App credentials and intended inputs" data-outcome="The target app receives typed values. Check where the app and verifier are hosted."><strong>Application</strong><small>Forms and records</small></a>
+<a class="oa-stage" href="../../how-to/run/" data-command="openadapt flow run" data-input="Approved inputs, workflow and verification settings" data-outcome="The runner controls the session, checks the result and writes evidence to disk."><strong>Local runner</strong><small>Actions · checks · evidence</small></a>
+<a class="oa-stage" href="#encryption" data-command="openadapt flow at-rest status" data-input="Recordings, identifiers, reports and keys" data-outcome="Inspect encryption settings. Restrict plaintext drafts and exported HTML."><strong>Local storage</strong><small>Protected files</small></a>
+</div>
+<div class="oa-boundary">Optional transfers across the local boundary</div>
+<div class="oa-choices">
+<a class="oa-stage" href="#scrubbing" data-command="openadapt flow run --allow-model-grounding" data-input="Screenshots or identity crops and configured destination" data-outcome="An external service can see image content. Review masking and allowed hosts first."><strong>Model service</strong><small>Optional → endpoint</small></a>
+<a class="oa-stage" href="../subprocessors/#what-runs-send-to-openadapt" data-command="openadapt flow report-run" data-input="Run counts, outcome codes and digests" data-outcome="Reporting and connector callbacks can transmit metadata, including failure signals."><strong>Cloud reports</strong><small>Connector → workspace</small></a>
+<a class="oa-stage" href="#review-recording-and-bundle-uploads" data-command="openadapt flow push" data-input="Exact sanitized bytes and recorded approval" data-outcome="Upload only after human review. Inspect redactions before signing off."><strong>Reviewed archive</strong><small>Reviewer → Cloud</small></a>
+<a class="oa-stage" href="../../reference/receipts/" data-command="openadapt receipt publish" data-input="A reviewed public card with commitments" data-outcome="Publishing creates a link. Keep the full report and private openings on the runner."><strong>Public receipt</strong><small>Publisher → readers</small></a>
+</div>
+<figcaption class="oa-diagram-caption">The runner reads the app and writes local files. Model calls, Cloud reports, uploads and publication have separate destinations and controls.</figcaption>
+</figure>
+
 ## Where each artifact lives
 
 | Artifact | Holds identifiers? | Where it stays |
@@ -19,8 +35,8 @@ can leave your network.
 | Recording, bundle, `report.json` | Yes, on purpose: the right-record check and the audit trail need the literal identifiers | Inside your boundary. Encrypt with `OPENADAPT_BUNDLE_KEY` and an encrypted disk. |
 | `REPORT.md` | May contain identifiers. Scrubbing depends on settings below | Inside your boundary. Review before sharing. |
 | Sanitized copy | Reviewed and approved by a person | May go to OpenAdapt Cloud after approval |
-| Public receipt card | Counts, digests, commitments and versions | Review before sharing |
-| Halt report or decision task sent to Cloud | No. Closed values, counts, and digests; no free text or images | OpenAdapt Cloud |
+| Public receipt card | Public fields, counts, digests, commitments and versions | Review before sharing |
+| Halt report or remote decision task sent to Cloud | Closed values, counts and digests. Review workspace and workflow metadata separately | OpenAdapt Cloud |
 
 Treat recordings, bundles, and run folders as protected data. Limit who can
 read them, and keep them on an encrypted disk.
@@ -49,7 +65,7 @@ The right-record check's evidence keeps literal identifiers, because
 scrubbing them would make the check impossible. That evidence stays inside
 your boundary.
 
-## Nothing raw is uploaded
+## Review recording and bundle uploads
 
 For recording or bundle uploads, send only a sanitized copy that a person approved.
 
@@ -70,9 +86,8 @@ is the gate.
 
 ## What leaves the computer, by command
 
-A local or on-premises run with default settings sends nothing outside your
-network. These are the commands that connect to something other than the
-application they drive.
+Check the application, agent, model and verifier destinations before a run.
+A fully offline installation needs all of them inside your network.
 
 | Command | Where it connects | What it sends |
 |---|---|---|
@@ -84,7 +99,7 @@ application they drive.
 | `run --cloud-execution-id`, `attach-seal` | OpenAdapt Cloud | The execution id and the run's receipt, to get Cloud's countersignature |
 | `connect`, `login` | OpenAdapt Cloud | A pairing code or an ingest token |
 | `push` | OpenAdapt Cloud | The approved sanitized bytes only |
-| `openadapt receipt keys pin` | `app.openadapt.ai/api/public/seal-keys`, or `--url` | Nothing; it downloads the public keys. `openadapt verify` connects only when you give it a link. |
+| `openadapt receipt keys pin` | `app.openadapt.ai/api/public/seal-keys`, or `--url` | Nothing; it downloads the public keys. `openadapt verify` fetches a URL. Local files and folders can be checked offline. |
 | `console --remote-decisions`, with `human_decisions.remote.enabled` | OpenAdapt Cloud | A signed task: IDs, digests, fixed codes, counts, and expiry. No screenshot or free text. See [Answer a halt from a phone](../how-to/answer-from-a-phone.md). |
 | The desktop decision portal, when your organization publishes it with `customer_ingress` | A paired phone, through your own HTTPS ingress | Screen crops and halt detail. Nothing goes to OpenAdapt Cloud. |
 | `countersign add`, `countersign timestamp-baseline` | Sigstore's public timestamp service by default, or the service named by `--tsa-url` | A 32-byte digest and a random nonce; no record content, names, or identifiers. `--no-timestamp` on `add` sends nothing. |
@@ -100,7 +115,8 @@ to the network; see
 
 ## Encryption
 
-- **At rest** Flow encrypts recordings, bundles and run folders by default.
+- **At rest** Flow normally encrypts recordings, bundles and run folders. A wrapper's
+  draft can contain a plaintext recording and bundle during compilation.
   Use `openadapt flow at-rest status` to inspect the keys and policy.
   Back up the keys separately from the artifacts. Keep unencrypted exports
   such as the quickstart's offline HTML page private. Regulated runs require

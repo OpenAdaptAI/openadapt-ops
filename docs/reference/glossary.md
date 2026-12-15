@@ -122,7 +122,7 @@ description: >-
     name, for example the right patient's banner.
 
 <span id="run-0"></span>**Run 0**
-:   An [attended browser run](../how-to/wrap.md) that starts with a URL.
+:   An [attended browser run in the Run 0 preview](../how-to/run-0-preview.md) that starts with a URL.
     A person approves each save. The optional YAML draft describes the
     task for review.
 

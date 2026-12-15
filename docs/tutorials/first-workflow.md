@@ -86,7 +86,34 @@ target on screen, and which steps have a right-record check. Open
 right-record check. It exits 1 only for an `error`. A fresh recording usually
 has a few warnings and informational notes.
 
+### Inspect a program across interfaces
+
+The same kind of map connects steps to their inputs and checks. These
+captures use separate synthetic examples. Select a view to inspect it.
+
+=== "CLI export"
+
+    [![HTML output from Flow showing the loop and its steps](../assets/screenshots/program-workbench-cli.png){ loading=lazy }](../assets/screenshots/program-workbench-cli.png)
+
+    Follow one pass through the loop in the exported HTML.
+
+=== "Desktop"
+
+    [![Desktop qualification preview with a synthetic program graph](../assets/screenshots/program-workbench-desktop.png){ loading=lazy }](../assets/screenshots/program-workbench-desktop.png)
+
+    Inspect the graph before qualification. This development preview has no live trace.
+
+=== "Cloud"
+
+    [![Cloud Program map showing connected steps with generic labels](../assets/screenshots/program-workbench-cloud.png){ loading=lazy }](../assets/screenshots/program-workbench-cloud.png)
+
+    Follow the connections in the Cloud preview. This is a sample program map, separate from Prepare.
+
 ## 5. Replay it
+
+!!! warning "Replay can make real saves"
+    Replay performs every step without asking or checking the saved record.
+    Confirm that your recording is read-only and the URL is a test copy first.
 
 ```bash
 openadapt flow replay bundle --url https://staging.your-app.example --run-dir run
@@ -105,6 +132,18 @@ that anything persisted.
 If a screen has changed since you recorded, the step tries other ways to find
 its target, logs a proposed repair, and stops if nothing matches. Run
 `openadapt flow explain run` for a plain-language account of any run.
+
+### Watch an eligibility check
+
+This 12-second recording uses synthetic data in openIMIS 25.10. Compare
+the eligible policy, which passes the check, with the expired policy,
+which stops the run. This is a separate example of checked execution.
+
+<div class="oa-showcase" markdown>
+
+[Play openIMIS demo](../assets/showcase/demo.gif){ .md-button .oa-play }
+
+</div>
 
 ## What you have now
 

@@ -62,10 +62,9 @@ teaching the step again.
 
 ## A wrapped agent cannot start
 
-Check `openadapt wrap --help`. The [Run 0 preview](wrap.md) adds
-`--url`, `init` and `pin`. Check the task path, install Chromium with
+Check `openadapt wrap --help`. Flow 4.2.0 requires a [JSON task](wrap.md). Check the task path, install Chromium with
 `playwright install chromium` and confirm that the agent executable is
-on your path. On `APP_UNREACHABLE`, the agent never started. Correct
+on your path. In the [Run 0 preview](run-0-preview.md), `APP_UNREACHABLE` means, the agent never started. Correct
 the URL or restore access and retry the same command.
 
 ## A run ended `RECONCILIATION_REQUIRED`

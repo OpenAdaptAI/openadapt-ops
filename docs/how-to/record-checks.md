@@ -54,6 +54,8 @@ that a reload could repeat. It checks the expected value once the view
 settles. This can meet Standard. Regulated requires at least a separate
 session.
 
+<span id="reload-the-record-page-in-the-same-session"></span>
+
 ### Reload or reopen in the same session
 
 When a web page supports safe, idempotent `GET` reloads, OpenAdapt can perform
@@ -183,12 +185,18 @@ built-in kind. See the
 
 ## 4. Attach the checks to the compiled program
 
-```bash
-openadapt flow bind-record-checks bundle --binding record-checks.yaml --check
-openadapt flow bind-record-checks bundle --binding record-checks.yaml --out bundle-checked
-```
+Create `record-checks.yaml` beside the bundle. The draft in
+`checks/effect_contract.yaml` is a worksheet. Binding requires a different schema.
+Copy its reviewed `deployment.effects` into `deploy.yaml` under `effects`.
+For each draft `effects[].step_id`, find the actual save in the compiled
+bundle and copy its step ID and intent. Use the compiled workflow name.
+Convert the draft record selector to `match` using run parameters, and
+each required postcondition to a field comparison.
 
-The binding file names each save step and the checks it gets:
+For example, suppose `step_012` creates a claim identified by `code`
+from `claim_no`. The draft requires one new record and a matching member
+number. Save this complete binding for that bundle, substituting your own
+names, IDs, fields and exclusions.
 
 ```yaml
 schema: openadapt.record-check-binding/v1
@@ -201,6 +209,13 @@ steps:
       - {kind: field_equals, match: {code: {param: claim_no}}, field: member_no, value: {param: member_no}}
 not_compared:
   visit_note: "free text the system stores in a different form"
+```
+
+Check coverage before writing the new bundle.
+
+```bash
+openadapt flow bind-record-checks bundle --binding record-checks.yaml --check
+openadapt flow bind-record-checks bundle --binding record-checks.yaml --out bundle-checked
 ```
 
 Rules the command enforces:

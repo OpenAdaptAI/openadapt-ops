@@ -10,13 +10,15 @@ do.
 ## Buying
 
 **What does it cost?**
-See the [pricing page](https://openadapt.ai/pricing). The engine is free to
-run on your own computers.
+[Compare plans and test fees](engagements.md#run-openadapt-yourself).
+The local MIT harness costs $0.
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
 
 **What does an acceptance test cover?**
 Compare one implementation or two candidates with staff on the same
 cases. See [scope and fees](engagements.md). There is no automatic credit
-toward the first year.
+toward the first year. [Book a workflow test](https://openadapt.ai/book#test).
 
 ## License and lock-in
 
@@ -44,7 +46,7 @@ See [Security assurance](index.md#security-assurance).
 
 **Will you sign a BAA or process patient data in your cloud?**
 The managed cloud runner is for data that isn't regulated. Workflows with
-patient data run inside a boundary you control, where that data stays.
+patient data run inside a boundary you control. Review application and model destinations before use.
 HIPAA readiness is underway, and a BAA is decided per engagement.
 
 **Has OpenAdapt been penetration tested?**
@@ -61,7 +63,7 @@ See [Subprocessors](subprocessors.md). A fully local deployment uses none at
 run time.
 
 **How do we audit what it did?**
-Every run writes a readable report and a machine-readable one: which record
+A Flow workflow run writes a readable report and a machine-readable one: which record
 was checked, what each record check found, any repairs, model calls, and why
 it stopped. On-premises deployments add an append-only, hash-chained audit
 log. See [Files and evidence](../reference/artifacts.md).
@@ -76,8 +78,8 @@ that stage actions for [Prepare](../cloud/prepare-queue.md) hold those
 actions until a reviewer decides.
 
 **What is a receipt? Is it a clinician's signature?**
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run. It isn't a
+A signed run receipt records the reported outcome and checks. A valid
+signature can accompany a stop or an uncertain save. It doesn't grade the run. It isn't a
 signature by a person, and it doesn't make OpenAdapt the legal actor. See
 [Receipts](../reference/receipts.md).
 

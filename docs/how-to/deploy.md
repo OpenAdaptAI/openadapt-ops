@@ -107,8 +107,9 @@ openadapt flow push rec.sanitized --kind recording
 
 A bundle also needs `validate-hosted`, which binds the exact recording,
 bundle, policy, run report, and target to a one-time Cloud challenge before
-`push --kind bundle` accepts it. A run reports to Cloud only with `--report`,
-and that report has no screens, text, or field values.
+`push --kind bundle` accepts it. The `--report` option sends a summary. A connected runner
+can also send job callbacks and [failure signals](../security/subprocessors.md#what-runs-send-to-openadapt).
+Only staged actions go to the [Prepare queue](../cloud/prepare-queue.md).
 
 [Cloud](../cloud/index.md) adds shared sign-off, receipt review and
 audit retention. Review [commercial terms](https://openadapt.ai/pricing)

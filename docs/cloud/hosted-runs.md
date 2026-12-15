@@ -10,6 +10,12 @@ The managed browser runner handles non-regulated web workflows without
 protected health information. A standard hosted slot runs one job at a
 time. Check your [plan](https://openadapt.ai/pricing) for concurrency limits.
 
+## What counts toward your plan
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
+
+[Compare local, hosted and managed plans](../security/engagements.md#run-openadapt-yourself).
+
 ## What happens when you start a run
 
 | The run | While another hosted run is in progress |

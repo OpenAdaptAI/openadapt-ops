@@ -8,7 +8,7 @@ description: >-
 
 Use a test copy of the app. Recording performs real actions, including
 saves. Record one path first, then [add demonstrations](combine-demonstrations.md)
-if the steps vary. For an agent's first browser task, see [Run 0](wrap.md).
+if the steps vary. For an agent's first browser task, use the [released JSON starter](wrap.md).
 
 ## Install for your surface
 

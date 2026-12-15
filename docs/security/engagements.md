@@ -8,7 +8,35 @@ Choose one workflow and compare staff with one or two automation candidates
 on the same cases. The fee is **$5,000 for one candidate** over two weeks or
 **$10,000 for two candidates** over four weeks. Timing starts when access
 is ready. Confirm the scope and terms in your written proposal.
-See [pricing](https://openadapt.ai/pricing).
+
+[Book a workflow test](https://openadapt.ai/book#test){ .md-button .md-button--primary }
+[See a sample acceptance report](#sample-acceptance-report){ .md-button }
+
+[Try the sample review queue](https://app.openadapt.ai/prepare?demo=1)
+
+## Run OpenAdapt yourself
+
+| Plan | Price and scope |
+|---|---|
+| Local (MIT Open Source) | **$0** for unlimited local workflows on your machine or infrastructure. Includes local masking and MCP. Healthy repeat runs of admitted programs make zero model calls. |
+| Cloud Self-Serve | Non-regulated test data only. 100 free hosted runs/month, then **$0.05/run**. |
+| Builder | **$79/month** for 2,000 hosted runs/month. |
+| Dedicated Runner | **$499/month**. |
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
+
+[Compare plans before signing in](https://openadapt.ai/pricing) or read
+[how hosted runs queue](../cloud/hosted-runs.md).
+
+## Work with OpenAdapt
+
+- **Independent Acceptance Test** compares one or two candidates with staff
+  on your workload. Measure accuracy and staff review share, and retain
+  signed receipts. The fixed fees above apply regardless of the decision.
+- **Managed Production & Oversight** costs **$2,000-$4,000/month** for
+  local or VPC deployment, team Prepare sign-off and 48-hour workflow
+  repair when portals change. A BAA is available by agreement after review.
+  [Discuss managed production](https://openadapt.ai/book#managed).
 
 ## What you provide
 
@@ -43,8 +71,23 @@ The report records the cases, candidate versions, results and the decision
 for the tested environment. A separate [qualification and admission](../how-to/certify-and-qualify.md)
 is required to run a compiled workflow in production.
 
-## What a sprint excludes
+### Sample acceptance report
+
+This example illustrates the decision format with synthetic cases.
+
+| Case | Staff comparison | Decision |
+|---|---|---|
+| Crown claim | Both selected the dependent's date of birth and the agreed payee. The reopened record matched. | Accept this case and retain the signed receipt. |
+| Missing carrier response | Staff found an existing submission in the portal. The candidate stopped after sending. | Hold for review. Reconcile the existing submission before releasing the case. |
+
+**Decision for this example** · With a requirement for confirmation on
+every case without intervention, the second case blocks deployment.
+Keep staff review in place and retest after the carrier check changes.
+
+## Limits of the test
 
 The test grants no permission to change production data and provides no
 compliance certification. A BAA, deployment support and any fee credit
 require a written agreement. See [Security and procurement](index.md).
+
+[Book a workflow test](https://openadapt.ai/book#test){ .md-button .md-button--primary }

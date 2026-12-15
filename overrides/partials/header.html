@@ -12,6 +12,9 @@
       <span class="md-header__topic" data-md-component="header-topic">{{ page.title | e }}</span>
     </div>
     {% include "partials/tabs.html" %}
+    <a class="md-header__button md-icon oa-github" href="{{ config.repo_url }}" aria-label="OpenAdapt on GitHub" title="OpenAdapt on GitHub">
+      {% include ".icons/fontawesome/brands/github.svg" %}
+    </a>
     {% include "partials/palette.html" %}
     {% include "partials/javascripts/palette.html" %}
     <label class="md-header__button md-icon" for="__search" aria-label="{{ lang.t('search') }}">

@@ -6,13 +6,23 @@ description: >-
 
 # Check a receipt online
 
-Use [openadapt.ai/receipts](https://openadapt.ai/receipts) for browser
-verification. For private reports, open the local `seal.html` produced by
-`openadapt receipt view RUN_DIR`. The [seal-view verifier](../reference/receipts.md)
-checks the Ed25519 signature offline without sending the report to a server.
+**Start locally.** Run `openadapt verify RUN_DIR` or use
+`openadapt receipt view RUN_DIR` to open the offline viewer.
+Keep `report.json` and the unencrypted `seal.html` private. Local file and
+folder checks work offline. Checking a link fetches it over the network.
+See [trusted keys](#offline).
 
-The Cloud service below accepts Execute receipts. Only send material
-approved for that service.
+## Extract an Execute receipt
+
+For an authorized online check, extract just the Execute receipt.
+From the run folder, use a fresh output filename.
+
+```bash
+python -c "import json; r=json.load(open('report.json', encoding='utf8'))['execute_receipt']; json.dump(r, open('execute-receipt.json', 'x'))"
+```
+
+If the field is absent, use the local verifier. Inspect the extracted
+JSON and confirm permission to share it before sending anything.
 
 ## On the verification page
 
@@ -21,11 +31,8 @@ OpenAdapt Cloud" line. To check every signer on a receipt, use
 [`openadapt verify`](#offline).
 
 Open [app.openadapt.ai/seals/verify](https://app.openadapt.ai/seals/verify).
-It needs no account. Paste or upload any of these:
-
-- an Execute receipt (`openadapt.execute-evidence-receipt/v1`);
-- a run's `report.json`, which holds it as `execute_receipt`;
-- an Execute webhook body, which holds it as `receipt`.
+Paste or upload only the reviewed `execute-receipt.json`
+(`openadapt.execute-evidence-receipt/v1`). No account is required.
 
 The page shows one of these results:
 
@@ -43,7 +50,7 @@ receipt's SHA-256.
 ```bash
 curl -s https://app.openadapt.ai/api/public/seals/verify \
   -H 'content-type: application/json' \
-  --data @runs/example/report.json
+  --data-binary @execute-receipt.json
 ```
 
 The request body is at most 16 KB. A checked receipt returns

@@ -28,7 +28,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   </defs>
 
   <!-- Stage 1 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow record" data-input="A test application and a demonstration" data-outcome="Inspect the captured actions and identify inputs that vary." data-guide="../../how-to/record/">
     <rect x="12" y="34" width="128" height="92" rx="10" class="oa-svg-panel"/>
     <text x="24" y="58" font-size="10" class="oa-svg-accent">DEMONSTRATE</text>
     <text x="24" y="78" font-size="13.5" class="oa-svg-title">Show task</text>
@@ -38,19 +38,19 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <path d="M140,80 L164,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 2 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow compile" data-input="A recording and reviewed parameters" data-outcome="Build a bundle with the steps to repeat." data-guide="../../tutorials/first-workflow/">
     <rect x="170" y="34" width="118" height="92" rx="10" class="oa-svg-panel"/>
     <text x="182" y="58" font-size="10" class="oa-svg-accent">BUILD</text>
     <text x="182" y="78" font-size="13.5" class="oa-svg-title">Compile</text>
-    <text x="182" y="98" font-size="11" class="oa-svg-muted">Workflow IR</text>
+    <text x="182" y="98" font-size="11" class="oa-svg-muted">Steps &amp; inputs</text>
     <text x="182" y="114" font-size="11" class="oa-svg-muted">+ checks</text>
   </g>
   <path d="M288,80 L312,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 3 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow certify" data-input="A bundle and policy" data-outcome="Find missing checks before testing the workflow." data-guide="../../how-to/certify-and-qualify/">
     <rect x="318" y="34" width="126" height="92" rx="10" class="oa-svg-panel"/>
-    <text x="330" y="58" font-size="10" class="oa-svg-accent">GATE 1</text>
+    <text x="330" y="58" font-size="10" class="oa-svg-accent">POLICY</text>
     <text x="330" y="78" font-size="13.5" class="oa-svg-title">Certify</text>
     <text x="330" y="98" font-size="11" class="oa-svg-muted">Policy rules</text>
     <text x="330" y="114" font-size="11" class="oa-svg-muted">&amp; coverage</text>
@@ -58,9 +58,9 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <path d="M444,80 L468,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 4 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow qualify" data-input="The proposed checks and a resettable test environment" data-outcome="Run normal and fault cases to evaluate the checks." data-guide="../../how-to/certify-and-qualify/">
     <rect x="474" y="34" width="132" height="92" rx="10" class="oa-svg-panel"/>
-    <text x="486" y="58" font-size="10" class="oa-svg-accent">GATE 2</text>
+    <text x="486" y="58" font-size="10" class="oa-svg-accent">TRIALS</text>
     <text x="486" y="78" font-size="13.5" class="oa-svg-title">Qualify</text>
     <text x="486" y="98" font-size="11" class="oa-svg-muted">Normal + 5</text>
     <text x="486" y="114" font-size="11" class="oa-svg-muted">planted faults</text>
@@ -68,12 +68,12 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <path d="M606,80 L630,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 5 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow run" data-input="A certified bundle, profile and exact admission" data-outcome="Apply the configured approval and record checks." data-guide="../../how-to/run/">
     <rect x="636" y="34" width="118" height="92" rx="10" class="oa-svg-panel-link"/>
     <circle cx="738" cy="50" r="4" class="oa-svg-gate-dot oa-svg-gate-dot--accent"/>
     <text x="648" y="58" font-size="10" class="oa-svg-accent">EXECUTE</text>
-    <text x="648" y="78" font-size="13.5" class="oa-svg-title">Admit &amp; run</text>
-    <text x="648" y="98" font-size="11" class="oa-svg-muted">0 model calls</text>
+    <text x="648" y="78" font-size="13.5" class="oa-svg-title">Run if approved</text>
+    <text x="648" y="98" font-size="11" class="oa-svg-muted">Healthy repeats</text>
     <text x="648" y="114" font-size="11" class="oa-svg-muted">Read-back check</text>
   </g>
 
@@ -83,7 +83,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <path d="M754,108 C768,108 764,226 792,226" class="oa-svg-line-stopped oa-svg-flow-slow" marker-end="url(#how-arr-s)"/>
 
   <!-- Outcome 1: VERIFIED -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="A signed receipt and trusted keys" data-outcome="Check who signed the report and which fields were confirmed." data-guide="../../reference/receipts/">
     <rect x="798" y="20" width="170" height="68" rx="10" class="oa-svg-panel-verified"/>
     <circle cx="952" cy="36" r="4" class="oa-svg-gate-dot oa-svg-gate-dot--verified"/>
     <text x="812" y="45" font-size="12" class="oa-svg-verified-txt">VERIFIED</text>
@@ -91,7 +91,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   </g>
 
   <!-- Outcome 2: HALTED_BEFORE_EFFECT -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="Run-level transaction outcome" data-outcome="Confirm that all changes were absent or blocked before retrying." data-guide="../../reference/outcomes/">
     <rect x="798" y="106" width="170" height="72" rx="10" class="oa-svg-panel-stopped"/>
     <text x="812" y="131" font-size="10.5" class="oa-svg-stopped-txt">HALTED_BEFORE_EFFECT</text>
     <text x="812" y="150" font-size="11" class="oa-svg-muted">Stopped before save</text>
@@ -99,7 +99,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   </g>
 
   <!-- Outcome 3: RECONCILIATION_REQUIRED -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="The original request and application record" data-outcome="Reconcile possible saves with a person before retrying." data-guide="../../how-to/handle-a-halt/">
     <rect x="798" y="192" width="170" height="72" rx="10" class="oa-svg-panel-reconcile"/>
     <text x="812" y="216" font-size="9.5" class="oa-svg-reconcile-txt">RECONCILIATION_REQUIRED</text>
     <text x="812" y="235" font-size="11" class="oa-svg-muted">Save not confirmed</text>
@@ -111,7 +111,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <text x="415" y="182" font-size="11" class="oa-svg-muted">teach a guarded fix -> review -> re-qualify -> canary</text>
 </svg>
 <figcaption class="oa-diagram-caption">
-  <span><strong>Lifecycle:</strong> Compilation, certification, and qualification are separate gates before production execution.</span>
+  <span><strong>Before production</strong> build the program, check its policy and test it against both normal and faulty cases.</span>
   <span><a href="../verification/">How a save is checked &rarr;</a></span>
 </figcaption>
 </figure>

@@ -8,7 +8,14 @@ description: >-
 
 ## Wrapped agents
 
-[Run 0](../how-to/wrap.md#decide-whether-to-retry) returns a JSON `status`.
+On [Flow 4.2.0](../how-to/wrap.md), check `status` separately from
+`verified`. The first save can verify while `canary_failed` leaves a draft.
+Wait for `admitted` before using `wrap run`. For an uncertain submission,
+keep the request ID and check the record before any retry.
+
+### Run 0 preview
+
+The [Run 0 preview](../how-to/run-0-preview.md#decide-whether-to-retry) on `main` returns a JSON `status`.
 Keep it separate from a Flow workflow's `transaction_outcome`.
 
 | Result | What to do |

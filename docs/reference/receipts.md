@@ -8,7 +8,9 @@ description: >-
 
 An Ed25519 signature lets you check who signed a report and whether it
 changed. Read the recorded outcome separately. A signed `STOPPED` result
-still needs review.
+still needs review. For example, a trusted runner can sign a report
+that it refused a wrong-record save. Check the signer, then the outcome
+and the fields actually compared. Approval only authorized the attempt.
 
 To inspect the [quickstart](../tutorials/quickstart.md) offline, open
 `openadapt-quickstart/run-1/seal.html` or run
@@ -35,7 +37,7 @@ verifier.
   <rect x="14" y="14" width="540" height="216" rx="12" class="oa-svg-panel-verified"/>
   <text x="30" y="34" font-size="9.5" class="oa-svg-verified-txt">CUSTOMER BOUNDARY · RAW VALUES &amp; SALTS STAY LOCAL</text>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="A checked run" data-outcome="Read what the run attempted and how the record was checked." data-guide="../../reference/outcomes/">
     <rect x="30" y="48" width="226" height="72" rx="8" class="oa-svg-panel"/>
     <text x="44" y="69" font-size="12.5" class="oa-svg-title">Run &amp; record check</text>
     <text x="44" y="86" font-size="10" class="oa-svg-muted">Outcome, agent_used, verifier</text>
@@ -43,7 +45,7 @@ verifier.
   </g>
   <path d="M256,84 L302,84" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rcpt-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="Signed receipt and pinned keys" data-outcome="Verify each signer. A signed stop is still a stop." data-guide="#who-signed-it">
     <rect x="308" y="48" width="230" height="72" rx="8" class="oa-svg-panel"/>
     <circle cx="522" cy="62" r="3.5" class="oa-svg-gate-dot oa-svg-dot-verified"/>
     <text x="322" y="69" font-size="12.5" class="oa-svg-title">Ed25519 signing</text>
@@ -51,7 +53,7 @@ verifier.
     <text x="322" y="102" font-size="9.5" class="oa-svg-mono">receipt.json · receipt.card.json</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow at-rest status" data-input="The local key and private receipt file" data-outcome="Protect the salts and values used to open selected commitments." data-guide="../../security/data-handling/#encryption">
     <rect x="30" y="138" width="508" height="76" rx="8" class="oa-svg-panel-warn"/>
     <text x="44" y="159" font-size="10" class="oa-svg-warn-txt">NEVER UPLOADED (MODE 0600)</text>
     <text x="44" y="178" font-size="12.5" class="oa-svg-title">receipt.private.json</text>
@@ -66,19 +68,19 @@ verifier.
   <rect x="628" y="14" width="338" height="216" rx="12" class="oa-svg-panel-link"/>
   <text x="644" y="34" font-size="9.5" class="oa-svg-accent">OPTIONAL COUNTERSIGNING &amp; VERIFICATION</text>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow attach-seal" data-input="An eligible Cloud execution and verified record check" data-outcome="Request a second signature tied to this execution." data-guide="#clouds-countersignature">
     <rect x="644" y="48" width="306" height="50" rx="8" class="oa-svg-panel"/>
     <text x="658" y="69" font-size="12" class="oa-svg-title">OpenAdapt Cloud countersignature</text>
     <text x="658" y="85" font-size="10" class="oa-svg-muted">Checks runner signature &amp; system-of-record read</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow countersign add" data-input="Report digest and timestamp service" data-outcome="The timestamp can establish existence at a point in time. It cannot confirm a save." data-guide="#the-timestamp-service">
     <rect x="644" y="108" width="306" height="50" rx="8" class="oa-svg-panel"/>
     <text x="658" y="129" font-size="12" class="oa-svg-title">Sigstore Rekor &amp; RFC 3161 TSA</text>
     <text x="658" y="145" font-size="10" class="oa-svg-muted">Public transparency log over 32-byte digest</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="A local folder or public URL" data-outcome="Local verification can run offline. Fetching a link needs a network." data-guide="#check-a-receipt">
     <rect x="644" y="168" width="306" height="46" rx="8" class="oa-svg-panel-verified"/>
     <text x="658" y="188" font-size="12" class="oa-svg-title">Offline CLI or app.openadapt.ai/r/&lt;id&gt;</text>
     <text x="658" y="204" font-size="10" class="oa-svg-mono">openadapt verify · pinned key registry</text>
@@ -119,7 +121,8 @@ the rest. The other refusals work the same way:
 
 ## What a receipt holds
 
-A run folder holds three receipt files:
+A signed Flow run can produce these three files. Encrypted files have
+an additional `.enc` suffix. Wrapper and Execute receipts use different formats.
 
 | File | What it is |
 |---|---|
@@ -137,9 +140,11 @@ The receipt holds:
   result of the record check, how strong that check was, and what it didn't
   check.
 - Check counts, and digests of the run report and the evidence bundle.
-- A shareable verification link (`https://app.openadapt.ai/r/<id>`) when published to OpenAdapt Cloud.
 
-A receipt never holds screenshots, typed values, URLs, or page text. Evidence
+When you publish, Cloud returns a shareable link (`https://app.openadapt.ai/r/<id>`).
+That URL belongs to the publication metadata, outside the signed payload.
+
+The signed payload excludes screenshots, typed values, URLs and page text. Evidence
 files appear only as SHA-256 digests, and a receipt that embeds an image, a
 link, or long text is refused. Record values never appear in clear. Each one is a salted commitment, and the
 salts stay in a private file beside the receipt, so you can reveal one field
@@ -163,7 +168,8 @@ such as the quickstart's), or a receipt link. It prints the outcome, each
 line, and the signer lines, and exits 0 only when every signature checks and
 every signer is known. `openadapt receipt verify` is the same command.
 
-It never fetches keys while it checks a file or folder. To trust OpenAdapt
+A link requires a network fetch. Verification of local files and folders
+works offline. The verifier never fetches keys while it checks a file or folder. To trust OpenAdapt
 Cloud's countersignature, pin Cloud's public keys once and compare the
 printed fingerprint with the one OpenAdapt publishes:
 
@@ -182,7 +188,7 @@ browser instead, see [Check a receipt online](../cloud/verify-a-receipt.md).
   ![OpenAdapt 3-pane interactive Receipt Viewer in dark mode](../assets/screenshots/receipt-viewer-dark.webp#only-dark){ loading=lazy }
   ![OpenAdapt 3-pane interactive Receipt Viewer in light mode](../assets/screenshots/receipt-viewer-light.webp#only-light){ loading=lazy }
   <figcaption class="oa-diagram-caption">
-    <span><strong>Interactive 3-pane Receipt Viewer:</strong> Inspect step-by-step actions, read-back verification evidence, and Ed25519 signatures in one view.</span>
+    <span><strong>Static OpenEMR example.</strong> Inspect step-by-step actions, read-back verification evidence, and Ed25519 signatures in one view.</span>
     <span><a href="https://openadapt.ai/receipts"><strong>Open the browser verifier &rarr;</strong></a></span>
   </figcaption>
 </figure>
@@ -190,7 +196,7 @@ browser instead, see [Check a receipt online](../cloud/verify-a-receipt.md).
 | Command | What it does |
 |---|---|
 | `openadapt receipt view RUN_DIR` | Writes the run's receipt as one offline page in the run folder and opens it. The page checks the signatures in the browser and makes no network requests. |
-| `openadapt receipt publish [RUN_DIR]` | Uploads the public receipt (counts, outcomes, and digests only) after you confirm, and prints its link. |
+| `openadapt receipt publish [RUN_DIR]` | Uploads the public receipt (including public fields and commitments) after you confirm, and prints its link. |
 | `openadapt receipt unpublish RUN_DIR` | Takes a published receipt down. |
 | `openadapt receipt claim [RUN_DIR...]` | Adds the receipts you published from this computer to your OpenAdapt Cloud workspace. `openadapt login` does this for you after you sign in. |
 

@@ -13,6 +13,24 @@ staff normally confirm the change.
 For an in-place edit, wait for the cell or control to settle and compare
 its value. Avoid refreshing a page if that could repeat the submission.
 
+## Example of saving a triage note
+
+<figure class="oa-diagram-frame oa-map" aria-label="Save one note">
+<div class="oa-route">
+<a class="oa-stage" href="../../how-to/handle-a-halt/" data-command="openadapt flow run" data-input="Record identifier from the request" data-outcome="If P2 is open, refuse the action before it reaches the app."><strong>Identify P1</strong><small>Jane Sample</small></a>
+<a class="oa-stage" href="../../how-to/record-checks/" data-command="openadapt flow lint bundle" data-input="Expected patient, encounter type and note" data-outcome="Check that required fields are covered by the workflow."><strong>Compare fields</strong><small>Triage · Follow-up</small></a>
+<a class="oa-stage" href="../../how-to/run/#3-choose-how-saves-are-approved" data-command="openadapt flow item-approval show RUN_DIR" data-input="The filled form and approval policy" data-outcome="If approval is required, hold the exact change for a decision."><strong>Review</strong><small>Before the click</small></a>
+</div>
+<div class="oa-route">
+<a class="oa-stage" href="../../how-to/run/" data-command="openadapt flow run" data-input="The reviewed note on record P1" data-outcome="Check for a closed form and no error. Avoid a second click."><strong>Save once</strong><small>Watch for errors</small></a>
+<a class="oa-stage" href="../../how-to/record-checks/" data-command="openadapt flow check show bundle" data-input="A demonstrated safe route back to P1" data-outcome="Inspect the admitted check and compare against a fresh view where required."><strong>Reopen P1</strong><small>Read saved fields</small></a>
+<a class="oa-stage" href="../../reference/outcomes/" data-command="openadapt flow explain RUN_DIR" data-input="Note, record ID, entry count and required check level" data-outcome="Only a match at the required level confirms this save. Reconcile uncertain writes."><strong>Compare</strong><small>One matching note</small></a>
+</div>
+<figcaption class="oa-diagram-caption">Before saving, a mismatch such as P2 instead of P1 blocks the action. After the click, a missing note requires a record check before retrying.</figcaption>
+</figure>
+
+Start with the checks your staff use today. Some policies and the [released agent wrapper](../how-to/wrap.md) require an additional record source.
+
 ## How strong a read-back is
 
 The run report records how OpenAdapt checked the change in `checked_how`.
@@ -46,7 +64,7 @@ the run. Only changes confirmed at the required level count toward
   requirements. See [qualification](../how-to/certify-and-qualify.md)
   and [receipts](../reference/receipts.md).
 
-[Run 0](../how-to/wrap.md) reports `READ_BACK` for an attended screen check.
+The [Run 0 preview](../how-to/run-0-preview.md) reports `READ_BACK` for an attended screen check.
 It doesn't assign a production profile or admit a workflow.
 
 ## What a record check catches
@@ -65,6 +83,9 @@ The record check happens afterward and establishes what changed.
 - `problems_only` sends exceptions to a person once the workflow qualifies
   for this mode.
 - `not_gated` skips the per-item prompt.
+
+Local Flow `run` defaults to `each_item`. Cloud dispatch uses `not_gated`.
+Only separately staged actions wait in Prepare.
 
 See [approval settings](../how-to/run.md#3-choose-how-saves-are-approved)
 and [Cloud Prepare sign-off](../cloud/prepare-queue.md).

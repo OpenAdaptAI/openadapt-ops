@@ -1,210 +1,150 @@
 ---
-description: >-
-  Run an agent under OpenAdapt, review each save, and decide whether to reuse
-  the task. Includes the Run 0 preview for Claude Code and Codex.
+description: Run a local MCP agent on MockMed, inspect the record and repeat the task with a new input using OpenAdapt 1.28.0 and Flow 4.2.0.
 ---
 
 # Wrap an agent
 
-Use `openadapt wrap` when an agent will operate a browser through OpenAdapt.
-If you already have a workflow and want the agent to call it as one tool,
-[connect an MCP client](connect-an-agent.md).
+Use **OpenAdapt 1.28.0 with Flow 4.2.0** to let a command drive a browser
+through OpenAdapt's tools. This example runs a Python agent against a
+disposable clinic app. It needs no account or model key. It makes real
+writes to a synthetic database on your machine.
 
-## Check your version
+Already have a program to call as a tool? [Connect an MCP client](connect-an-agent.md).
+Looking for URL-first wrapping or YAML? See the separate [Run 0 preview](run-0-preview.md)
+on `main`. The release parses JSON only.
+
+## 1. Install the released CLI
+
+Use Python 3.12, a new private directory and two interactive terminals.
+In the first terminal, run these commands in a POSIX shell.
 
 ```bash
-python -m pip install --upgrade openadapt
+mkdir wrap-example
+cd wrap-example
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0 openadapt-agent==2.3.0 mcp==2.3.0
+python -m playwright install chromium
 openadapt version
 openadapt wrap --help
 ```
 
-The released CLI (OpenAdapt 1.28.0 with Flow 4.2.0) takes a JSON task file.
-[Run 0, YAML, automatic client setup and pinning](https://github.com/OpenAdaptAI/OpenAdapt/pull/2988)
-are on `main` and haven't shipped in Flow 4.2.0. If help omits `--url`,
-use the released task path below.
-The one-command [quickstart](../tutorials/quickstart.md) works on the release.
+On Windows use `py -3.12 -m venv .venv` and `.\.venv\Scripts\Activate.ps1`
+in PowerShell. The install and wrapper commands are the same.
 
-## Run a task on the release
+## 2. Save three files and start the app
 
-Start in a test tenant. Use a task that names the app, inputs, record
-identifier, expected change, verifier and test inputs (`canary_params`).
-The [task format and examples](https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/packages/flow/docs/WRAP.md)
-describe how to prepare the file. The test run can save a real record.
+Download [task.json](../assets/wrap-example/task.json){ download }
+· [agent.py](../assets/wrap-example/agent.py){ download }
+· [sample_app.py](../assets/wrap-example/sample_app.py){ download }
+into `wrap-example`, or copy the complete files below. Keep the filenames
+exactly as shown. The launcher imports MockMed from the installed package.
+
+### task.json
+
+```json
+--8<-- "docs/assets/wrap-example/task.json"
+```
+
+`on_screen` identifies the chart before saving. The REST verifier reads
+the clinic's records separately. The first save and the canary (a test
+save with a different note) must each create a matching Triage encounter
+for `p1` in a fresh copy of the sample. The release requires nonempty
+`canary_params` and a supported record verifier. A screen check alone cannot satisfy this wrapper.
+
+??? example "agent.py"
+    ```python
+    --8<-- "docs/assets/wrap-example/agent.py"
+    ```
+
+??? example "sample_app.py"
+    ```python
+    --8<-- "docs/assets/wrap-example/sample_app.py"
+    ```
+
+Start the sample in the first terminal and leave it running.
 
 ```bash
-openadapt wrap --task task.json --param note="Synthetic follow-up" \
-  --person "Your Name" -- python my_agent.py
+python sample_app.py
 ```
 
-Your command reads `OPENADAPT_TASK` and uses `OPENADAPT_MCP_URL` with
-`OPENADAPT_MCP_TOKEN` as a bearer token. Use the supplied tools for all
-browser actions. OpenAdapt can only check actions it handles.
+Open `http://127.0.0.1:8765/api/db` in your browser. Confirm that
+`records` is empty. If port 8765 is busy, stop here and choose a free
+port in the launcher and **both** URLs in the task.
 
-At the terminal, review the proposed checks and steps. Attend the canary,
-a test with different inputs. Without admission the program stays a draft.
-Once admitted, run it locally with new inputs:
+MockMed uses a single demo key to prevent duplicate submissions. Flow
+requires this key for the sample's write policy. Between saves, clear
+**only this disposable clinic** as directed below. Otherwise MockMed
+returns the previous encounter and the next check fails.
+
+## 3. Review the task and the test save
+
+In the second terminal, open the same `wrap-example` folder and activate
+the same environment with `source .venv/bin/activate` or the PowerShell
+command above. Use your name in place of the example reviewer.
 
 ```bash
-openadapt wrap run --task task.json --param note="Review in ten days"
+openadapt wrap --task task.json --param note="Synthetic follow-up" --key-dir keys --runs-dir runs --person "Demo Reviewer" -- python agent.py
 ```
 
-This runs the approved program without starting the agent or calling a model.
-If a target moves beyond recognition or a check fails, the program stops.
-Inspect the [outcome](../reference/outcomes.md) before trying again.
+1. At **Allow it?**, check the local origin, Jane Sample, MRN P1, the
+   allowed input and the single Triage save. Type `y` only if correct.
+   This authorizes one save before the agent starts.
+2. Refresh `/api/db` after the agent saves. Look for `Synthetic follow-up`.
+   Check the proposed fields, including `patient_id = p1`, `type = Triage`
+   and `note = {param: note}`. Compare the canary input in `task.json`.
+   Compilation can take several minutes.
+3. At **Admit this program if its test save verifies?**, pause. In the
+   **first** terminal, type `reset` and press Enter. Wait for
+   `Sample cleared.` and refresh `/api/db` to confirm `records` is empty.
+4. Return to the second terminal and type `y` to allow the test and
+   admission if it passes. Watch the listed steps and test result.
+   Declining leaves a draft. It doesn't undo writes.
+5. Look for `"status": "admitted"`. Confirm that `Synthetic canary note`
+   also appears once in the app. A verified initial save alone does not
+   establish admission. Keep `cache/`, `keys/` and `runs/` private. Drafts
+   can contain plaintext recordings and the example uses synthetic data only.
 
-## Run 0 without a task file (preview)
+## 4. Change one input and inspect the receipt
 
-To try the preview, use a fresh Python 3.12 environment and a checkout of
-[OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt) that includes
-[the Run 0 changes](https://github.com/OpenAdaptAI/OpenAdapt/pull/2988).
-Install Flow from that checkout. From the repository root, run:
+In the first terminal, type `reset` again. Confirm `Sample cleared.`
+and check that `records` is empty. Keep the app running. In the second
+terminal use the same directory and key settings.
 
 ```bash
-python -m pip install . ./packages/flow
-playwright install chromium
-openadapt wrap --help
+openadapt wrap run --task task.json --param note="Review in ten days" --key-dir keys --runs-dir runs
 ```
 
-Check that help lists `--url`. For private data, first configure
-[local masking](../security/data-handling.md#scrubbing).
+The admitted program runs without starting the agent. Check for
+`"path": "skill"`, `"status": "VERIFIED"`, zero model calls and
+`"receipt_outcome": "VERIFIED"`. Inspect the file named by `receipt`
+and refresh `/api/db`. Confirm that `Review in ten days` appears once on
+`p1`. A [receipt signature](../reference/receipts.md) authenticates the
+report. The record check establishes what changed.
 
-The command form is `openadapt wrap --url <URL> -- <agent>`. Use an
-interactive terminal, an installed and signed-in agent, and a test account.
-Specify identifying text with `--on-screen` or supply a nonempty `--param`.
-With inputs alone the check confirms only what was typed
-(`right_record: inputs_only`).
+Type `quit` in the first terminal to discard the in-memory clinic.
+Local evidence and keys remain on disk.
 
-Replace the example host with your test portal. Use a record
-that shows the invoice number in its form and a field named `status` on its
-detail page.
+## 5. Substitute your command
 
-```bash
-openadapt wrap --url https://portal.example.com/invoices \
-  --instruction "Submit invoice {invoice}" --param invoice=INV-1042 \
-  --on-screen INV-1042 --expect status=Submitted \
-  --reopen-url 'https://portal.example.com/invoices/{invoice}' \
-  --draft-out invoice.draft.yaml -- claude
-```
+Start in a fresh directory with its own cache, keys and run history.
+Replace `python agent.py` after `--` with your executable. Reusing an
+admitted task can skip the command entirely. Your client must read
+`OPENADAPT_TASK`, connect to `OPENADAPT_MCP_URL` with `OPENADAPT_MCP_TOKEN`
+as a bearer token and use the provided tools for each browser action.
+Actions taken through another browser bypass these checks.
 
-Replace `-- claude` with `-- codex` to use Codex. You can also pass a
-prompt after the separator, such as `-- claude -p "Submit the test invoice"`.
-Keep private data out of command arguments and shell history.
-
-1. OpenAdapt limits browser actions to the task's origin (scheme, host and
-   port). The agent can type the supplied inputs and allowed text.
-2. Before each save, check the record and values at **Send this save? [y/N]**.
-   Press Enter to decline. A mismatch stops the action.
-3. Check that the form closed, no error appeared and the intended values
-   are visible. OpenAdapt opens the record in a second, read-only tab.
-   `--reopen-url` lets it compare the same page before and after the save.
-   Otherwise it reopens the page reached after saving.
-4. Read the JSON result. `READ_BACK` means the expected fields matched,
-   no typed value was missing and the page showed a change. This attended
-   check leaves `verified: false`. It doesn't compile or admit a program.
-
-An off-origin reopen URL is refused. If the browser follows a redirect to
-an undeclared origin, OpenAdapt discards that page and reports `UNCHECKED`.
-The browser may still send the redirected request. Use network controls if
-you must block all outbound traffic. Local demo calls and loopback REST
-and GraphQL checks bypass HTTP proxies.
-
-### Local masking and per-run MCP access
-
-Install the [privacy extra](../security/data-handling.md#scrubbing) and
-require scrubbing before using sensitive data. With scrubbing active, the
-agent sees local placeholders for record identifiers and inputs. OpenAdapt
-resolves them when typing. The command runs with your user permissions
-and may contact its own model provider.
-
-OpenAdapt starts a loopback MCP endpoint for this run. It offers `observe`,
-`click`, `type_text`, `press_key`, `scroll` and `finish`. OpenAdapt handles
-the save prompt and read-back. No manual MCP JSON setup is needed.
-
-| Client | Temporary configuration |
-|---|---|
-| Claude Code | A private `0600` file holds the endpoint and bearer header. OpenAdapt passes `--mcp-config` and `--strict-mcp-config`. |
-| Codex | A `0600` profile under `CODEX_HOME` references the token by environment variable. With an existing profile, OpenAdapt uses `-c` overrides. |
-
-The task goes to standard input. The token stays off the command line.
-OpenAdapt removes the temporary config when the command exits.
-
-## Create a task (preview)
-
-Choose one starting point.
-
-- **From a run**, add `--learn` to write `.openadapt/tasks/<name>.draft.yaml`
-  after an approved save. `--draft-out` picks a path and implies `--learn`.
-  The recorder's `draft.py` builds the file from the browser trace and your
-  options. It ignores agent messages. Inspect the draft for sensitive
-  values, unexpected origins and incomplete checks before sharing it.
-- **From scratch**, run `openadapt wrap init` to create `task.yaml`.
-  Fill in the `TODO` entries in your editor. To supply the instruction,
-  URL and output file up front, use the example below.
-
-```bash
-openadapt wrap init "Submit invoice {invoice}" \
-  --url https://portal.example.com/invoices --out invoice.draft.yaml
-```
-
-Replace the generated `on_screen` and `expect` entries with the identifier on
-your test form and the fields you can read after saving. For example:
-
-```yaml
-on_screen:
-  - INV-1042
-expect:
-  status: Submitted
-```
-
-Test the draft interactively:
-
-```bash
-openadapt wrap --task invoice.draft.yaml --param invoice=INV-1042 -- codex
-```
-
-Tasks accept `.yaml`, `.yml` or `.json` up to 64 KiB. Use one document
-with unique keys. The CLI reports the path, an error code and a suggested
-fix without printing input values.
-
-| Code | Next step |
-|---|---|
-| `TASK_FILE_NOT_FOUND` / `TASK_FILE_EXISTS` | Check the path. Choose another `--out` or use `--force` only to replace an existing starter. |
-| `INVALID_TASK_YAML` / `DUPLICATE_TASK_KEY` | Use string keys, remove merge keys and keep one definition of each key. |
-| `INVALID_TASK_KEYS` / `TASK_HAS_TODO` | Compare with `openadapt wrap init --out example.yaml`. Fill in the instruction and record text. |
-| `ON_SCREEN_REQUIRED` | Identify the record with `--on-screen` or supply the task inputs. |
-| `REOPEN_URL_OUT_OF_SCOPE` | Use a record URL on the allowed origin. Check the record manually if you already approved the save. |
-| `PIN_NEEDS_CANARY` | Add a set of safe `canary_params` for a test save in the test tenant. |
-| `DRAFT_NOT_PINNED` | Run the draft with a person present and review it before pinning. |
-
-## Pin a reviewed task (preview)
-
-```bash
-openadapt wrap pin invoice.draft.yaml --person "Your Name"
-```
-
-Review the origins, allowed values, checks and changes since the last pin.
-Type `y` at the terminal to confirm. Piped input is refused. The command
-writes `invoice.yaml` with `status: pinned` and the lockfile
-`invoice.yaml.sha256`. A filename without `.draft` is pinned in place.
-
-Keep both files under review. Each load checks the exact bytes. On
-`TASK_CHANGED`, inspect the diff and pin again only if you accept the
-change. Anyone able to replace both files can replace the hash too.
-
-Pinning approves the task definition. A `ui_readback` task still needs
-a person at each run (`SCREEN_TASK_ATTENDED_ONLY`). Unattended
-`wrap run` requires a separate admission with a supported record verifier
-(`rest`, `sql` or `fhir`) and safe canary inputs.
+Before changing applications, replace the origin, record identity, inputs,
+expected fields, verifier and canary with values for a test tenant.
+[Configure masking](../security/data-handling.md#scrubbing) and review the
+agent's model connections. Keep private data out of shell arguments.
 
 ## Decide whether to retry
 
-- **`APP_UNREACHABLE`** means the app never opened and the agent never
-  started. Check the URL, start the app or run `playwright install chromium`
-  if the browser is missing. Retry the same command.
-- **`RECONCILIATION_REQUIRED`** means a save may have gone through. Reopen
-  the record in the app and compare it with the intended change before
-  retrying. Keep the original request ID while investigating. A new ID
-  can duplicate the submission.
-- **`READ_BACK_MISSING`, `READ_BACK_MISMATCH` or `UNCHECKED`** after
-  Run 0 also require a person to check the record. A draft file alone
-  says nothing about whether a save succeeded.
+- On `canary_failed` or `DRAFT_NOT_ADMITTED`, inspect the test record and
+  checks in `cache/inbox/`. For a missed reset, start the example again
+  in a new directory with a fresh clinic. `wrap run` cannot run a draft.
+- On `RECONCILIATION_REQUIRED`, keep the request ID. Reopen the record and
+  reconcile any possible save before retrying. A new ID can duplicate work.
+- The [Run 0 preview](run-0-preview.md#decide-whether-to-retry) also reports
+  `APP_UNREACHABLE` when the app never opened and the agent never started.

@@ -37,6 +37,12 @@ secret values in the file; it takes environment variable names.
 Flags can make a profile stricter but never weaker. Select the profile with
 `--profile` or `runtime.profile` in the deployment file.
 
+Request the signed admission for this exact bundle, runtime and environment
+from the qualification authority trusted by your deployment. Provide the
+[qualification results](certify-and-qualify.md#admission) and bundle digest.
+Replace `/secure/admission.json` with the file it issues. A local test key
+cannot authorize a production run.
+
 ```bash
 openadapt flow certify bundle --config deploy.yaml
 openadapt flow run bundle --profile standard --config deploy.yaml \

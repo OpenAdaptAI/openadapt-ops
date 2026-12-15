@@ -7,7 +7,7 @@ description: Choose an OpenAdapt tool for a browser or desktop task, from local 
 | Task | Starting point |
 |---|---|
 | Try the harness without connecting an app | [Run the local sample](../tutorials/quickstart.md) |
-| Give an agent a browser task | [Wrap an agent](../how-to/wrap.md) with a task file, or try the Run 0 preview |
+| Give an agent a browser task | [Wrap an agent](../how-to/wrap.md) with a task file, or try the [Run 0 preview](../how-to/run-0-preview.md) |
 | Offer a workflow to Claude Code or Codex | [Serve it as an MCP tool](../how-to/connect-an-agent.md) |
 | Stage a form in your signed-in browser | [Chrome Co-Pilot](../guides/chrome-copilot.md) |
 | Record a desktop task | [Install Desktop](../how-to/desktop.md) and grant recording permissions |
@@ -36,6 +36,15 @@ Keep [recordings and reports](artifacts.md) inside the approved environment.
 Configure [local masking](../security/data-handling.md#scrubbing) and
 review any copy you intend to share. See [packages](packages.md) for the
 MIT and commercial features.
+
+## Match the evidence to your task
+
+| Example | What you can reproduce | Limit |
+|---|---|---|
+| [JSON wrapper](../how-to/wrap.md) | OpenAdapt 1.28.0 and Flow 4.2.0 drive a real browser against a synthetic clinic. | The sample's REST check and local approval apply to this task. |
+| [MCP sandbox](../how-to/connect-an-agent.md#try-the-sandbox) | Simulated tool responses exercise client handling. | `proof: simulated` confirms no application work. Use the tutorial extra for local execution. |
+| [openIMIS eligibility](../tutorials/first-workflow.md#watch-an-eligibility-check) | A recorded trial shows passing and expired policies in a real application with synthetic data. | A recorded example cannot qualify another deployment. |
+| [Prepare demo](../cloud/prepare-queue.md) | Review a sample claim and inspect the decision. | The demo makes no carrier submission. |
 
 ## Measured results
 

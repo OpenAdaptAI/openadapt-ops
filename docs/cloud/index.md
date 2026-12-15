@@ -9,7 +9,9 @@ description: >-
 [OpenAdapt Cloud](https://app.openadapt.ai) is the optional commercial
 workspace for team approvals, policies and audit retention.
 [Connect a runner](../how-to/deploy.md#openadapt-cloud) to send work
-to a machine you control.
+to a machine you control. Only actions staged for Prepare wait for team review.
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
 
 - [Prepare sign-off queue](prepare-queue.md) lets reviewers approve or reject a held submission and check the result.
 - [Get alerts when a run stops](stop-alerts.md): email, a phone notification,

@@ -1,7 +1,7 @@
 site_name: OpenAdapt Docs
 site_description: >-
   The computer-use agent harness for regulated work.
-  OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app.
+  Configure masking and approvals, then check what the application saved.
 site_url: https://docs.openadapt.ai
 # The drawer links to the product repository.
 repo_url: https://github.com/OpenAdaptAI/OpenAdapt
@@ -260,6 +260,7 @@ nav:
           - Automate your first workflow: tutorials/first-workflow.md
       - How-to guides:
           - Wrap an agent: how-to/wrap.md
+          - Try the Run 0 preview: how-to/run-0-preview.md
           - Connect an MCP client: how-to/connect-an-agent.md
           - Record a demonstration: how-to/record.md
           - Build from several demonstrations: how-to/combine-demonstrations.md
@@ -309,11 +310,11 @@ nav:
       - Evidence: security/evidence.md
       - Subprocessors: security/subprocessors.md
       - Release integrity: security/release-integrity.md
-      - Engagements: security/engagements.md
+      - Independent acceptance tests: security/engagements.md
       - Execute: security/execute.md
       - Account security: security/account-security.md
       - Procurement FAQ: security/procurement-faq.md
       - Vulnerability disclosure: security/vulnerability-disclosure.md
   - OpenAdapt.ai ↗: https://openadapt.ai
   - Blog ↗: https://blog.openadapt.ai
-  - Sign in ↗: https://app.openadapt.ai
+  - Sign in ↗: https://app.openadapt.ai/login

@@ -83,7 +83,7 @@ def _doc_pages() -> list[Path]:
 
 
 def _code_snippets(text: str) -> list[tuple[int, str]]:
-    """Return (line number, code) for fenced lines and inline code spans."""
+    """Read fenced code, inline spans and commands shown in diagram panels."""
     snippets: list[tuple[int, str]] = []
     in_fence = False
     pending = ""
@@ -103,6 +103,7 @@ def _code_snippets(text: str) -> list[tuple[int, str]]:
             pending = ""
             continue
         snippets.extend((number, span) for span in _INLINE.findall(line))
+        snippets.extend((number, command) for command in re.findall(r'data-command="([^"]+)"', line))
     return snippets
 
 
@@ -236,8 +237,13 @@ def test_documented_agent_commands_use_only_shipped_options() -> None:
 
 
 def test_wrap_guide_distinguishes_preview_from_released_flow():
-    guide = (DOCS / "how-to/wrap.md").read_text()
-    released, preview = guide.split("## Run 0 without a task file (preview)")
+    released = (DOCS / "how-to/wrap.md").read_text()
+    preview = (DOCS / "how-to/run-0-preview.md").read_text()
+    assert "(run-0-preview.md)" in released
+    assert "570d10d2294e5f7f02b3c2afc844c4e240eef7f8" in preview
+    for path in _doc_pages():
+        if path.name != "run-0-preview.md":
+            assert not re.search(r"openadapt wrap (?:--url|init|pin)\b", path.read_text()), path
     assert f"Flow {FLOW_VERSION}" in released
     assert "openadapt wrap --task task.json" in released
     assert "openadapt wrap --help" in released

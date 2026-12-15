@@ -8,31 +8,43 @@ description: >-
 
 ## Which releases are admitted for production
 
-The public production record covers seven Production targets: the
-launcher, Flow, Agent, Capture, Desktop, Cloud, and this documentation.
-These are the software components OpenAdapt releases (distinct from the
-[surfaces](../explanation/surfaces.md) it drives). A
-release of each one is admitted for production use only by a signed
-admission in that record. The product as a whole is in production only when
-all seven hold an active admission. The record's policy sets a 30-day
-maximum for an admission (`maximum_admission_days`), but the current
-admissions carry no expiry date (`expires_at` is empty), so they stay active
-until revoked. When the newest admission for a component has expired or been
-revoked, that component has no production release; the record never falls
-back to an older one.
+Read each row as a check of one **exact release**. Product-wide Production
+requires all seven Production targets to pass together. A signed admission for one
+version says nothing about a later download. The retained evidence can
+predate the CLI in these guides.
 
-Check the exact version in the live record. A newer release on PyPI
-or GitHub needs its own signed admission.
+The public record lists a 30-day maximum for **dated admissions**.
+The newer `until_revoked` format has `expires_at: null`. It has no
+calendar expiry. Its supporting evidence, keys, revocation status and
+published release must still pass current checks. An expired or revoked
+latest admission never falls back to an older one.
+
+## Read the status
+
+The browser checks the published record against live authorities on this
+visit. Dates are UTC. The issue date and any recorded verification date
+describe historical evidence. Only a successful live check shows a
+Production label and links to its acceptance evidence. No earlier
+browser success is cached.
+
+- **Missing** means the record or its verification is absent. **Stale**
+  means the evidence and current ledger disagree. Request matching evidence.
+- **Network unavailable** can mean a timeout, blocked request or rate limit.
+  Retry later. With JavaScript disabled no check runs.
+- **Incompatible release** means PyPI has a different version. An
+  integrity or trust failure requires investigation before deployment.
+- For Cloud and Docs a package comparison cannot prove what is deployed.
+  Ask for a current deployment observation tied to the release ID.
 
 | Production target | Production status | What it is |
 |---|---|---|
-| [OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt) | <span data-openadapt-production-target="openadapt" aria-live="polite">No current verified Production admission.</span> | The `openadapt` command and installer |
-| [OpenAdapt Flow](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/flow) | <span data-openadapt-production-target="flow" aria-live="polite">No current verified Production admission.</span> | The compiler and runtime |
-| [OpenAdapt Agent](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/agent) | <span data-openadapt-production-target="agent" aria-live="polite">No current verified Production admission.</span> | The MCP server and Agent Skills |
-| OpenAdapt Capture | <span data-openadapt-production-target="capture" aria-live="polite">No current verified Production admission.</span> | The desktop recorder |
-| [OpenAdapt Desktop](https://openadapt.ai/download) | <span data-openadapt-production-target="desktop" aria-live="polite">No current verified Production admission.</span> | The desktop app |
-| [OpenAdapt Cloud](https://app.openadapt.ai/) | <span data-openadapt-production-target="cloud" aria-live="polite">No current verified Production admission.</span> | The hosted workspace |
-| OpenAdapt documentation | <span data-openadapt-production-target="docs" aria-live="polite">No current verified Production admission.</span> | This site |
+| [OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt) | <span data-openadapt-production-target="openadapt" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The `openadapt` command and installer |
+| [OpenAdapt Flow](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/flow) | <span data-openadapt-production-target="flow" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The compiler and runtime |
+| [OpenAdapt Agent](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/agent) | <span data-openadapt-production-target="agent" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The MCP server and Agent Skills |
+| OpenAdapt Capture | <span data-openadapt-production-target="capture" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The desktop recorder |
+| [OpenAdapt Desktop](https://openadapt.ai/download) | <span data-openadapt-production-target="desktop" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The desktop app |
+| [OpenAdapt Cloud](https://app.openadapt.ai/) | <span data-openadapt-production-target="cloud" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | The hosted workspace |
+| OpenAdapt documentation | <span data-openadapt-production-target="docs" aria-live="polite">Not checked. This page needs JavaScript and network access.</span> | This site |
 
 The record itself is
 [production-lifecycle.json](https://docs.openadapt.ai/production-lifecycle.json),
@@ -63,8 +75,8 @@ zero. Evidence for one component can't admit another.
 
 A release admission says a component passed. It doesn't qualify your
 workflow. A production run also needs an active signed admission for the
-exact bundle; the run refuses one that is missing, expired, revoked, or for
-a different bundle. Changing the bundle or anything it is bound to, such as
+exact bundle. The run refuses a missing, expired, revoked or mismatched
+admission. Changing the bundle or anything it is bound to, such as
 the input schema, needs a new qualification. See
 [Certify and qualify a workflow](../how-to/certify-and-qualify.md#admission).
 
@@ -72,7 +84,7 @@ The public list of workflow admissions is
 [production-workflow-admissions.json](https://docs.openadapt.ai/production-workflow-admissions.json).
 Every entry today is `remote-safe-synthetic`: tutorial bundles with
 `bundle_version` `0.0.0-synthetic` and one reference bundle. A retained row
-doesn't establish current qualification; check the exact workflow, runtime,
+doesn't establish current qualification. Check the exact workflow, runtime,
 and current authority before a run. Synthetic evidence does not qualify a
 customer workflow.
 

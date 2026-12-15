@@ -6,7 +6,7 @@ description: >-
 # Command reference
 
 Run `uvx --python 3.12 openadapt@latest quickstart` for the local sample.
-Install with `python -m pip install --upgrade openadapt` to use the commands
+Install with `python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0` to use the commands
 below. Check installed versions with `openadapt version`.
 
 These examples cover OpenAdapt 1.28.0 and Flow 4.2.0. See
@@ -19,12 +19,16 @@ for the options generated from the released packages.
 |---|---|
 | `openadapt wrap --task task.json -- COMMAND` | Let an agent use the local MCP endpoint. Add `--person "Your Name"` before `--` for attended admission. |
 | `openadapt wrap run --task task.json` | Run an admitted program locally with its declared inputs. Add `--param NAME=VALUE` for each input. |
-| `openadapt wrap --url URL --on-screen TEXT -- COMMAND` | Run 0 preview. Review each save at the terminal. Add `--learn` to keep a trace-based YAML draft. |
-| `openadapt wrap init` | Preview. Create a starter task and fill in its required fields. |
-| `openadapt wrap pin task.draft.yaml --person NAME` | Preview. Review the task at a terminal and write the pinned file and its `.sha256` lockfile. |
 
-See [Wrap an agent](../how-to/wrap.md) for preview availability, local
-masking, temporary Claude Code and Codex configuration and retry rules.
+Use the [released JSON starter](../how-to/wrap.md) with a record verifier and
+test inputs. The [Run 0 preview](../how-to/run-0-preview.md) needs a separate
+source installation.
+
+Configure [masking](../security/data-handling.md#scrubbing) before handling
+private data. Local Flow `run` defaults to `each_item` approval. Cloud dispatch
+uses `not_gated` and only staged actions enter [Prepare](../cloud/prepare-queue.md).
+Approval permits a submission. Read the result to learn whether the declared
+checks confirmed it.
 
 ## Launcher commands
 
@@ -32,7 +36,7 @@ masking, temporary Claude Code and Codex configuration and retry rules.
 |---|---|
 | `openadapt quickstart [--watch] [--open] [--out DIR]` | Run the [sample](../tutorials/quickstart.md), check the saved note and resume a batch after restart. Use `--watch` to show the browser or `--open` to open the receipt. |
 | `openadapt setup [--client CLIENT] [--dry-run] [--undo]` | Adds the OpenAdapt MCP server and skill to Claude Code, Cursor, Codex, and Gemini CLI, for each one installed. Prints every change; `--undo` reverses them. |
-| `openadapt verify serve` | Serves write verification to any MCP client: each write an agent makes gets a verified receipt or a refusal. Python agents use `openadapt.verify` instead. `openadapt verify ledger` lists, reconciles, and releases writes whose outcome isn't known yet. |
+| `openadapt verify serve` | Serves write verification to any MCP client: submit declared writes for checking and inspect the result. Python agents use `openadapt.verify` instead. `openadapt verify ledger` lists, reconciles, and releases writes whose outcome isn't known yet. |
 | `openadapt shadow` | Checks each write an agent makes against the configured record source, without blocking it. Same as `openadapt flow shadow`. |
 | `openadapt record`, `openadapt compile`, `openadapt run` | Same as `openadapt flow record`, `compile`, and `run`, with the same options. |
 | `openadapt pull NAME [--list]` | Downloads a packaged workflow. Same as `openadapt flow pull`. |
@@ -40,7 +44,7 @@ masking, temporary Claude Code and Codex configuration and retry rules.
 | `openadapt doctor [--backend SURFACE]` | Checks this computer's requirements, for one surface if given. |
 | `openadapt deploy [--backend SURFACE] [--secret-ref REF]` | Checks this host and prints the deployment path for a surface. Takes secret references only (`env:NAME` or `keychain:service/item`). |
 | `openadapt connect --pairing CODE` | Pairs this computer with an OpenAdapt Cloud workspace. |
-| `openadapt verify TARGET` | Checks a receipt offline: a file, a run folder, or a link. Prints who signed it and refuses any unknown signer. Same as `openadapt receipt verify`. |
+| `openadapt verify TARGET` | Checks a local file or run folder offline. A receipt URL requires a network fetch. Prints who signed it and refuses any unknown signer. Same as `openadapt receipt verify`. |
 | `openadapt receipt view\|publish\|unpublish\|claim` | Shows a receipt as an offline page, publishes or takes down its public version, and adds published receipts to your Cloud workspace. `openadapt receipt keys pin` and `show` manage the trusted keys. The `openadapt seal` commands still work. See [Receipts](receipts.md). |
 | `openadapt version` | Prints installed package versions. |
 
@@ -88,7 +92,7 @@ masking, temporary Claude Code and Codex configuration and retry rules.
 | [`seal`](#check) | Writes an encrypted copy of a bundle using `OPENADAPT_BUNDLE_KEY`. `encrypt` is its new name; `seal` still works. |
 | [`admit`](#check) | Reads the public release-admission list. It never signs anything. |
 | [`replay`](#run) | Performs every step of a bundle against a real app. Never checks the record. |
-| [`run`](#run) | Runs a bundle under a profile, with every gate. |
+| [`run`](#run) | Runs a bundle with the checks required by its profile. |
 | [`resume`](#run) | Continues a paused durable run from its last confirmed step. |
 | [`approve`](#run) | Records a decision that lets a paused run resume. |
 | [`item-approval`](#run) | Lists, approves, or declines the saves a run is waiting on. |

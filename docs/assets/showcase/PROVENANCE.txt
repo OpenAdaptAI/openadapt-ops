@@ -18,7 +18,7 @@ pack manifest and renders no claim the manifest does not state. Rebuild it with:
 demo.gif
   1272 x 596, 24 frames, 12.4 s loop, 365,669 bytes. SHA-256:
   edd20326a94304fa6ff11ce93fc2d20e6073b40c395ac61eac7efff791f57e22.
-  Used on get-started/index.md and get-started/first-workflow.md.
+  Played on demand on tutorials/first-workflow.md.
 
   Source: the openIMIS eligibility reference pack in OpenAdaptAI/openadapt-web,
   public/reference/openimis-eligibility-standard-synthetic-v1, at commit

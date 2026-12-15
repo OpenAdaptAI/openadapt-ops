@@ -101,6 +101,13 @@ def _walk_argparse(parser: argparse.ArgumentParser, path: list[str], out: list):
 def _walk_click(command, path: list[str], out: list) -> None:
     import click
 
+    # Click forwards wrap arguments verbatim, including --help, to Flow.
+    if path == ["openadapt", "wrap"]:
+        from openadapt_flow.wrap.cli import build_parser
+
+        _walk_argparse(build_parser(), path, out)
+        return
+
     with click.Context(command, info_name=" ".join(path)) as ctx:
         out.append((path, command.get_help(ctx) + "\n", []))
     if isinstance(command, click.Group):

@@ -854,12 +854,73 @@ Options:
 ### `openadapt wrap`
 
 ```text
-Usage: openadapt wrap [OPTIONS]
+usage: openadapt wrap [-h] --task TASK [--provider {claude,openai}] [--model MODEL]
+                      [--key-dir KEY_DIR] [--teach-authorization TEACH_AUTHORIZATION]
+                      [--approver-root APPROVER_ROOT] [--admit-key ADMIT_KEY]
+                      [--admission-policy ADMISSION_POLICY] [--price KIND=USD_PER_MTOK]
+                      [--max-turns MAX_TURNS] [--max-run-seconds MAX_RUN_SECONDS]
+                      [--request-timeout-seconds REQUEST_TIMEOUT_SECONDS]
+                      [--max-input-bytes MAX_INPUT_BYTES] [--price-model PRICE_MODEL]
+                      [--pricing-source-url PRICING_SOURCE_URL]
+                      [--pricing-verified-at PRICING_VERIFIED_AT] [--max-cost-usd MAX_COST_USD]
+                      [--param NAME=VALUE] [--request-id REQUEST_ID] [--runs-dir RUNS_DIR]
+                      [--person PERSON] [--serve] [--command-timeout COMMAND_TIMEOUT]
+                      [--cdp-url CDP_URL] [--upload]
 
-  Run an agent task once, then reuse its checked compiled tool.
+options:
+  -h, --help            show this help message and exit
+  --task TASK           Generated task and read-back configuration
+  --provider {claude,openai}
+  --model MODEL
+  --key-dir KEY_DIR     Existing admission key directory
+  --teach-authorization TEACH_AUTHORIZATION
+                        Signed teaching authorization
+  --approver-root APPROVER_ROOT
+                        Pinned approver root for that authorization
+  --admit-key ADMIT_KEY
+                        Encrypted key of a registered admitter
+  --admission-policy ADMISSION_POLICY
+                        Signed admission policy for --admit-key
+  --price KIND=USD_PER_MTOK
+                        Explicit input, output, cache_write and cache_read model prices
+  --max-turns MAX_TURNS
+  --max-run-seconds MAX_RUN_SECONDS
+  --request-timeout-seconds REQUEST_TIMEOUT_SECONDS
+  --max-input-bytes MAX_INPUT_BYTES
+                        Largest rendered model request, in bytes, on a cache miss (default: 4 MiB
+                        for Claude, 64 KiB for OpenAI; at most 32 MiB). A larger request is not
+                        sent and the run stops
+  --price-model PRICE_MODEL
+                        Exact model covered by supplied prices
+  --pricing-source-url PRICING_SOURCE_URL
+                        Primary source for model prices
+  --pricing-verified-at PRICING_VERIFIED_AT
+                        Date prices were verified
+  --max-cost-usd MAX_COST_USD
+                        Explicit model spend cap for a cache miss
+  --param NAME=VALUE    A task input. A sign-in input (a password, or the username paired with it)
+                        may instead come from OPENADAPT_FLOW_SECRET_<NAME>, so it is not on the
+                        command line
+  --request-id REQUEST_ID
+                        Reuse this ID when checking the same request
+  --runs-dir RUNS_DIR
+  --person PERSON       Person attending review and canaries at this terminal
+  --serve               Expose this task as a local stdio MCP tool
+  --command-timeout COMMAND_TIMEOUT
+                        With -- COMMAND: seconds before the command is stopped (default 600)
+  --cdp-url CDP_URL     Remote Chrome DevTools Protocol WebSocket URL (ws:// or wss://) for cloud
+                        browser sandboxes (falls back to OPENADAPT_CDP_URL or
+                        BROWSERBASE_CONNECT_URL)
+  --upload              Upload the signed receipt to app.openadapt.ai after the run (uses
+                        OPENADAPT_CLOUD_KEY or OPENADAPT_API_KEY)
 
-Options:
-  --help  Show this message and exit.
+openadapt wrap --example runs the whole loop on a bundled synthetic task (see its --help).
+openadapt wrap --task TASK [--param ...] -- COMMAND runs your own agent command for the first run:
+it gets OPENADAPT_MCP_URL, OPENADAPT_MCP_TOKEN and OPENADAPT_TASK, and drives OpenAdapt's browser
+through that endpoint (see docs/WRAP.md). openadapt wrap run --task TASK [--param ...] runs the
+admitted program only, with no model calls. openadapt wrap export --bundle BUNDLE --out NEW_DIR
+prepares an untrusted local candidate (see docs/WRAP_CANDIDATE.md). openadapt wrap publish --task
+TASK publishes the task's admitted program as an OpenAdapt Cloud endpoint (see its --help).
 ```
 
 ## openadapt agent

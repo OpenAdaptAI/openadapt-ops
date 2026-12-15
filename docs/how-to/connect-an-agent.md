@@ -13,9 +13,19 @@ and screenshots out of the response.
 
 To let an agent drive the browser through OpenAdapt for one task, see
 [Wrap an agent](wrap.md). That path starts its own endpoint for each
-command. You don't need to register the server below for Run 0.
+command. It needs no persistent client registration.
 
 ## Developer and integration map
+
+<figure class="oa-diagram-frame oa-map" aria-label="Four routes for an agent">
+<div class="oa-choices">
+<a class="oa-stage" href="../wrap/" data-command="openadapt wrap --task task.json -- COMMAND" data-input="JSON task, verifier, canary inputs and an MCP client" data-outcome="The agent uses a per-run endpoint. Only actions through its tools are checked."><strong>Wrap an agent</strong><small>Agent → browser tools</small></a>
+<a class="oa-stage" href="#try-the-sandbox" data-command="openadapt agent serve" data-input="A workflow name, request ID and inputs" data-outcome="The tool returns an outcome and proof type. The default sandbox is simulated."><strong>Call a workflow</strong><small>MCP client → program</small></a>
+<a class="oa-stage" href="#wrap-a-python-tool" data-command="openadapt.wrap(...)" data-input="A Python callable, expected change, read-back and identity constraints" data-outcome="Check the result of a tool you control. Configure trust before relying on signed results."><strong>Wrap a Python tool</strong><small>Callable → checked result</small></a>
+<a class="oa-stage" href="../../reference/receipts/#check-a-write-that-something-else-made" data-command="openadapt flow verify-run" data-input="Write record, expected fields and baseline from before the write" data-outcome="Read the configured record source after the external action. This cannot block the original click."><strong>Check an external write</strong><small>App → verifier</small></a>
+</div>
+<figcaption class="oa-diagram-caption">Choose by who controls the action. The first two routes drive a browser or a program. The other routes check a change made by your code.</figcaption>
+</figure>
 
 | Goal | Start here |
 |---|---|
@@ -24,7 +34,13 @@ command. You don't need to register the server below for Run 0.
 | Serve a compiled bundle | [Serve your own workflows](#serve-your-own-workflows) |
 | Connect a remote browser | [Cloud sandboxes and private VPCs](verify-cloud-sandboxes.md) |
 
+To package an existing bundle, use [`emit-mcp` or `emit-skill`](../reference/cli.md#agents).
+Use `openadapt flow pull --list` to inspect the workflow registry.
+
 ## Try the sandbox
+
+**The default returns `proof: simulated`. No app opens and no record changes.**
+For a real local browser run, skip to [MockMed](#run-mockmed-locally).
 
 The sandbox has one workflow, `add_triage_note`, on MockMed, a synthetic
 clinic app. It needs no account. In Claude Code, register the server:
@@ -65,7 +81,9 @@ schema lists every case, among them `normal`, `duplicate_record`,
 earlier result, or `did_not_run` with `request_id_conflict` if the inputs
 changed.
 
-This sandbox simulates each run. To have the engine drive MockMed in a
+### Run MockMed locally
+
+To have the engine drive MockMed in a
 hidden browser, install the `tutorial` extra instead, then restart `claude`:
 
 ```bash
@@ -90,6 +108,41 @@ Cursor:
   }
 }
 ```
+
+## Wrap a Python tool
+
+With the [released CLI environment](wrap.md#1-install-the-released-cli)
+active, run this in Python. It writes only to a temporary directory. The
+caller pins the record ID before the call and reads the file again afterward.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import openadapt
+
+with TemporaryDirectory() as folder:
+    record = Path(folder) / "P1.txt"
+
+    def save(patient, note):
+        (Path(folder) / f"{patient}.txt").write_text(note, encoding="utf8")
+
+    checked_save = openadapt.wrap(
+        save,
+        pinned={"patient": "P1"},
+        check=lambda result: record.read_text(encoding="utf8") == "Follow-up",
+        signing_key=False,
+    )
+    checked_save(patient="P1", note="Follow-up")
+    receipt = checked_save.last_receipt
+    print(receipt.outcome, receipt.checked_how, receipt.signed)
+```
+
+`caller_check` means OpenAdapt ran your check. It cannot establish what
+your function actually read. This example explicitly disables signing.
+For a signed receipt, omit `signing_key=False` and provision a trusted
+signing key first. Without a key the SDK can return a digest alone.
+See the [Python wrapper](https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/openadapt/wrap_sdk.py)
+and [receipt trust](../reference/receipts.md#who-signed-it).
 
 ## Serve your own workflows
 
@@ -253,8 +306,8 @@ values, so keep that copy as private as the recording.
 
 A web chat can't start a server on your computer. To record from one:
 
-1. On [openadapt.ai](https://openadapt.ai/#job-box), type the job under
-   **What job do you want to automate?** and click **Get a job page**.
+1. On [openadapt.ai](https://openadapt.ai/), type the job under
+   **Try your own workflow** and click **Make my brief**.
 2. On the job page, click **Connect this computer**. Its **Open OpenAdapt**
    link is the runner link (`openadapt://runner?pack=...&bind=oab_...`). It
    opens OpenAdapt Desktop if you have it. The link works once and expires
