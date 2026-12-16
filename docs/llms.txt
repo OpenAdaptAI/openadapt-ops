@@ -1,6 +1,6 @@
 # OpenAdapt Documentation
 
-> The computer-use agent harness for regulated work. Configure masking and approvals, then check what the application saved.
+> OpenAdapt checks what browser and desktop agents save. Configure masking and approvals, then check what the application saved.
 
 Start with `uvx --python 3.12 openadapt@latest quickstart` on synthetic data.
 Confirm the right record before submission. After saving, look for a closed form, no errors and the intended values. Reopen the record in the app when needed. Never summarize a halt as success.
@@ -9,7 +9,7 @@ The MIT harness supports local workflows, agent tools, masking and offline Ed255
 
 ## Production status
 
-[Product-wide Production](https://docs.openadapt.ai/production-lifecycle.json) requires seven active target admissions. A Production run still needs an active admission for the exact workflow version.
+Check the [release record](https://docs.openadapt.ai/production-lifecycle.json) for seven active target admissions. A Production run still needs an active admission for the exact workflow version.
 
 The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admissions.json) lists `remote-safe-synthetic` evidence, including tutorial bundles at `0.0.0-synthetic`. A retained row doesn't establish current qualification. Synthetic evidence does not qualify a customer workflow.
 
@@ -18,6 +18,8 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 - [Automate your first workflow](https://docs.openadapt.ai/tutorials/first-workflow/): Record, compile, inspect, and replay a read-only workflow on your own application.
 
 ## How-to guides
+- [Chrome Co-Pilot](https://docs.openadapt.ai/guides/chrome-copilot/) shows how to inspect and record a test form.
+- [Standalone kernel](https://docs.openadapt.ai/guides/openadapt-kernel/) prepares a draft and checks an existing signed receipt.
 - [Wrap an agent](https://docs.openadapt.ai/how-to/wrap/) covers released JSON tasks with a runnable example.
 - [Run 0 preview](https://docs.openadapt.ai/how-to/run-0-preview/) requires a separate source installation.
 - [Prepare sign-off](https://docs.openadapt.ai/cloud/prepare-queue/) covers team review before submission.
@@ -28,7 +30,7 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 - [Certify and qualify a workflow](https://docs.openadapt.ai/how-to/certify-and-qualify/): Policy checks, six qualification cases with three trials each, and production admission.
 - [Run a workflow](https://docs.openadapt.ai/how-to/run/): Profiles, approval modes, exit codes, pause and resume.
 - [Handle a halt](https://docs.openadapt.ai/how-to/handle-a-halt/): Explain, reconcile, approve, resume, and repair.
-- [Connect an agent](https://docs.openadapt.ai/how-to/connect-an-agent/): MCP server setup, the outcomes an agent sees, and approvals.
+- [Connect an agent](https://docs.openadapt.ai/how-to/connect-an-agent/): choose a sandbox engine and check `proof` first. A simulated `done` changed no application.
 - [Install the desktop app](https://docs.openadapt.ai/how-to/desktop/): Download, permissions, first recording.
 - [Deploy](https://docs.openadapt.ai/how-to/deploy/): On-premises, an offline model server, and OpenAdapt Cloud.
 - [Troubleshoot](https://docs.openadapt.ai/how-to/troubleshoot/)
@@ -56,7 +58,7 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 - [Evidence](https://docs.openadapt.ai/security/evidence/): what has been tested on each surface.
 - [Subprocessors](https://docs.openadapt.ai/security/subprocessors/): hosted providers and what runs send to OpenAdapt.
 - [Release integrity](https://docs.openadapt.ai/security/release-integrity/): production admissions and download checksums.
-- [Independent acceptance tests](https://docs.openadapt.ai/security/engagements/) and [direct booking](https://openadapt.ai/book#test).
+- [Independent acceptance tests](https://docs.openadapt.ai/security/engagements/) and [direct booking](https://openadapt.ai/book).
 - [Execute](https://docs.openadapt.ai/security/execute/): the private-pilot API and Cloud's countersigned receipts.
 - [Procurement FAQ](https://docs.openadapt.ai/security/procurement-faq/)
 - [Vulnerability disclosure](https://docs.openadapt.ai/security/vulnerability-disclosure/)

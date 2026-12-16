@@ -14,6 +14,15 @@ python -m pip install --upgrade openadapt
 openadapt version
 ```
 
+## Versions used in these guides
+
+| Guide | Version | What you can use |
+|---|---|---|
+| [Wrap an agent](../how-to/wrap.md) | OpenAdapt 1.28.0 and Flow 4.2.0 | JSON tasks and local replay reports |
+| [Connect an agent](../how-to/connect-an-agent.md) | openadapt-agent 2.3.0 | Simulations or local MockMed with the tutorial extra |
+| [Kernel](../guides/openadapt-kernel.md) | openadapt-kernel 0.2.0 with the browser extra | Standalone draft and receipt commands |
+| [Run 0 preview](../how-to/run-0-preview.md) | Source commit `570d10d22` | URL and YAML tasks, initialization, MCP setup and pinning. Unreleased in Flow 4.2.0. |
+
 ## Current compatibility contract
 
 These are the ranges the newest `openadapt` and `openadapt-flow` releases on

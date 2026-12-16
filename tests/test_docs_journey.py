@@ -2,6 +2,7 @@
 
 import ast
 import json
+import re
 from pathlib import Path
 
 from scripts.check_docs_links import check
@@ -33,14 +34,17 @@ def test_starter_files_and_clinic_agree():
 
 
 def test_decisions_and_pricing_are_explicit():
-    for file in ("cloud/index.md", "cloud/hosted-runs.md", "security/engagements.md"):
+    for file in ("cloud/index.md", "cloud/hosted-runs.md", "security/engagements.md", "security/procurement-faq.md"):
         assert (
             "A hosted run counts toward your allowance when it reaches a recorded result, "
             "including a stop for review. Failed runs and requests refused before execution do not count."
         ) in (DOCS / file).read_text()
     buyer = (DOCS / "security/engagements.md").read_text()
-    for term in ("/book#test", "$0.05/run", "$79/month", "$499/month", "$5,000", "$10,000", "$2,000-$4,000/month"):
+    for term in ("(https://openadapt.ai/book)", "$0.05/run", "$0.04/run", "$79/month", "$499/month", "$5,000", "$10,000", "$2,000-$4,000/month"):
         assert term in buyer
+    # Until the companion site ships these terms, keep plan comparisons local.
+    for page in [*DOCS.rglob("*.md"), DOCS / "llms.txt"]:
+        assert not re.search(r"https://openadapt[.]ai/(pricing|book#)", page.read_text()), page
     queue = (DOCS / "cloud/prepare-queue.md").read_text()
     for label in ("Queue", "Trust", "Patient DOB", "Approve sample", "Approve action", "Receipts", "Verify",
                   "Digest matches (unsigned)", "Signature verified", "Assignment to Provider"):
@@ -60,8 +64,11 @@ def test_all_diagram_nodes_provide_details():
             assert 'data-guide="' in line or 'href="' in line
     assert seen >= 50
     home = (DOCS / "index.md").read_text()
+    verification = (DOCS / "explanation/verification.md").read_text()
+    assert "explanation/verification.md#example-of-saving-a-triage-note" in home
     for case in ("correct", "wrong", "uncertain"):
-        assert f'data-case="{case}"' in home
+        assert f'data-case="{case}"' in verification
+    assert 'data-command="openadapt flow run"' not in verification
 
 
 def test_link_checker_checks_native_and_interactive_links(tmp_path):
@@ -73,3 +80,51 @@ def test_link_checker_checks_native_and_interactive_links(tmp_path):
     (guide / "index.html").write_text('<span id="old"></span><h2 id="new">Guide</h2>')
     (tmp_path / "sample.png").touch()
     assert check(tmp_path) == []
+
+
+def test_replay_examples_keep_unsigned_reports_local():
+    sandbox = (DOCS / "how-to/verify-cloud-sandboxes.md").read_text()
+    assert "receipt_outcome" in sandbox and "unsigned" in sandbox
+    for page in ("verify-cloud-sandboxes", "wrap", "deploy"):
+        guide = (DOCS / f"how-to/{page}.md").read_text()
+        for command in re.findall(r"```bash(.*?)```", guide, re.S):
+            for forbidden in ("--upload", "OPENADAPT_CLOUD_KEY", "OPENADAPT_API_KEY"):
+                assert forbidden not in command, (page, command)
+    table = (DOCS / "security/data-handling.md").read_text().splitlines()
+    assert any("attach-seal" in row and "authenticated GET" in row for row in table)
+    assert any("wrap --upload" in row and "rejects" in row for row in table)
+
+
+def test_execute_signature_and_undo_are_not_save_confirmations():
+    for page in ("reference/receipts.md", "security/execute.md", "cloud/verify-a-receipt.md"):
+        text = " ".join((DOCS / page).read_text().split())
+        assert "trusted signer" in text and "`outcome: verified`" in text, page
+        assert "any terminal Execute outcome" in text, page
+        assert re.search(r"`rolled_back_verified` confirms (only the|an) undo", text), page
+
+
+def test_agents_check_proof_before_interpreting_done():
+    for page, outcome in (
+        ("how-to/connect-an-agent.md", "| `done` |"),
+        ("reference/outcomes.md", "| `done` |"),
+        ("agents.txt", "| `done` |"),
+    ):
+        text = " ".join((DOCS / page).read_text().split())
+        start = text.index("Check `proof` first.")
+        rule = text[start:text.index(outcome)]
+        assert "If it is `simulated`, no application opened" in rule, page
+        assert "even when `outcome` is `done`" in rule, page
+        assert "only the synthetic clinic" in rule, page
+        assert "--sandbox-engine auto" in text, page
+
+
+def test_sandbox_commands_and_client_config_choose_the_engine():
+    guide = (DOCS / "how-to/connect-an-agent.md").read_text()
+    for text in (guide, (DOCS / "agents.txt").read_text()):
+        assert "serve --sandbox-engine simulated" in text
+        assert "'openadapt-agent[tutorial]==2.3.0' openadapt-agent serve --sandbox-engine flow" in text
+    examples = [json.loads(code) for code in re.findall(r"```json(.*?)```", guide, re.S)]
+    client = next(item["mcpServers"]["openadapt"] for item in examples if "mcpServers" in item)
+    assert client["command"] == "uvx"
+    assert "openadapt-agent[tutorial]==2.3.0" in client["args"]
+    assert client["args"][-2:] == ["--sandbox-engine", "flow"]

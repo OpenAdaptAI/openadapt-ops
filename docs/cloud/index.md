@@ -20,8 +20,9 @@ A hosted run counts toward your allowance when it reaches a recorded result, inc
   page and its API.
 - [Review a repair](review-a-repair.md): approve or reject a proposed fix
   before the runner tests it.
-- [How hosted runs queue](hosted-runs.md): one hosted run at a time per
-  organization, in order.
+- [How hosted runs queue](hosted-runs.md) explains each plan's limits.
+  When all slots are busy, eligible runs wait in order. Requests with
+  inputs and Execute requests receive `409`.
 
 To answer a stopped run from a phone, see
 [Answer a halt from a phone](../how-to/answer-from-a-phone.md).

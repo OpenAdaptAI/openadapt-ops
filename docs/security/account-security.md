@@ -6,10 +6,9 @@ description: >-
 
 # Account security
 
-OpenAdapt Cloud separates **sign-in** from **privileged session assurance**.
-Sign in with Google or an emailed link for an ordinary session. Protected
-pages can also ask for a current six-digit code from your authenticator.
-Platform administration always requires this extra step.
+Sign in to OpenAdapt Cloud with Google or an emailed link. Administrators
+also enter a six-digit authenticator code. Other protected pages may ask
+for a code too.
 
 ## Set up an authenticator
 

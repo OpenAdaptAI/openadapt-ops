@@ -86,8 +86,8 @@ openadapt flow item-approval approve RUN_DIR --request-id ID \
 `wrong_record`, or `screen_problem`. `--unauthenticated` records the answer
 without a name; to name the approver instead, pass their OpenAdapt Cloud user
 id with `--approver-id` and how they signed in with `--auth-method cloud_aal2`
-or `cloud_aal1`. OpenAdapt Desktop shows the same request as a form
-in its next build; see [Install the desktop app](desktop.md#approving-saves).
+or `cloud_aal1`. In [OpenAdapt Desktop](desktop.md#approving-saves), review the
+filled form in **Watch Run** and approve or decline the save.
 
 ### Let an agent or system answer
 

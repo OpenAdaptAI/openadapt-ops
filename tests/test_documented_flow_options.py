@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from flow_cli_reference import FLOW_VERSION, SNAPSHOT as FIXTURE  # noqa: E402
 
+KERNEL_FIXTURE = ROOT / "tests/fixtures/kernel_cli.json"
 AGENT_FIXTURE = ROOT / "tests/fixtures/agent_cli.json"
 REQUIREMENTS = ROOT / "cli-reference/requirements.txt"
 
@@ -234,6 +235,27 @@ def test_documented_agent_commands_use_only_shipped_options() -> None:
         for problem in _problems(text, global_options, commands, _AGENT_COMMAND, {}):
             problems.append(f"{page.relative_to(ROOT)} {problem}")
     assert problems == [], "\n".join(problems)
+
+
+def test_kernel_examples_use_the_standalone_parser_and_matching_inputs() -> None:
+    version = _pins()["openadapt-kernel"]
+    snapshot = json.loads(KERNEL_FIXTURE.read_text())
+    assert snapshot["version"] == version
+    for page in ("guides/openadapt-kernel.md", "reference/packages.md"):
+        text = (DOCS / page).read_text()
+        assert f"python -m pip install 'openadapt-kernel[browser]=={version}'" in text
+        assert "openadapt[kernel]" not in text
+
+    guide = (DOCS / "guides/openadapt-kernel.md").read_text()
+    pattern = re.compile(r"^openadapt-kernel\s+(.*)$")
+    commands = _flow_commands(guide, pattern)
+    assert {args[0] for _, _, args in commands} >= {
+        "shadow-sync", "qualify", "run", "serve-mcp", "verify-receipt",
+    }
+    assert not _problems(guide, *_cli(KERNEL_FIXTURE), pattern, {})
+    assert "--evidence recordings/run_1/extension_evidence.jsonl" in guide
+    assert "--dossier recordings/run_1/dossier.json" in guide
+    assert guide.index("## Verify an existing signed receipt") < guide.index("verify-receipt")
 
 
 def test_wrap_guide_distinguishes_preview_from_released_flow():

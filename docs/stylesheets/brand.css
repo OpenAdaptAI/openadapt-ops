@@ -14,7 +14,6 @@ body {
   margin-inline: auto;
   padding: 0 1.2rem 3rem;
 }
-.md-content__inner:has(.oa-docs-home) { max-width: 65rem; }
 .md-header {
   background: color-mix(in srgb, var(--oa-canvas) 92%, transparent);
   backdrop-filter: blur(18px);

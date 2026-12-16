@@ -20,41 +20,33 @@ command. It needs no persistent client registration.
 <figure class="oa-diagram-frame oa-map" aria-label="Four routes for an agent">
 <div class="oa-choices">
 <a class="oa-stage" href="../wrap/" data-command="openadapt wrap --task task.json -- COMMAND" data-input="JSON task, verifier, canary inputs and an MCP client" data-outcome="The agent uses a per-run endpoint. Only actions through its tools are checked."><strong>Wrap an agent</strong><small>Agent → browser tools</small></a>
-<a class="oa-stage" href="#try-the-sandbox" data-command="openadapt agent serve" data-input="A workflow name, request ID and inputs" data-outcome="The tool returns an outcome and proof type. The default sandbox is simulated."><strong>Call a workflow</strong><small>MCP client → program</small></a>
+<a class="oa-stage" href="#try-the-sandbox" data-command="openadapt agent serve --sandbox-engine simulated" data-input="A workflow name, request ID and inputs" data-outcome="This command forces simulation. Check proof before interpreting the outcome."><strong>Call a workflow</strong><small>MCP client → program</small></a>
 <a class="oa-stage" href="#wrap-a-python-tool" data-command="openadapt.wrap(...)" data-input="A Python callable, expected change, read-back and identity constraints" data-outcome="Check the result of a tool you control. Configure trust before relying on signed results."><strong>Wrap a Python tool</strong><small>Callable → checked result</small></a>
 <a class="oa-stage" href="../../reference/receipts/#check-a-write-that-something-else-made" data-command="openadapt flow verify-run" data-input="Write record, expected fields and baseline from before the write" data-outcome="Read the configured record source after the external action. This cannot block the original click."><strong>Check an external write</strong><small>App → verifier</small></a>
 </div>
 <figcaption class="oa-diagram-caption">Choose by who controls the action. The first two routes drive a browser or a program. The other routes check a change made by your code.</figcaption>
 </figure>
 
-| Goal | Start here |
-|---|---|
-| Call workflows from Claude Code, Cursor or Codex | `openadapt setup --dry-run` previews persistent client settings. |
-| Check your own Python agent's writes | Use `Contract`, `begin_write` and `verify_write` from `openadapt.verify`. |
-| Serve a compiled bundle | [Serve your own workflows](#serve-your-own-workflows) |
-| Connect a remote browser | [Cloud sandboxes and private VPCs](verify-cloud-sandboxes.md) |
-
-To package an existing bundle, use [`emit-mcp` or `emit-skill`](../reference/cli.md#agents).
-Use `openadapt flow pull --list` to inspect the workflow registry.
+Use `openadapt setup --dry-run` to preview client settings. To run your
+own workflow, [serve a bundle](#serve-your-own-workflows) or
+[package it for a client](../reference/cli.md#agents). For a remote
+browser, see [Cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).
 
 ## Try the sandbox
 
-**The default returns `proof: simulated`. No app opens and no record changes.**
-For a real local browser run, skip to [MockMed](#run-mockmed-locally).
+The default `--sandbox-engine auto` uses Flow when available and simulates
+otherwise. Choose an engine explicitly to test the client or
+[run MockMed locally](#run-mockmed-locally).
 
-The sandbox has one workflow, `add_triage_note`, on MockMed, a synthetic
-clinic app. It needs no account. In Claude Code, register the server:
+To test the `add_triage_note` workflow without opening any application,
+register the simulated server in Claude Code.
 
 ```bash
-claude mcp add --scope user openadapt -- uvx --python 3.12 openadapt-agent serve
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from openadapt-agent==2.3.0 openadapt-agent serve --sandbox-engine simulated
 ```
 
-This only registers the server. It prints `Added stdio MCP server openadapt
-... to user config` and nothing else. Claude Code starts the server the next
-time you run `claude`. `--scope user` makes it available in every folder;
-without it, Claude Code saves it for the current folder only.
-
-Then:
+Claude Code starts the server the next time you run `claude`.
+`--scope user` makes it available in every folder.
 
 1. Run `claude`.
 2. Optional: type `/mcp` to check that `openadapt` is connected.
@@ -75,6 +67,8 @@ The agent calls `list_workflows`, then `run_workflow`. The result includes:
 }
 ```
 
+This `done` result is simulated. No note was saved.
+
 Add `sandbox_case` to the inputs to see each outcome. The tool's input
 schema lists every case, among them `normal`, `duplicate_record`,
 `timeout_after_save`, and `app_offline`. Use a new request id for each try. A used id returns the
@@ -83,17 +77,19 @@ changed.
 
 ### Run MockMed locally
 
-To have the engine drive MockMed in a
-hidden browser, install the `tutorial` extra instead, then restart `claude`:
+To drive the synthetic clinic in a hidden browser, replace the simulated
+server and restart `claude`. Use a fresh request ID. The `flow` setting requires
+the engine to be installed. If MockMed fails to start, Flow 4.2.0 can
+still switch to simulation. Check `proof` on every result.
 
 ```bash
-claude mcp remove openadapt
-claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]' openadapt-agent serve
+claude mcp remove --scope user openadapt
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]==2.3.0' openadapt-agent serve --sandbox-engine flow
 ```
 
-The first run records the workflow once, so it can return `running`; the
-agent then calls `get_run`. A run that passes returns `done` with
-`"proof": "local"`.
+The first run records the workflow. If it returns `running`, call
+`get_run`. Look for `"proof": "local"` and `"outcome": "done"` to confirm
+a save in MockMed.
 
 For any client that reads an `mcpServers` file, such as Claude Desktop or
 Cursor:
@@ -103,7 +99,12 @@ Cursor:
   "mcpServers": {
     "openadapt": {
       "command": "uvx",
-      "args": ["--python", "3.12", "openadapt-agent", "serve"]
+      "args": [
+        "--python", "3.12",
+        "--from", "openadapt-agent[tutorial]==2.3.0",
+        "openadapt-agent", "serve",
+        "--sandbox-engine", "flow"
+      ]
     }
   }
 }
@@ -169,14 +170,18 @@ The agent can't change `--url`, `--config`, `--policy`, `--timeout`, or
 
 ## The four outcomes
 
+Check `proof` first. If it is `simulated`, no application opened. Report a
+simulation even when `outcome` is `done`. A local MockMed run changes only
+the synthetic clinic.
+
 | `outcome` | What happened | What the agent does next |
 |---|---|---|
-| `done` | Saved, and the record check confirmed it | Mark the request complete. Don't send it again. |
+| `done` | On a real run, the record check confirmed the save | Report completion only for the application that ran. Don't send it again. |
 | `needs_review` | Stopped before a save, waiting for a decision. Nothing was written, unless `record_changed` is `unknown`. | Don't start the work again. Call `get_run` later. |
 | `not_sure_if_saved` | A save may have gone through, but it wasn't confirmed | Never retry. A person checks the record. |
 | `did_not_run` | This call wrote nothing | If `safe_to_retry` is true, fix the cause and resend the same request. |
 
-Only `done` means the save was confirmed. Never summarize a halt as success
+Never summarize a halt as success
 when you report back to a person. While a run is still going, `outcome` is
 `running`; call `get_run` until it changes. Branch on `outcome` and `safe_to_retry`. `next_step` is a fixed
 code: `none`, `call_get_run`, `wait_for_person`, `check_record`,
@@ -268,7 +273,7 @@ text. The agent can't change any of them.
 | `--windows-agent-url URL` | With `--authoring`: record a native Windows app through the Windows agent server. The token comes from `OAFLOW_AGENT_TOKEN`. |
 | `--remote-window APP`, `--citrix`, `--remote-window-title TITLE` | With `--authoring`: record in an RDP or Citrix client window, from pixels |
 | `--authoring-screens off`, `scrubbed`, or `unscrubbed` | With `--authoring`: whether the agent may see the pinned window. `scrubbed` removes identifiers first and shares nothing if that fails. Default `off`. |
-| `--sandbox-engine auto`, `flow`, or `simulated` | Whether the sandbox drives MockMed in a hidden browser (`flow`, needs the `tutorial` extra) or simulates it |
+| `--sandbox-engine auto`, `flow`, or `simulated` | The default `auto` selects `flow` when available and `simulated` otherwise. |
 | `--allow-protected-export` | Sends recorded values, reports, and output to the agent. See [Security](#security). |
 | `--allow-model-grounding` | Allows a configured model grounder; screenshots can leave the computer |
 | `--allow-url-override` | Lets callers pass a `url` per call |
@@ -306,8 +311,8 @@ values, so keep that copy as private as the recording.
 
 A web chat can't start a server on your computer. To record from one:
 
-1. On [openadapt.ai](https://openadapt.ai/), type the job under
-   **Try your own workflow** and click **Make my brief**.
+1. Open [Create a workflow brief](https://openadapt.ai/#job-box), describe
+   the job and create the brief.
 2. On the job page, click **Connect this computer**. Its **Open OpenAdapt**
    link is the runner link (`openadapt://runner?pack=...&bind=oab_...`). It
    opens OpenAdapt Desktop if you have it. The link works once and expires

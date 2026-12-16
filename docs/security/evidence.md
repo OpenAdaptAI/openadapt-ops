@@ -9,6 +9,14 @@ Each report covers the named task and environment. See
 [Limits](../explanation/limits.md#validated-on) before applying a result to
 your workflow.
 
+## Duplicate submissions
+
+In a scripted test across four applications, static CommitJIT verified
+23 of 32 commits and produced no duplicates. The comparison method checked
+the record and escalated without retrying. It verified 8 of 32 commits and
+produced 8 duplicates. Duplicate counts alone don't measure silent errors.
+[Read the experiment and its limitations in version 3 of the paper](https://arxiv.org/abs/2611.39728v3).
+
 ## Surfaces
 
 | Surface | Kind of evidence | What was run |
@@ -90,12 +98,15 @@ testing. None is a customer workflow.
 
 ## The managed runner
 
-The managed browser runner installs a pinned engine release.
-As of 2026-10-17, the managed runner's runtime manifest pins Flow 1.34.0
-at release commit `30fc60e55778a0e0f92b9776117cafcfe2512249`, wheel SHA-256
-`56d32818989cb3a92830080ead39e10b08718c55e00988117f22cbfeaac98854`, and sdist
-SHA-256 `a941a70015fe91897e655bfc9bf83e6cf8fbcf8bd4e4c7206ffb133c505203f8`.
-This value is read from OpenAdapt Cloud's source config and does not query the
-live service. Runs on your own computer use whatever version you install.
+As of 2026-12-16, the Cloud runner's runtime manifest pins Flow 4.1.0
+at release commit `02aa6887b25ce21eb5000f4f2a9c08c0018204a9`.
+
+- Wheel SHA-256 `c1ea3374adf4ae788a36824d33e1384c359a051db690da05c825fb8c1b79e365`
+- Source archive SHA-256 `d3f411f2d4794263b00554e72d228fb69ff0ea5616773d10b7e591eba5813df9`
+
+These pins come from the source configuration in `runner/runtime-version.json`.
+Check the deployed version
+separately. Local runs use the version you install.
+
 The managed runner is only for browser workflows; desktop, RDP, and Citrix
 runs happen on a runner you control.

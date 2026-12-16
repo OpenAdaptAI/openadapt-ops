@@ -18,7 +18,7 @@ A hosted run counts toward your allowance when it reaches a recorded result, inc
 **What does an acceptance test cover?**
 Compare one implementation or two candidates with staff on the same
 cases. See [scope and fees](engagements.md). There is no automatic credit
-toward the first year. [Book a workflow test](https://openadapt.ai/book#test).
+toward the first year. [Book a workflow test](https://openadapt.ai/book).
 
 ## License and lock-in
 

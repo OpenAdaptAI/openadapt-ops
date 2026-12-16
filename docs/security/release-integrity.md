@@ -8,10 +8,9 @@ description: >-
 
 ## Which releases are admitted for production
 
-Read each row as a check of one **exact release**. Product-wide Production
-requires all seven Production targets to pass together. A signed admission for one
-version says nothing about a later download. The retained evidence can
-predate the CLI in these guides.
+All seven components must pass before OpenAdapt is approved for production.
+Each row covers one exact release. Check that the version you downloaded
+matches the approved version. The evidence may predate the CLI in these guides.
 
 The public record lists a 30-day maximum for **dated admissions**.
 The newer `until_revoked` format has `expires_at: null`. It has no
@@ -19,7 +18,9 @@ calendar expiry. Its supporting evidence, keys, revocation status and
 published release must still pass current checks. An expired or revoked
 latest admission never falls back to an older one.
 
-## Read the status
+<span id="read-the-status"></span>
+
+## Check the seven Production targets
 
 The browser checks the published record against live authorities on this
 visit. Dates are UTC. The issue date and any recorded verification date

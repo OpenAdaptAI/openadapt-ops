@@ -105,7 +105,9 @@ openadapt wrap --task task.json --param note="Synthetic follow-up" --key-dir key
    establish admission. Keep `cache/`, `keys/` and `runs/` private. Drafts
    can contain plaintext recordings and the example uses synthetic data only.
 
-## 4. Change one input and inspect the receipt
+<span id="4-change-one-input-and-inspect-the-receipt"></span>
+
+## 4. Change one input and check the report
 
 In the first terminal, type `reset` again. Confirm `Sample cleared.`
 and check that `records` is empty. Keep the app running. In the second
@@ -115,12 +117,17 @@ terminal use the same directory and key settings.
 openadapt wrap run --task task.json --param note="Review in ten days" --key-dir keys --runs-dir runs
 ```
 
-The admitted program runs without starting the agent. Check for
+The workflow runs again without starting the agent. Check for
 `"path": "skill"`, `"status": "VERIFIED"`, zero model calls and
 `"receipt_outcome": "VERIFIED"`. Inspect the file named by `receipt`
 and refresh `/api/db`. Confirm that `Review in ten days` appears once on
-`p1`. A [receipt signature](../reference/receipts.md) authenticates the
-report. The record check establishes what changed.
+`p1`.
+
+When replay produces a report, Flow 4.2.0 writes an unsigned local
+`effect-receipt.json`. Keep it private. The optional `--upload` flag posts
+the file unchanged to `/api/v1/receipts`. Cloud rejects this format because
+it lacks required fields such as `tool_name`. The upload result doesn't
+affect the exit code. Exit code 0 proves neither acceptance nor signing.
 
 Type `quit` in the first terminal to discard the in-memory clinic.
 Local evidence and keys remain on disk.

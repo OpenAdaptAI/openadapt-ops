@@ -60,7 +60,7 @@ to OpenAdapt.
     <text x="44" y="195" font-size="9.5" class="oa-svg-mono">check model &amp; app endpoints</text>
   </g>
   <path d="M316,162 L392,162" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#db-arr)"/>
-  <g class="oa-svg-node" data-command="openadapt flow run" data-input="Application credentials and a qualified workflow" data-outcome="Check destinations for screens and record queries." data-guide="../data-handling/">
+  <g class="oa-svg-node" data-command="openadapt flow run bundle" data-input="Application credentials and a qualified workflow" data-outcome="Check destinations for screens and record queries." data-guide="../data-handling/">
     <rect x="398" y="144" width="248" height="58" rx="8" class="oa-svg-panel"/>
     <text x="412" y="165" font-size="12.5" class="oa-svg-title">Target application</text>
     <text x="412" y="182" font-size="10" class="oa-svg-muted">Browser, native desktop app,</text>

@@ -1,8 +1,6 @@
 ---
 description: >-
-  Install the OpenAdapt Co-Pilot Chrome extension, stage form drafts inside your
-  signed-in browser session, keep PHI local, and optionally pair the Native
-  Messaging Host.
+  Inspect a form, review a draft and record a test task in Chrome.
 ---
 
 # Chrome Co-Pilot extension
@@ -20,20 +18,28 @@ Use the [OpenAdapt Co-Pilot listing](https://chromewebstore.google.com/detail/op
 3. Pin **OpenAdapt Co-Pilot** in the Chrome toolbar so you can open the side
    panel on any tab.
 
-## 2. Stage-Only (`DRAFT_TO_COMMIT`) in your signed-in session
+## 2. Inspect a form
 
-Sign in to the portal as usual. Open the side panel and stage the form.
-Check the account, record identifier and proposed values in the active tab.
-Edit or discard an incorrect draft. In this mode you make the final click.
+1. Open a test form in Chrome.
+2. Open the OpenAdapt side panel.
+3. Select **Inspect this page**.
+4. Compare the detected fields and Submit buttons with the page.
 
-After submitting, check the saved values and reopen the record if needed.
-See [How a save is checked](../explanation/verification.md).
+Inspection runs locally and works without the local engine.
 
-## 3. Keep private fields local
+<span id="2-stage-only-draft_to_commit"></span>
 
-The extension prepares the form in your Chrome session. The portal still
-receives the fields you submit. Review [data handling](../security/data-handling.md)
-before enabling any recording or external service.
+## 3. Review a draft before submitting
+
+Connect the local engine and start a workflow configured for the form.
+In the active tab, check the account, record identifier and proposed
+values. Edit or discard an incorrect draft. You make the final click.
+
+<span id="3-keep-private-fields-local"></span>
+
+The portal receives the fields you submit. Check the saved values and
+[reopen the record](../explanation/verification.md) if needed. Review
+[data handling](../security/data-handling.md) before recording.
 
 ## 4. Pair the Native Messaging Host (optional)
 
@@ -50,3 +56,16 @@ python chrome_extension/native_host/install_host.py \
 
 Restart Chrome. For Windows registration or a development build, see
 [the native host guide](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/docs/CHROME_EXTENSION_NATIVE_HOST.md).
+
+## Record a test form
+
+1. After pairing the host, open the side panel and select **Check connection**.
+2. Once connected, open a disposable test form and select **Start Recording**.
+3. Enter synthetic values, submit the form and reopen the saved record.
+4. Select **Stop Recording**.
+5. Check that `extension_evidence.jsonl` in the configured recording
+   directory contains events from this session.
+
+Before [building a pack](openadapt-kernel.md#prepare-a-test-recording),
+check that the recording contains the fields and page text the kernel
+needs. Keep the matching inputs in `dossier.json` beside the recording.

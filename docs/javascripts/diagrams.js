@@ -27,6 +27,8 @@
     function placePanel() {
       // Keep the details next to the active step in a tall stack, including
       // after a phone rotation or a change in the width of the sidebars.
+      // Moving a link on focus can interrupt the click that follows.
+      if (!svg) return;
       const button = current.button;
       const compact = getComputedStyle(button).getPropertyValue("--oa-stacked").trim() === "1";
       if (compact && button.nextElementSibling !== panel) button.after(panel);
@@ -37,10 +39,10 @@
       const {command, input, outcome, guide} = source.dataset;
       const name = (source.querySelector("strong, .oa-svg-title") || source.querySelector("text")).textContent;
       const link = guide || source.getAttribute("href");
-      const button = element("button", "", "oa-stage");
-      button.type = "button";
+      const button = svg ? element("button", "", "oa-stage") : source;
       const controls = [button];
       if (svg) {
+        button.type = "button";
         // The compact list and the original map share the same stage data.
         button.append(element("strong", name), element("small", input));
         stack.append(button);
@@ -53,17 +55,19 @@
           select(stage);
         });
         controls.push(source);
-      } else {
-        Object.assign(button.dataset, source.dataset);
-        button.append(...source.childNodes);
-        source.replaceWith(button);
       }
       const stage = {button, controls, name, command, input, outcome, link};
-      controls.forEach(control => control.addEventListener("click", () => select(stage)));
+      if (svg) {
+        controls.forEach(control => control.addEventListener("click", () => select(stage)));
+      } else {
+        // Keep native links, including keyboard and open-in-new-tab behavior.
+        source.addEventListener("focus", () => select(stage));
+        source.addEventListener("mouseenter", () => select(stage));
+      }
       return stage;
     });
 
-    if (typeof ResizeObserver !== "undefined") new ResizeObserver(placePanel).observe(frame);
+    if (svg && typeof ResizeObserver !== "undefined") new ResizeObserver(placePanel).observe(frame);
 
     function select(stage) {
       current = stage;
@@ -71,12 +75,16 @@
       for (const item of stages) {
         for (const control of item.controls) {
           control.classList.toggle("is-active", stage === item);
-          control.setAttribute("aria-pressed", String(stage === item));
+          if (svg) control.setAttribute("aria-pressed", String(stage === item));
         }
       }
       const heading = element("strong", stage.name);
-      const guide = element("a", "Open guide →");
-      guide.setAttribute("href", stage.link);
+      panel.replaceChildren(heading);
+      if (svg) {
+        const guide = element("a", "Open guide →");
+        guide.setAttribute("href", stage.link);
+        panel.append(guide);
+      }
       const body = element("dl");
       for (const [label, value] of [["Command", stage.command], ["Input", stage.input], ["Outcome", stage.outcome]]) {
         const entry = element("div");
@@ -85,7 +93,7 @@
         entry.append(element("dt", label), description);
         body.append(entry);
       }
-      panel.replaceChildren(heading, guide, body);
+      panel.append(body);
     }
 
     const cases = stages.filter(stage => stage.button.hasAttribute("data-case"));
@@ -97,13 +105,11 @@
     const choices = element("div", "", "oa-scenarios");
     choices.setAttribute("role", "group");
     choices.setAttribute("aria-label", "Choose a save scenario");
-    const summary = element("p", "", "oa-scenario-result");
-    frame.prepend(choices, summary);
+    frame.prepend(choices);
     const labels = {correct: "Correct record", wrong: "Wrong record", uncertain: "Save could not be confirmed"};
     function choose(selected) {
       const key = selected.button.dataset.case;
       frame.dataset.scenario = key;
-      summary.textContent = selected.name + ". " + selected.outcome;
       for (const stage of cases) {
         stage.button.hidden = stage !== selected;
         stage.choice.setAttribute("aria-pressed", String(stage === selected));

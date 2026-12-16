@@ -11,8 +11,8 @@ It writes, from each program's own parser:
 
 - `docs/reference/cli-help.md`: usage, descriptions, and options for `openadapt` and
   `openadapt agent` command.
-- `tests/fixtures/agent_cli.json`: each agent subcommand's long options, which
-  the tests check documented agent commands against.
+- `tests/fixtures/agent_cli.json` and `tests/fixtures/kernel_cli.json`: long
+  options for checking the commands in the agent and standalone kernel guides.
 
 Flow's commands come from `scripts/flow_cli_reference.py` instead. The Flow
 pin here only has to match its `FLOW_VERSION`, since the agent runs on Flow.
@@ -136,6 +136,8 @@ LAUNCHER_SUMMARIES = {
 
   Start locally with synthetic data:
       uvx --python 3.12 openadapt@latest quickstart""",
+    ("openadapt", "kernel"): """Run the optional kernel. The launcher extra selects an older version.
+  For browser drafts, follow the standalone kernel guide.""",
     ("openadapt", "quickstart"): """Run the sample clinic task locally. OpenAdapt reopens the record to
   check the note. After a restart it skips the saved note and finishes
   the batch. The program makes no model calls.""",
@@ -146,11 +148,25 @@ LAUNCHER_SUMMARIES = {
 }
 
 
-def render_page(pins: dict[str, str], programs: dict[str, list]) -> str:
+# Preserve the released option text and flag discrepancies next to it.
+USAGE_NOTES = {
+    ("openadapt", "quickstart"): (
+        "Allow [about four minutes after installation](../tutorials/quickstart.md#run-it). "
+        "The estimate in the released help was shorter than our measured runs."
+    ),
+    ("openadapt", "wrap"): (
+        "**Skip `--upload` with Flow 4.2.0.** Despite the help text below, "
+        "replay produces an [unsigned local report](../how-to/wrap.md#4-change-one-input-and-check-the-report). "
+        "Cloud rejects that format and the exit code ignores upload failures."
+    ),
+}
+
+
+def render_page(pins: dict[str, tuple[str, bool]], programs: dict[str, list]) -> str:
     versions = ", ".join(
         f"{name} {version}"
         for name, (version, _) in pins.items()
-        if name.startswith("openadapt")
+        if name in {"openadapt", "openadapt-agent", "openadapt-flow"}
     )
     lines = [
         "---",
@@ -181,7 +197,10 @@ def render_page(pins: dict[str, str], programs: dict[str, list]) -> str:
                 usage, description = text.split("\n\n", 1)
                 options = description.split("\nOptions:", 1)[1]
                 text = f"{usage}\n\n  {summary}\n\nOptions:{options}"
-            lines += [f"### `{' '.join(path)}`", "", "```text", text.rstrip("\n"), "```", ""]
+            lines += [f"### `{' '.join(path)}`", ""]
+            if note := USAGE_NOTES.get(tuple(path)):
+                lines += [note, ""]
+            lines += ["```text", text.rstrip("\n"), "```", ""]
     return "\n".join(lines).rstrip("\n") + "\n"
 
 
@@ -201,16 +220,23 @@ def fixture(program: str, version: str, entries: list) -> str:
     return json.dumps(data, indent=2, sort_keys=False) + "\n"
 
 
+def write_references(pins: dict[str, tuple[str, bool]]) -> None:
+    from openadapt_kernel.cli import build_parser as kernel_parser
+
+    programs = collect()
+    PAGE.write_text(render_page(pins, programs), encoding="utf-8")
+    kernel = []
+    _walk_argparse(kernel_parser(), ["openadapt-kernel"], kernel)
+    for program, entries in (("openadapt-agent", programs["openadapt-agent"]), ("openadapt-kernel", kernel)):
+        path = FIXTURES / f"{program.removeprefix('openadapt-')}_cli.json"
+        path.write_text(fixture(program, pins[program][0], entries), encoding="utf-8")
+
+
 def main() -> int:
     pins = pinned_versions()
     _check_installed(pins)
-    programs = collect()
-    PAGE.write_text(render_page(pins, programs), encoding="utf-8")
-    (FIXTURES / "agent_cli.json").write_text(
-        fixture("openadapt-agent", pins["openadapt-agent"][0], programs["openadapt-agent"]),
-        encoding="utf-8",
-    )
-    print(f"Wrote {PAGE.relative_to(ROOT)} and the agent CLI fixture")
+    write_references(pins)
+    print(f"Wrote {PAGE.relative_to(ROOT)} and the agent and kernel CLI fixtures")
     return 0
 
 

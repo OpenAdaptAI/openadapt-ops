@@ -99,18 +99,18 @@ jobs:
 
       # Installs exactly the releases in cli-reference/requirements.txt in a
       # throwaway environment, regenerates docs/reference/cli-help.md and the
-      # agent CLI fixture from the launcher and agent parsers, and fails if the
+      # agent and kernel fixtures from their parsers, and fails if the
       # committed copies differ. The fix is to rerun the script and commit.
       - name: Install the pinned releases
         run: |
           uv venv --python 3.12 "$RUNNER_TEMP/cli-ref"
           uv pip install --python "$RUNNER_TEMP/cli-ref/bin/python" -r cli-reference/requirements.txt
 
-      - name: Regenerate the command help and fixture
+      - name: Regenerate the command help and fixtures
         run: '"$RUNNER_TEMP/cli-ref/bin/python" scripts/generate_cli_reference.py'
 
       - name: Fail on drift
-        run: git diff --exit-code -- docs/reference/cli-help.md tests/fixtures/agent_cli.json
+        run: git diff --exit-code -- docs/reference/cli-help.md tests/fixtures/agent_cli.json tests/fixtures/kernel_cli.json
 
   design-tokens:
     name: Vendored design tokens match openadapt-web

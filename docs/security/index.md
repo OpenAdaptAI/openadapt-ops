@@ -9,7 +9,7 @@ description: >-
 Review the runner, the data it can see and who can approve each action.
 Ask for the signed agreement or report if you need evidence for a formal
 review. [Compare plans and test fees](engagements.md) or
-[book a workflow test](https://openadapt.ai/book#test).
+[book a workflow test](https://openadapt.ai/book).
 
 ## Where the runner works
 
@@ -46,9 +46,6 @@ a separate review.
 | Changes to a program | A repaired program passes review, replay and fault campaigns, approval by a person, and a canary before it replaces the active one. |
 
 ## Security assurance
-
-Readiness work, agreement preparation, and application testing each have a
-scope and evidence record. The current phases are:
 
 | Area | Current phase |
 |---|---|

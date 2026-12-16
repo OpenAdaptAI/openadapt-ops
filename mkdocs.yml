@@ -1,7 +1,7 @@
 site_name: OpenAdapt Docs
 site_description: >-
   The computer-use agent harness for regulated work.
-  Configure masking and approvals, then check what the application saved.
+  OpenAdapt checks what browser and desktop agents save.
 site_url: https://docs.openadapt.ai
 # The drawer links to the product repository.
 repo_url: https://github.com/OpenAdaptAI/OpenAdapt
@@ -244,7 +244,7 @@ extra:
     - icon: fontawesome/solid/globe
       link: https://openadapt.ai
     - icon: fontawesome/solid/rss
-      link: https://blog.openadapt.ai
+      link: https://blog.openadapt.ai/index.xml
 
 # Information architecture (Diataxis) flattened into six top-level tabs:
 # Overview, Guides (Tutorials + How-to guides), Cloud, Reference, Architecture

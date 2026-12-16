@@ -55,6 +55,7 @@ def test_checkout_preserves_both_vendor_snapshots(tmp_path, autocrlf):
 
 def test_material_paints_semantic_roles_in_both_schemes(tmp_path):
     """Render the effective cascade, including Material and the real CSS load order."""
+    from markdown import markdown
     from mkdocs.config import load_config
 
     browser = shutil.which("google-chrome") or shutil.which("chromium") or shutil.which("chromium-browser")
@@ -71,6 +72,12 @@ def test_material_paints_semantic_roles_in_both_schemes(tmp_path):
     styles.extend(Path(config.docs_dir) / path for path in config.extra_css)
     links = "\n".join(f'<link rel="stylesheet" href="{path.as_uri()}">' for path in styles)
     fixture = (ROOT / "tests/fixtures/semantic-theme-roles.html").read_text()
+    # Render the source so Markdown's paragraph wrappers are part of the test.
+    receipt = (ROOT / "docs/reference/receipts.md").read_text()
+    start = receipt.index('<div class="oa-annotated"')
+    snippet = receipt[start:receipt.index("</div>", start) + len("</div>")]
+    markers = markdown(snippet, extensions=["md_in_html", "attr_list"])
+    fixture = fixture.replace("<!-- receipt annotations -->", markers)
     page = tmp_path / "roles.html"
     page.write_text(fixture.replace("<!-- stylesheets -->", links))
 

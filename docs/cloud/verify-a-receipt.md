@@ -34,16 +34,19 @@ Open [app.openadapt.ai/seals/verify](https://app.openadapt.ai/seals/verify).
 Paste or upload only the reviewed `execute-receipt.json`
 (`openadapt.execute-evidence-receipt/v1`). No account is required.
 
-The page shows one of these results:
+Cloud can sign any terminal Execute outcome. A valid signature tells you
+who issued the receipt and whether it changed. **Verified** can mean that
+an undo succeeded.
+
+To confirm a save, match the execution ID and target, check for a trusted
+signer and require `outcome: verified`. Demo keys and synthetic targets
+provide examples only.
 
 | Result | Meaning |
 |---|---|
-| Verified | Cloud signed this receipt with a published key, the receipt is unchanged, and it records a verified outcome |
-| The signature is genuine, but the outcome it records is not verified | Cloud signed it, and the run ended some other way, for example `halted_before_effect` |
-| Not verified | No signature, a changed receipt, an unknown or revoked key, or a signature that doesn't match |
-
-It also shows the execution ID, the outcome, the signing key, and the
-receipt's SHA-256.
+| Verified | The signature checks out. Read the outcome. `verified` confirms a save and `rolled_back_verified` confirms an undo. |
+| Not verified, with a genuine signature | The receipt is authentic but records another outcome, such as `halted_before_effect`. |
+| Not verified, with a signature error | The signature is absent or invalid, the receipt changed, or the key is unknown or revoked. |
 
 ## Through the API
 
@@ -53,7 +56,12 @@ curl -s https://app.openadapt.ai/api/public/seals/verify \
   --data-binary @execute-receipt.json
 ```
 
-The request body is at most 16 KB. A checked receipt returns
+The request body is at most 16 KB. The API uses `verified: true` for a
+valid signature. Both `verified` and `rolled_back_verified` set
+`verified_outcome: true`. Check `key_id`, `execution_id` and `outcome`
+before reporting success. Exclude demo keys and synthetic targets.
+
+A checked receipt returns
 `{"verified": true, "key_id": ..., "receipt_sha256": ..., "execution_id": ...,
 "outcome": ..., "verified_outcome": ...}`. A refusal returns
 `{"verified": false, "reason": ...}`, where `reason` is one of `unsigned`,

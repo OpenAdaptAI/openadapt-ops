@@ -6,8 +6,9 @@ description: >-
 
 # Packages
 
-You need one package: `pip install openadapt`. It installs the engine and
-the MCP server. Install the others only for the reasons in the last column.
+For the quickstart, use `pip install openadapt`. It installs the engine
+and the MCP server. The [kernel guide](../guides/openadapt-kernel.md)
+uses a separate installation.
 
 OpenAdapt maintains its product packages in one monorepo,
 [OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt), under `packages/`.
@@ -21,6 +22,7 @@ File issues and pull requests there.
 | `openadapt-types` | Shared data models: screen state, actions, Execute contracts | [`packages/types`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/types) | Installed by `openadapt-flow` |
 | `openadapt-capture` | The desktop recorder | [`packages/capture`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/capture) | For recording desktop apps: `openadapt[capture]` |
 | `openadapt-privacy` | Scrubbing and redaction of identifiers in text and images | [`packages/privacy`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/privacy) | For scrubbing: `openadapt[privacy]` |
+| `openadapt-kernel` | Build and check form instructions from Chrome recordings | [`packages/kernel`](https://github.com/OpenAdaptAI/OpenAdapt/tree/openadapt-kernel-v0.2.0/packages/kernel) | For browser drafts, use the [standalone kernel](#standalone-kernel). |
 | `openadapt-desktop` | The OpenAdapt Desktop app | [`packages/desktop`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/desktop) | For the desktop app; installers at [openadapt.ai/download](https://openadapt.ai/download) |
 
 ## What the MIT license covers
@@ -54,6 +56,16 @@ their own repositories:
 | `openadapt-evals` | Benchmark harnesses for GUI agents | [openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals) |
 | `openadapt-ml` | Model training and inference for GUI automation agents | [openadapt-ml](https://github.com/OpenAdaptAI/openadapt-ml) |
 | `openadapt-viewer` | HTML viewers for training dashboards and benchmark results | [openadapt-viewer](https://github.com/OpenAdaptAI/openadapt-viewer) |
+
+## Standalone kernel
+
+OpenAdapt 1.28.0's kernel extra selects a version below 0.2. Install
+the browser tools in a fresh environment for the [kernel guide](../guides/openadapt-kernel.md).
+
+```bash
+python -m pip install 'openadapt-kernel[browser]==0.2.0'
+openadapt-kernel --help
+```
 
 ## Extras of `openadapt`
 

@@ -1,7 +1,7 @@
 ---
 description: >-
   Wrap agents running in Browserbase, Browser Use, E2B, Daytona, or a private
-  VPC with OpenAdapt before-click checks and signed receipts.
+  VPC and check the results of a replay in the application.
 ---
 
 # Verify agents in cloud sandboxes and private VPCs
@@ -9,24 +9,29 @@ description: >-
 Choose a sandbox authorized for your data. The remote browser provider
 can see its session. Route browser actions through OpenAdapt's MCP
 tools for checks. A direct browser connection can bypass those checks.
-Use `--upload` only if your team permits sending the signed receipt to Cloud.
+Start with a clean environment. The wrapper filters specific credential
+names, but your agent can inherit secrets exported under other names.
+Treat the browser connection URL as a secret too.
+
+Use the [released wrapper](wrap.md) with a JSON task and an agent that
+calls OpenAdapt's tools. On replay, Flow 4.2.0 can write an unsigned local
+effect report. Check `receipt_outcome`, inspect the file named by `receipt`
+and confirm the change in the application. Exit code 0 doesn't establish
+that Cloud accepted or signed a receipt.
 
 ## Browserbase (remote CDP)
 
 Pass your Browserbase session WebSocket URL via `--cdp-url` (or leave
 `BROWSERBASE_CONNECT_URL` / `OPENADAPT_CDP_URL` in the environment). OpenAdapt
-passes `OPENADAPT_CDP_URL` into the wrapped command while keeping your OpenAdapt
-cloud keys and verifier credentials withheld.
+passes `OPENADAPT_CDP_URL` into the wrapped command so the agent can use the same browser.
 
 ```bash
-pip install -U openadapt
-export BROWSERBASE_CONNECT_URL="wss://connect.browserbase.com/?apiKey=$BROWSERBASE_API_KEY&sessionId=$SESSION_ID"
-export OPENADAPT_CLOUD_KEY="$YOUR_OPENADAPT_KEY"
+python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0
+BROWSERBASE_CONNECT_URL="wss://connect.browserbase.com/?apiKey=$BROWSERBASE_API_KEY&sessionId=$SESSION_ID"
 
 openadapt wrap \
   --task task.json \
   --cdp-url "$BROWSERBASE_CONNECT_URL" \
-  --upload \
   -- python run_browserbase_agent.py
 ```
 
@@ -40,36 +45,28 @@ token in `OPENADAPT_MCP_TOKEN`. A script that only uses its own browser
 driver won't supply the wrapper with a trace.
 
 ```bash
-pip install -U openadapt browser-use
-export OPENADAPT_CLOUD_KEY="$YOUR_OPENADAPT_KEY"
+python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0 browser-use
 
 openadapt wrap \
   --task task.json \
   --cdp-url "$OPENADAPT_CDP_URL" \
-  --upload \
   -- python browser_use_agent.py
 ```
 
 ## E2B and Daytona sandboxes
 
 Install `openadapt` inside your E2B or Daytona container image (or at sandbox
-startup) and pass `OPENADAPT_CLOUD_KEY` as a sandbox environment variable. With `--upload`, OpenAdapt sends the receipt to Cloud if the run produced one.
+startup). Keep the task file and the agent script in the container.
 
 ```bash
 # Inside your E2B or Daytona sandbox
-pip install -q openadapt
-export OPENADAPT_CLOUD_KEY="$YOUR_OPENADAPT_KEY"
+python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0
 
 openadapt wrap \
   --task /workspace/task.json \
   --param invoice_id=INV-1042 \
-  --upload \
   -- python /workspace/agent.py
 ```
-
-OpenAdapt strips `OPENADAPT_CLOUD_KEY` and `OPENADAPT_API_KEY` from the wrapped
-command's environment before starting your agent process, so the agent cannot
-read your upload credential.
 
 ## BYOC connector (Windows, Linux, and private VPCs)
 

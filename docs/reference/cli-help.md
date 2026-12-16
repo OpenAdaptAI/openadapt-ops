@@ -348,9 +348,8 @@ Options:
 ```text
 Usage: openadapt kernel [OPTIONS]
 
-  Run the minimal commit-boundary and shadow-to-autopilot runtime.
-
-  An optional alpha extra: pip install 'openadapt[kernel]'
+  Run the optional kernel. The launcher extra selects an older version.
+  For browser drafts, follow the standalone kernel guide.
 
 Options:
   --help  Show this message and exit.
@@ -503,6 +502,8 @@ Options:
 ```
 
 ### `openadapt quickstart`
+
+Allow [about four minutes after installation](../tutorials/quickstart.md#run-it). The estimate in the released help was shorter than our measured runs.
 
 ```text
 Usage: openadapt quickstart [OPTIONS]
@@ -852,6 +853,8 @@ Options:
 ```
 
 ### `openadapt wrap`
+
+**Skip `--upload` with Flow 4.2.0.** Despite the help text below, replay produces an [unsigned local report](../how-to/wrap.md#4-change-one-input-and-check-the-report). Cloud rejects that format and the exit code ignores upload failures.
 
 ```text
 usage: openadapt wrap [-h] --task TASK [--provider {claude,openai}] [--model MODEL]

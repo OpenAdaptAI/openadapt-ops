@@ -18,7 +18,7 @@ for the options generated from the released packages.
 | Command | Purpose |
 |---|---|
 | `openadapt wrap --task task.json -- COMMAND` | Let an agent use the local MCP endpoint. Add `--person "Your Name"` before `--` for attended admission. |
-| `openadapt wrap run --task task.json` | Run an admitted program locally with its declared inputs. Add `--param NAME=VALUE` for each input. |
+| `openadapt wrap run --task task.json` | Repeat a workflow that passed its checks with the inputs it accepts. Add `--param NAME=VALUE` for each input. |
 
 Use the [released JSON starter](../how-to/wrap.md) with a record verifier and
 test inputs. The [Run 0 preview](../how-to/run-0-preview.md) needs a separate
@@ -100,7 +100,7 @@ checks confirmed it.
 | [`approver-grant`](#run) | Signs or checks a grant that lets named agents or systems answer saves. |
 | [`explain`](#inspect) | Explains a finished run in plain words, with the next command. |
 | [`triage`](#run) | Orders verified saves for review and proposes one batch approval. |
-| [`attach-seal`](#run) | Adds Cloud's countersignature to a `VERIFIED` run's receipt. |
+| [`attach-seal`](#run) | Fetches Cloud's Execute receipt and stores it in a locally `VERIFIED` run's report. |
 | [`bench`](#inspect) | Replays a bundle many times against MockMed and summarizes. |
 | [`benchmark`](#inspect) | Compares compiled replay with a computer-use agent on MockMed. The agent side needs an Anthropic API key and costs money. |
 | [`silent-saves`](#inspect) | Runs a fault-injection test from a source checkout. |

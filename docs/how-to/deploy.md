@@ -112,12 +112,14 @@ can also send job callbacks and [failure signals](../security/subprocessors.md#w
 Only staged actions go to the [Prepare queue](../cloud/prepare-queue.md).
 
 [Cloud](../cloud/index.md) adds shared sign-off, receipt review and
-audit retention. Review [commercial terms](https://openadapt.ai/pricing)
+audit retention. Review [commercial terms](../security/engagements.md#run-openadapt-yourself)
 and the [deployment boundary](../security/deployment-boundaries.md)
 before connecting a runner.
 
 ## Bring your own sandbox
 
 For a remote browser, provide the connection through `OPENADAPT_CDP_URL`.
-Use `--upload` only if you intend to send a receipt to Cloud.
+Check the local replay report and reopen the record in the app. Flow
+4.2.0's [effect report](wrap.md#4-change-one-input-and-check-the-report)
+is incompatible with Cloud's receipt endpoint.
 See [cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).

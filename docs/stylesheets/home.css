@@ -1,108 +1,22 @@
-/* Keep the install command visible beside the introduction on wide screens. */
-.md-main:has(.oa-docs-home) {
-  background:
-    radial-gradient(ellipse 38% 16rem at 78% 14rem, color-mix(in srgb, var(--oa-verified) 8%, transparent), transparent),
-    var(--oa-glow) top center / 100% 48rem no-repeat;
+/* Keep the example and its expected result together at reading width. */
+.md-content__inner:has(.oa-docs-home) {
+  max-width: 42rem;
+  padding-top: clamp(.5rem, 3vw, 2rem);
 }
-.oa-hero {
-  display: grid;
-  grid-template-columns: 1.13fr 1fr;
-  gap: clamp(1.4rem, 4vw, 3.4rem);
-  align-items: center;
-  padding-block: clamp(.8rem, 3vw, 2.4rem);
+.oa-docs-home .headerlink { display: none; }
+.md-typeset .oa-docs-home h1 {
+  font: 550 clamp(1.9rem, 5vw, 3.1rem)/1.08 var(--oa-display-font);
+  letter-spacing: -.045em;
+  margin-bottom: .5em;
 }
-.oa-hero > div { min-width: 0; }
-.oa-kicker, .oa-terminal-heading, .oa-checks > span {
-  font: 550 .67rem/1.5 var(--oa-font-mono);
-  letter-spacing: .055em;
-  text-transform: uppercase;
-  color: var(--oa-link);
-}
-.oa-kicker { display: inline-flex; align-items: center; gap: .6rem; }
-.oa-kicker::before { content: ""; width: 1.5rem; height: 2px; background: currentColor; }
-.md-typeset .oa-hero h1 {
-  font: 460 clamp(2.25rem, 4.8vw, 3.65rem)/1.02 var(--oa-display-font);
-  letter-spacing: -.047em;
-  margin: .3em 0;
-}
-.oa-hero h1 span { white-space: nowrap; }
-.oa-hero h1 em { font-style: normal; color: var(--oa-link); }
-.md-typeset .oa-hero p { margin: 0; }
-.md-typeset .oa-hero .oa-lede {
+.md-typeset .oa-docs-home .oa-lede {
   font: 430 clamp(1rem, 1.55vw, 1.18rem)/1.48 var(--oa-display-font);
   letter-spacing: -.012em;
   color: var(--oa-text-muted);
-  margin: 1.15rem 0;
-  max-width: 45ch;
 }
-.oa-hero .md-button { margin: 0 .35rem .5rem 0; }
-.oa-docs-start {
-  background: var(--oa-surface);
-  border: 1px solid var(--oa-border);
-  border-radius: .95rem;
-  padding: clamp(.9rem, 2vw, 1.5rem);
-  box-shadow: var(--oa-shadow-lift);
-  color: var(--oa-text-muted);
-}
-.oa-terminal-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  color: var(--oa-text);
-}
-.oa-badge {
-  background: var(--oa-verified-tint);
-  border-radius: 999px;
-  color: var(--oa-verified-strong);
-  padding: .2rem .6rem;
-  letter-spacing: 0;
-  text-transform: none;
-}
-.md-typeset .oa-docs-start pre > code {
+.md-typeset .oa-docs-home pre > code {
+  background-color: var(--oa-surface);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: .85rem 2.1rem .85rem .8rem;
-  font-size: clamp(.66rem, 1.04vw, .77rem);
-}
-.oa-checks { border-top: 1px solid var(--oa-border); margin-top: 1rem; padding-top: .8rem; }
-.md-typeset .oa-checks ul { margin: .5rem 0 0; list-style: none; }
-.md-typeset .oa-checks li { margin: .18rem 0; color: var(--oa-text); }
-.oa-checks li::before { content: "✓"; margin-right: .55rem; color: var(--oa-verified-strong); }
-.oa-docs-home .headerlink { display: none; }
-.oa-docs-home h2 { font-size: 1.45rem; }
-.oa-paths {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: .9rem;
-}
-.md-typeset .oa-paths > p { display: flex; margin: 0; }
-.md-typeset .oa-paths a.oa-path:is(:link, :visited) {
-  position: relative;
-  width: 100%;
-  padding: 1.1rem 1.35rem 1.1rem 1.1rem;
-  border: 1px solid var(--oa-border);
-  border-radius: var(--oa-radius-card);
-  background: var(--oa-glass);
-  color: var(--oa-text-muted);
-  text-decoration: none;
-}
-.md-typeset .oa-paths a.oa-path:hover { background: var(--oa-surface); border-color: var(--oa-link); }
-.oa-path strong {
-  display: block;
-  font: 600 1.02rem/1.4 var(--oa-display-font);
-  color: var(--oa-text);
-  margin: 0 .85rem .4rem 0;
-  letter-spacing: -.02em;
-}
-.oa-path::after { content: "→"; position: absolute; right: .95rem; top: 1.08rem; font-size: 1rem; color: var(--oa-link); }
-.oa-approval::after { color: var(--oa-stopped-strong); }
-.oa-verified::after { color: var(--oa-verified-strong); }
-@media (max-width: 58em) {
-  .oa-hero { grid-template-columns: 1fr; }
-  .oa-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 36em) {
-  .md-typeset .oa-hero h1 { font-size: clamp(1.8rem, 11.25vw, 2.25rem); }
-  .oa-paths { grid-template-columns: 1fr; }
-  .oa-hero .md-button { font-size: .74rem; }
 }

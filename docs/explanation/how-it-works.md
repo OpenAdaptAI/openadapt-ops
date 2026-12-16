@@ -68,7 +68,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
   <path d="M606,80 L630,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 5 -->
-  <g class="oa-svg-node" data-command="openadapt flow run" data-input="A certified bundle, profile and exact admission" data-outcome="Apply the configured approval and record checks." data-guide="../../how-to/run/">
+  <g class="oa-svg-node" data-command="openadapt flow run bundle" data-input="A certified bundle, profile and exact admission" data-outcome="Apply the configured approval and record checks." data-guide="../../how-to/run/">
     <rect x="636" y="34" width="118" height="92" rx="10" class="oa-svg-panel-link"/>
     <circle cx="738" cy="50" r="4" class="oa-svg-gate-dot oa-svg-gate-dot--accent"/>
     <text x="648" y="58" font-size="10" class="oa-svg-accent">EXECUTE</text>
@@ -121,7 +121,7 @@ saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
 ## Compiled replay without a model loop
 
 A compiled workflow stores the steps, targets and checks in a bundle.
-Inspect them with `openadapt flow visualize`. An admitted program can run
+Inspect them with `openadapt flow visualize`. A workflow that has passed its checks can run
 locally without sending each step to a model.
 
 ## Three checks around every save

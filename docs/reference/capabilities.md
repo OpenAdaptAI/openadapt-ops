@@ -42,11 +42,14 @@ MIT and commercial features.
 | Example | What you can reproduce | Limit |
 |---|---|---|
 | [JSON wrapper](../how-to/wrap.md) | OpenAdapt 1.28.0 and Flow 4.2.0 drive a real browser against a synthetic clinic. | The sample's REST check and local approval apply to this task. |
-| [MCP sandbox](../how-to/connect-an-agent.md#try-the-sandbox) | Simulated tool responses exercise client handling. | `proof: simulated` confirms no application work. Use the tutorial extra for local execution. |
+| [MCP sandbox](../how-to/connect-an-agent.md#try-the-sandbox) | Simulated tool responses exercise client handling. | `proof: simulated` confirms no application work. Use the tutorial extra and `--sandbox-engine flow` for local MockMed. |
 | [openIMIS eligibility](../tutorials/first-workflow.md#watch-an-eligibility-check) | A recorded trial shows passing and expired policies in a real application with synthetic data. | A recorded example cannot qualify another deployment. |
 | [Prepare demo](../cloud/prepare-queue.md) | Review a sample claim and inspect the decision. | The demo makes no carrier submission. |
 
 ## Measured results
+
+See the [duplicate submission experiment](../security/evidence.md#duplicate-submissions)
+for a comparison of two ways to handle uncertain saves.
 
 Read the [test reports by surface](../security/evidence.md) and
 [limits](../explanation/limits.md#results-by-surface) for the exact tasks,

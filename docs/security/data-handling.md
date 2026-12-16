@@ -14,13 +14,13 @@ can leave your network.
 
 <figure class="oa-diagram-frame oa-map" aria-label="Where information goes">
 <div class="oa-route">
-<a class="oa-stage" href="../deployment-boundaries/" data-command="openadapt flow run" data-input="App credentials and intended inputs" data-outcome="The target app receives typed values. Check where the app and verifier are hosted."><strong>Application</strong><small>Forms and records</small></a>
-<a class="oa-stage" href="../../how-to/run/" data-command="openadapt flow run" data-input="Approved inputs, workflow and verification settings" data-outcome="The runner controls the session, checks the result and writes evidence to disk."><strong>Local runner</strong><small>Actions · checks · evidence</small></a>
+<a class="oa-stage" href="../deployment-boundaries/" data-command="openadapt flow run bundle" data-input="App credentials and intended inputs" data-outcome="The target app receives typed values. Check where the app and verifier are hosted."><strong>Application</strong><small>Forms and records</small></a>
+<a class="oa-stage" href="../../how-to/run/" data-command="openadapt flow run bundle" data-input="Approved inputs, workflow and verification settings" data-outcome="The runner controls the session, checks the result and writes evidence to disk."><strong>Local runner</strong><small>Actions · checks · evidence</small></a>
 <a class="oa-stage" href="#encryption" data-command="openadapt flow at-rest status" data-input="Recordings, identifiers, reports and keys" data-outcome="Inspect encryption settings. Restrict plaintext drafts and exported HTML."><strong>Local storage</strong><small>Protected files</small></a>
 </div>
 <div class="oa-boundary">Optional transfers across the local boundary</div>
 <div class="oa-choices">
-<a class="oa-stage" href="#scrubbing" data-command="openadapt flow run --allow-model-grounding" data-input="Screenshots or identity crops and configured destination" data-outcome="An external service can see image content. Review masking and allowed hosts first."><strong>Model service</strong><small>Optional → endpoint</small></a>
+<a class="oa-stage" href="#scrubbing" data-command="openadapt flow run bundle --allow-model-grounding" data-input="Screenshots or identity crops and configured destination" data-outcome="An external service can see image content. Review masking and allowed hosts first."><strong>Model service</strong><small>Optional → endpoint</small></a>
 <a class="oa-stage" href="../subprocessors/#what-runs-send-to-openadapt" data-command="openadapt flow report-run" data-input="Run counts, outcome codes and digests" data-outcome="Reporting and connector callbacks can transmit metadata, including failure signals."><strong>Cloud reports</strong><small>Connector → workspace</small></a>
 <a class="oa-stage" href="#review-recording-and-bundle-uploads" data-command="openadapt flow push" data-input="Exact sanitized bytes and recorded approval" data-outcome="Upload only after human review. Inspect redactions before signing off."><strong>Reviewed archive</strong><small>Reviewer → Cloud</small></a>
 <a class="oa-stage" href="../../reference/receipts/" data-command="openadapt receipt publish" data-input="A reviewed public card with commitments" data-outcome="Publishing creates a link. Keep the full report and private openings on the runner."><strong>Public receipt</strong><small>Publisher → readers</small></a>
@@ -36,7 +36,7 @@ can leave your network.
 | `REPORT.md` | May contain identifiers. Scrubbing depends on settings below | Inside your boundary. Review before sharing. |
 | Sanitized copy | Reviewed and approved by a person | May go to OpenAdapt Cloud after approval |
 | Public receipt card | Public fields, counts, digests, commitments and versions | Review before sharing |
-| Halt report or remote decision task sent to Cloud | Closed values, counts and digests. Review workspace and workflow metadata separately | OpenAdapt Cloud |
+| Halt report or remote decision task sent to Cloud | Fixed codes, counts and digests. Review workspace and workflow metadata separately | OpenAdapt Cloud |
 
 Treat recordings, bundles, and run folders as protected data. Limit who can
 read them, and keep them on an encrypted disk.
@@ -81,22 +81,23 @@ For recording or bundle uploads, send only a sanitized copy that a person approv
 
 Files the sanitizer can't handle, such as databases, video, audio, nested
 archives, and symlinks, cause the sanitizer to refuse the whole copy.
-The sanitizer's success isn't proof of de-identification; the person's review
-is the gate.
+Automatic masking can miss identifiers. Have a person inspect the redacted
+copy before upload.
 
 ## What leaves the computer, by command
 
 Check the application, agent, model and verifier destinations before a run.
 A fully offline installation needs all of them inside your network.
 
-| Command | Where it connects | What it sends |
+| Command | Where it connects | Data transfer |
 |---|---|---|
 | `record`, `replay`, `run`, `resume` | The record check's endpoint, and the API in `actuation:` when one is set | The record check's query, and the values an API save writes |
 | The same, with model grounding on | The model endpoint | Screenshots. Under patient-data mode, only to hosts on `phi_grounding_allowlist`. |
 | The same, with `OPENADAPT_FLOW_VLM_URL` set | A model server on your network | Crops and screenshots. Identity crops sent to it aren't scrubbed. |
 | The first browser run on a computer with no Chrome or Edge, or with `OPENADAPT_FLOW_BROWSER=bundled` | Playwright's download server, once | A request for Chromium; nothing from the workflow. `OPENADAPT_FLOW_NO_AUTO_INSTALL=1` skips the download. |
-| `run --report`, `report-run`, `report-break`, `connector` | OpenAdapt Cloud | Counts, digests, and closed values. See [Subprocessors](subprocessors.md#what-runs-send-to-openadapt). |
-| `run --cloud-execution-id`, `attach-seal` | OpenAdapt Cloud | The execution id and the run's receipt, to get Cloud's countersignature |
+| `run --report`, `report-run`, `report-break`, `connector` | OpenAdapt Cloud | Counts, digests, and fixed codes. See [Subprocessors](subprocessors.md#what-runs-send-to-openadapt). |
+| `run --cloud-execution-id`, `attach-seal` | OpenAdapt Cloud | Flow sends an authenticated GET request with the execution ID, then stores the returned receipt in the local run report. |
+| `openadapt wrap --upload` | `/api/v1/receipts` on OpenAdapt Cloud or the host set by `OPENADAPT_SEAL_ENDPOINT` | With `OPENADAPT_CLOUD_KEY` or `OPENADAPT_API_KEY` set, the wrapper posts the full local effect report if one exists. Cloud rejects the Flow 4.2.0 format. The bytes still leave the computer. |
 | `connect`, `login` | OpenAdapt Cloud | A pairing code or an ingest token |
 | `push` | OpenAdapt Cloud | The approved sanitized bytes only |
 | `openadapt receipt keys pin` | `app.openadapt.ai/api/public/seal-keys`, or `--url` | Nothing; it downloads the public keys. `openadapt verify` fetches a URL. Local files and folders can be checked offline. |

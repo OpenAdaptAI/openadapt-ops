@@ -90,11 +90,17 @@ it stopped, what it saw, and the steps that finished, which is what
 
 ## What an agent sees
 
-The MCP server reduces every result to four outcomes:
+The MCP server returns `running` until a final outcome is available.
+The default `--sandbox-engine auto` runs Flow when available and simulates
+otherwise. [Choose an engine explicitly](../how-to/connect-an-agent.md#try-the-sandbox).
+
+Check `proof` first. If it is `simulated`, no application opened. Report a
+simulation even when `outcome` is `done`. A local MockMed run changes only
+the synthetic clinic.
 
 | Agent `outcome` | Comes from | `safe_to_retry` |
 |---|---|---|
-| `done` | `VERIFIED` | false; don't send again |
+| `done` | `VERIFIED` on an actual run | false; don't send again |
 | `needs_review` | A run stopped before a save and waiting for a decision, or waiting for approval | false |
 | `not_sure_if_saved` | `RECONCILIATION_REQUIRED`, a Demo completion, or a run that timed out after it started | false; a person checks the record |
 | `did_not_run` | A refusal or failure before anything was written | true when fixing the cause and resending is safe |

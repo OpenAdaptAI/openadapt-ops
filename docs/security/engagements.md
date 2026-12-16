@@ -9,7 +9,7 @@ on the same cases. The fee is **$5,000 for one candidate** over two weeks or
 **$10,000 for two candidates** over four weeks. Timing starts when access
 is ready. Confirm the scope and terms in your written proposal.
 
-[Book a workflow test](https://openadapt.ai/book#test){ .md-button .md-button--primary }
+[Book a workflow test](https://openadapt.ai/book){ .md-button .md-button--primary }
 [See a sample acceptance report](#sample-acceptance-report){ .md-button }
 
 [Try the sample review queue](https://app.openadapt.ai/prepare?demo=1)
@@ -18,15 +18,14 @@ is ready. Confirm the scope and terms in your written proposal.
 
 | Plan | Price and scope |
 |---|---|
-| Local (MIT Open Source) | **$0** for unlimited local workflows on your machine or infrastructure. Includes local masking and MCP. Healthy repeat runs of admitted programs make zero model calls. |
-| Cloud Self-Serve | Non-regulated test data only. 100 free hosted runs/month, then **$0.05/run**. |
-| Builder | **$79/month** for 2,000 hosted runs/month. |
-| Dedicated Runner | **$499/month**. |
+| Local (MIT Open Source) | **$0** for unlimited local workflows on your machine or infrastructure. Includes local masking and MCP. A workflow that passes its checks can repeat locally without model calls. |
+| Cloud Self-Serve | Non-regulated test data only. Free stops at 100 hosted runs/month. With an active pay-as-you-go subscription, the first 100 runs each month are free, then **$0.05/run**. |
+| Builder | **$79/month** for 2,000 hosted runs/month, then **$0.04/run**. |
+| Dedicated Runner | **$499/month** per runner. |
 
 A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
 
-[Compare plans before signing in](https://openadapt.ai/pricing) or read
-[how hosted runs queue](../cloud/hosted-runs.md).
+See [how many runs can start at once](../cloud/hosted-runs.md).
 
 ## Work with OpenAdapt
 
@@ -36,7 +35,7 @@ A hosted run counts toward your allowance when it reaches a recorded result, inc
 - **Managed Production & Oversight** costs **$2,000-$4,000/month** for
   local or VPC deployment, team Prepare sign-off and 48-hour workflow
   repair when portals change. A BAA is available by agreement after review.
-  [Discuss managed production](https://openadapt.ai/book#managed).
+  [Discuss managed production](https://openadapt.ai/book).
 
 ## What you provide
 
@@ -90,4 +89,4 @@ The test grants no permission to change production data and provides no
 compliance certification. A BAA, deployment support and any fee credit
 require a written agreement. See [Security and procurement](index.md).
 
-[Book a workflow test](https://openadapt.ai/book#test){ .md-button .md-button--primary }
+[Book a workflow test](https://openadapt.ai/book){ .md-button .md-button--primary }
