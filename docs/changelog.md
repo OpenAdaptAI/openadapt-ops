@@ -5,6 +5,8 @@
 
 ## OpenAdapt
 
+- **[openadapt-flow-v4.3.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-flow-v4.3.0)** (2026-12-17)
+  Zero-file wrap, YAML tasks, MCP auto-wiring, and hash-locked pin
 - **[openadapt-desktop-v0.35.6](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.6)** (2026-12-12)
   OpenAdapt Desktop 0.35.6: the PyPI package and the native installers.
 - **[v1.28.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/v1.28.0)** (2026-12-08)
@@ -13,11 +15,11 @@
   Python 3.13 and 3.14
 - **[openadapt-desktop-v0.35.5](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-desktop-v0.35.5)** (2026-12-08)
   OpenAdapt Desktop 0.35.5: the PyPI package and the native installers.
-- **[openadapt-agent-v2.3.0](https://github.com/OpenAdaptAI/OpenAdapt/releases/tag/openadapt-agent-v2.3.0)** (2026-12-08)
-  Support Python 3.13 and 3.14 (`requires-python = ">=3.11,<3.15"`), matching `openadapt-flow` 4.2.0, which replaces `rapidocr-onnxruntime` with `rapidocr` 3.8.4 on 3.13 and newer.
 
 ## openadapt-flow
 
+- **[v4.3.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v430-2026-12-15)** (2026-12-15)
+  `openadapt wrap --url <URL> -- <agent>` runs an agent without a hand-written task file, withholds sign-in values and inputs typed into forms with a password field, and writes a `<name>.draft.yaml` trace file when run with `--learn` or `--draft-out`.
 - **[v4.2.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v420-2026-12-08)** (2026-12-08)
   Flow installs and runs on Python 3.13 and 3.14 (`requires-python` is now `>=3.11,<3.15`). rapidocr-onnxruntime 1.4.4 stops at Python 3.12, so on 3.13 and newer the vision extra installs rapidocr 3.8.4, a later release of the same project.
 - **[v4.1.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v410-2026-11-30)** (2026-11-30)
@@ -26,8 +28,6 @@
   Native Windows qualification campaigns use the observed Windows environment and opt-in, authenticated UIA/physical fault staging.
 - **[v4.0.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v400-2026-11-24)** (2026-11-24)
   **Encryption at rest is now enabled by default** (`#2423`): recordings, compiled bundles, and run directories are written as sealed-set v3 encrypted containers unless `OPENADAPT_ENCRYPT_AT_REST=0` or `--no-encrypt` is set.
-- **[v3.4.0](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/CHANGELOG.md#v340-2026-11-21)** (2026-11-21)
-  Agent-to-agent handoffs.
 
 ## openadapt-desktop
 
