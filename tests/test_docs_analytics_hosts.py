@@ -110,12 +110,22 @@ def test_automation_loads_nothing_even_on_production(page: Path) -> None:
     assert any(src.startswith(GTAG) for src in result["inserted"]), result
 
 
+@pytest.mark.parametrize("signal", ["navigator.doNotTrack", "window.doNotTrack", "navigator.msDoNotTrack"])
+@pytest.mark.parametrize("value", ["1", "yes"])
+def test_do_not_track_suppresses_both_trackers(page: Path, signal: str, value: str) -> None:
+    signals = {"navigator.doNotTrack": "0", "window.doNotTrack": "unspecified"}
+    signals[signal] = value
+    assert _loaded_nothing(_run(page, signals))
+
+
 def test_both_trackers_share_one_gate() -> None:
     include = '{% include "partials/integrations/analytics/openadapt-gate.html" %}'
     google = (ROOT / "overrides/partials/integrations/analytics/google.html").read_text()
     main = (ROOT / "overrides/main.html").read_text()
     assert include in google
     assert include in main
-    # The gate runs before Do-Not-Track and before anything loads.
-    assert google.index(include) < google.index("doNotTrack")
+    gate = (ROOT / "overrides/partials/integrations/analytics/openadapt-gate.html").read_text()
+    assert "doNotTrack" in gate
+    assert "doNotTrack" not in main and "doNotTrack" not in google
+    assert google.index(include) < google.index('gtag("config"')
     assert main.index(include) < main.index("posthog.init(")

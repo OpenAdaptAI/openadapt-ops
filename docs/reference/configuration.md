@@ -8,10 +8,13 @@ description: >-
 
 ## The deployment file
 
-One YAML file wires a deployment. `certify`, `replay`, `run`, and `resume`
-all read it with `--config deploy.yaml`. Command-line options override single
-fields. Every section is optional: an empty file is a valid deployment that
-runs locally, checks no records, and makes no outbound calls.
+`certify`, `replay`, `run`, and `resume` all accept `--config deploy.yaml`.
+Command-line options override the corresponding YAML fields. An empty
+file selects local execution with no configured record checks or outbound
+services.
+
+For an agent's task definition, see [Wrap an agent](../how-to/wrap.md).
+Its `--task` file has a different format.
 
 Start from a draft bound to one bundle:
 
@@ -266,5 +269,5 @@ policy:
 | `OPENADAPT_EXCEPTION_RETENTION_DAYS` | How long closed exceptions are kept (default 2,190, at least 183) |
 | `OPENADAPT_INGEST_TOKEN` | The Cloud ingest token, if not in the keychain |
 | `OPENADAPT_FLOW_REPORT_RUN` | `1` sends a run summary to Cloud after a successful run, like `--report` |
-| `OPENADAPT_CLOUD_EXECUTION_ID`, `OPENADAPT_EXECUTE_API_KEY` | Link a run to a Cloud Execute execution so Cloud can countersign its receipt |
+| `OPENADAPT_CLOUD_EXECUTION_ID`, `OPENADAPT_EXECUTE_API_KEY` | Fetch the receipt for a Cloud Execute execution and attach it to a locally verified run |
 | `DO_NOT_TRACK=1` or `OPENADAPT_TELEMETRY=0` | Leave the failure signal out of a Cloud connector's run callbacks |

@@ -35,7 +35,7 @@ def fetch_releases(github_slug, per_page=5):
         )
     return [
         {"tag": r["tag_name"], "date": r["published_at"][:10],
-         "url": r["html_url"], "body": (r.get("body") or "").strip()[:400]}
+         "url": r["html_url"], "body": (r.get("body") or "").strip()}
         for r in resp.json() if not r.get("draft")
     ]
 
@@ -56,9 +56,8 @@ def _github_anchor(heading):
 def fetch_changelog_file(github_slug, path, ref="main", limit=5):
     """Read release entries from a CHANGELOG.md in a repository.
 
-    Packages in the OpenAdapt monorepo publish to PyPI without a GitHub
-    release, so their release history is the package's CHANGELOG.md, not the
-    repository's releases feed (which belongs to the root launcher).
+    The monorepo release feed mixes the launcher and its packages.
+    Use each package's own history for the package sections.
     """
     url = f"{GITHUB_API}/repos/{github_slug}/contents/{path}?ref={ref}"
     headers = {"Accept": "application/vnd.github.raw+json"}
@@ -99,7 +98,7 @@ def fetch_changelog_file(github_slug, path, ref="main", limit=5):
             "tag": r["tag"],
             "date": r["date"],
             "url": r["url"],
-            "body": "\n".join(r["lines"]).strip()[:400],
+            "body": "\n".join(r["lines"]).strip(),
         }
         for r in releases
     ]
@@ -118,7 +117,7 @@ def fetch_repo_releases(repo):
 # v1.24.0 reached the published changelog carrying only this line, with its
 # actual "Bug Fixes" content dropped. Match on the licence sentence rather than
 # on italics generally, so a genuinely informative emphasised line survives.
-BOILERPLATE_MARKERS = ("this release is published under the",)
+BOILERPLATE_MARKERS = ("this release is published under the", "this release uses the mit license")
 
 
 def _is_boilerplate(text):
@@ -139,7 +138,8 @@ def summarize_body(body, tag=""):
     string when the body carries no notes beyond those.
     """
     tag_norm = tag.lstrip("vV").strip()
-    for raw in body.splitlines():
+    lines = iter(body.splitlines())
+    for raw in lines:
         line = raw.strip()
         if not line:
             continue
@@ -148,12 +148,29 @@ def summarize_body(body, tag=""):
             continue
         if _is_boilerplate(text):
             continue
+        if text.startswith("**Full Changelog**"):
+            continue
         if line.startswith("#"):
             heading = text.lstrip("vV").strip()
             # A leading heading that merely restates the version is noise.
             if tag and (tag in text or (tag_norm and heading.startswith(tag_norm))):
                 continue
-        return text
+            if heading.lower() in {
+                "bug fixes", "features", "chores", "documentation", "build system",
+                "what's changed", "continuous integration", "tests", "refactoring",
+            }:
+                continue
+        # Semantic-release wraps list items. Keep a complete first sentence
+        # even when the source breaks the line in the middle of a code span.
+        text = re.sub(r"^[-*] ", "", text)
+        if not line.startswith("#"):
+            for part in lines:
+                if not part.strip() or part.startswith(("- ", "* ", "#")):
+                    break
+                text += " " + part.strip()
+        text = re.split(r"(?<=\.) +(?=[A-Z0-9`])", text, maxsplit=1)[0]
+        # The tag already links to the complete notes, including attribution.
+        return re.split(r" \(\[(?:#|`)| by @\S+ in https://github.com/", text)[0]
     return ""
 
 
@@ -172,7 +189,9 @@ def aggregate(repos=None, docs_dir=None):
         lines.append(f"\n## {repo['name']}\n")
         for r in releases:
             lines.append(f"- **[{r['tag']}]({r['url']})** ({r['date']})")
-            summary = summarize_body(r["body"], r["tag"])
+            summary = repo.get("summaries", {}).get(r["tag"]) or summarize_body(
+                r["body"], r["tag"]
+            )
             if summary:
                 lines.append(f"  {summary}")
 

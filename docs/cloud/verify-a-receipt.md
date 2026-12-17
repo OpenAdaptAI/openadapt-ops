@@ -6,10 +6,23 @@ description: >-
 
 # Check a receipt online
 
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run. Anyone who
-holds a receipt can check it: an auditor, a payer, or the system that asked
-for the run.
+**Start locally.** Run `openadapt verify RUN_DIR` or use
+`openadapt receipt view RUN_DIR` to open the offline viewer.
+Keep `report.json` and the unencrypted `seal.html` private. Local file and
+folder checks work offline. Checking a link fetches it over the network.
+See [trusted keys](#offline).
+
+## Extract an Execute receipt
+
+For an authorized online check, extract just the Execute receipt.
+From the run folder, use a fresh output filename.
+
+```bash
+python -c "import json; r=json.load(open('report.json', encoding='utf8'))['execute_receipt']; json.dump(r, open('execute-receipt.json', 'x'))"
+```
+
+If the field is absent, use the local verifier. Inspect the extracted
+JSON and confirm permission to share it before sending anything.
 
 ## On the verification page
 
@@ -18,32 +31,37 @@ OpenAdapt Cloud" line. To check every signer on a receipt, use
 [`openadapt verify`](#offline).
 
 Open [app.openadapt.ai/seals/verify](https://app.openadapt.ai/seals/verify).
-It needs no account. Paste or upload any of these:
+Paste or upload only the reviewed `execute-receipt.json`
+(`openadapt.execute-evidence-receipt/v1`). No account is required.
 
-- an Execute receipt (`openadapt.execute-evidence-receipt/v1`);
-- a run's `report.json`, which holds it as `execute_receipt`;
-- an Execute webhook body, which holds it as `receipt`.
+Cloud can sign any terminal Execute outcome. A valid signature tells you
+who issued the receipt and whether it changed. **Verified** can mean that
+an undo succeeded.
 
-The page shows one of these results:
+To confirm a save, match the execution ID and target, check for a trusted
+signer and require `outcome: verified`. Demo keys and synthetic targets
+provide examples only.
 
 | Result | Meaning |
 |---|---|
-| Verified | Cloud signed this receipt with a published key, the receipt is unchanged, and it records a verified outcome |
-| The signature is genuine, but the outcome it records is not verified | Cloud signed it, and the run ended some other way, for example `halted_before_effect` |
-| Not verified | No signature, a changed receipt, an unknown or revoked key, or a signature that doesn't match |
-
-It also shows the execution ID, the outcome, the signing key, and the
-receipt's SHA-256.
+| Verified | The signature checks out. Read the outcome. `verified` confirms a save and `rolled_back_verified` confirms an undo. |
+| Not verified, with a genuine signature | The receipt is authentic but records another outcome, such as `halted_before_effect`. |
+| Not verified, with a signature error | The signature is absent or invalid, the receipt changed, or the key is unknown or revoked. |
 
 ## Through the API
 
 ```bash
 curl -s https://app.openadapt.ai/api/public/seals/verify \
   -H 'content-type: application/json' \
-  --data @runs/<run>/report.json
+  --data-binary @execute-receipt.json
 ```
 
-The request body is at most 16 KB. A checked receipt returns
+The request body is at most 16 KB. The API uses `verified: true` for a
+valid signature. Both `verified` and `rolled_back_verified` set
+`verified_outcome: true`. Check `key_id`, `execution_id` and `outcome`
+before reporting success. Exclude demo keys and synthetic targets.
+
+A checked receipt returns
 `{"verified": true, "key_id": ..., "receipt_sha256": ..., "execution_id": ...,
 "outcome": ..., "verified_outcome": ...}`. A refusal returns
 `{"verified": false, "reason": ...}`, where `reason` is one of `unsigned`,
@@ -62,7 +80,7 @@ countersignature, pin Cloud's public keys once:
 ```bash
 pip install openadapt
 openadapt receipt keys pin       # compare the fingerprint before you confirm
-openadapt verify runs/<run>
+openadapt verify runs/example
 ```
 
 The keys are published at

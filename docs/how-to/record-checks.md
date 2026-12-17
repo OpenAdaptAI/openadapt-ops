@@ -1,36 +1,18 @@
 ---
 description: >-
-  Configure how OpenAdapt checks the target state after each change on the
-  four-level verification ladder, and set the minimum check level a workflow
-  needs.
+  Define which values to check in the app and how to read them after saving.
 ---
 
 # Add record checks
 
-A record check reads the target state after an action that changes a record and
-compares the expected values. Not every UI has a Save button, a separate
-post-save screen, or a safe page reload, so OpenAdapt supports four confirmed
-check levels: a direct read of the system of record (`system_of_record`), a
-separate read-only session (`separate_session`), an idempotent same-session
-reload or reopen (`reopened`), or a bounded check on the settled current screen
-(`same_screen`). Without a record check (`unchecked`), a run never ends
-`VERIFIED`. Under the Standard and Regulated profiles, a run refuses an
-unchecked write. Under the Demo profile, it needs `--approve-unverified-writes`
-and ends `COMPLETED_UNVERIFIED` at best.
+Start with the steps staff use after a save. Identify the record, check
+that the form closed without an error and compare each required value.
+If staff reopen the record, [show OpenAdapt how](#show-how-youd-reopen-and-check-the-record).
 
-There are two halves:
-
-- The **program** declares what must be true after each change, for example
-  "one new triage note for this patient", and can set an optional
-  `minimum_readback` floor (`same_screen`, `reopened`, `separate_session`, or
-  `system_of_record`).
-- The **deployment** configures where to read it: a bounded check on the
-  settled screen (`same_screen` / `effects.kind: onscreen`), a same-session
-  reload or reopen when re-reading is idempotent (`reopened` / `fresh_reload`),
-  a separate signed-in browser session (`separate_session` / `ui_readback`), or
-  a direct system-of-record read (REST, GraphQL, FHIR, read-only SQL, file,
-  email, or document store). This lives in the `effects:` section of a
-  deployment file and never in the program.
+The program declares what must change and can set `minimum_readback`.
+The deployment file tells Flow how to check it. Standard and Regulated
+refuse unchecked writes. Demo can allow them with
+`--approve-unverified-writes` and ends `COMPLETED_UNVERIFIED` at best.
 
 ## 1. Draft the check from the recording
 
@@ -47,67 +29,30 @@ on, such as the patient id, so another record can't satisfy it.
 
 ## 2. Say where the record lives
 
-Create a deployment file with an `effects:` section. A REST example:
+For an in-place edit, choose a region that shows the saved value after
+the view settles. Put the region in the deployment file's
+[`effects` section](../reference/configuration.md#effects).
+Replace these example coordinates with the region on your screen.
 
 ```yaml
 effects:
-  kind: rest
-  base_url: https://app.example.org
-  records_path: /api/records
-  records_key: records
-  auth:
-    bearer_env: SOR_BEARER_TOKEN   # the name of an environment variable
-```
-
-Credentials are always the names of environment variables, never values.
-Each `kind` and its fields are listed in
-[Configuration](../reference/configuration.md#effects).
-
-For a quick test you can also pass the kind on the command line:
-
-```bash
-openadapt flow run bundle --effects-kind rest --effects-base-url https://app.example.org ...
+  kind: onscreen
+  readback_region: [410, 212, 180, 24]
+  readback_min_ratio: 0.9
 ```
 
 ## 3. Pick the strongest check you can reach
 
-| `checked_how` | Where the target state is read | How | What it reaches |
-|---|---|---|---|
-| `system_of_record` (Tier 1) | The system's API, database, or files: REST, GraphQL, FHIR, read-only SQL, a file or report drop, an email capture folder, or a document store | `effects.kind` `rest`, `graphql`, `fhir`, `sql`, `file`, `document`, `email`, `document-hash` | `VERIFIED` under `Standard` and `Regulated`, `qualify` certification, and Cloud countersignature |
-| `separate_session` (Tier 2) | The app's view opened in a separate, freshly signed-in, read-only browser or app session | `effects.kind: ui_readback` or `fresh_session` | `VERIFIED` under `Standard` and `Regulated` (minimum floor for `Regulated`, unless policy requires Tier 1) |
-| `reopened` (Tier 3) | Same-session reload, state reset, or reopened record view when re-reading is idempotent | `fresh_reload` or a demonstrated reopen check | `VERIFIED` under `Standard`; `COMPLETED_UNVERIFIED` under `Regulated` |
-| `same_screen` (Tier 4) | A bounded region or element on the current screen after the action settles | `effects.kind: onscreen` or auto-derived `same_screen` | Default baseline for in-place UIs and non-idempotent flows; reaches `VERIFIED` under `Standard` (`checked_how: "same_screen"`) and `COMPLETED_UNVERIFIED` under `Regulated` |
-
-[How a save is checked](../explanation/verification.md#how-strong-a-read-back-is)
-maps each level to `VERIFIED`, `qualify` certification, and Cloud's
-countersignature. A workflow can set `minimum_readback` to `"same_screen"`,
-`"reopened"`, `"separate_session"`, or `"system_of_record"` when a task must
-enforce a stricter floor than the profile's default. When the deployment can
-read more than one way, list them under `effects.candidates` instead of
-`effects.kind`; Flow uses the strongest one for each write.
+Choose a check that meets the [profile requirements](../explanation/verification.md#what-each-result-needs).
+Use `effects.candidates` for multiple methods. Flow selects the strongest
+available check for each write.
 
 ### Check a bounded region on the current screen
 
-Many UIs change state in place without opening a post-save page or exposing an
-idempotent reload: spreadsheet and grid cell edits, auto-saving fields,
-toggles, `Apply` or `Ctrl+S` dialogs that stay on the same view, queue items
-that leave a list, and non-idempotent `POST` or multi-step wizard flows where
-reloading would re-submit or break session state.
-
-Bounded same-screen verification (`same_screen`, Tier 4, labeled `"Checked on
-the screen"`) checks that a bounded region or element on the current screen
-stabilizes with the expected state after the action settles:
-
-- Auto-derived out of the box when a bounded region settles on the expected
-  value, or configured explicitly with `effects.kind: onscreen`
-  (`readback_region` and `readback_min_ratio` set the region and match
-  threshold).
-- Reaches `VERIFIED` under the `Standard` profile (unless the workflow sets a
-  stricter `minimum_readback`), stamping `checked_how: "same_screen"` and
-  `effect_assurance: "screen_readback"` on the run report and receipt.
-- Under the `Regulated` profile, ends `COMPLETED_UNVERIFIED` with
-  `below_minimum: true` in `report.json` so regulated workloads require at
-  least `separate_session` (Tier 2) or `system_of_record` (Tier 1).
+Use `same_screen` for an edit that stays on the same page or a submission
+that a reload could repeat. It checks the expected value once the view
+settles. This can meet Standard. Regulated requires at least a separate
+session.
 
 <span id="reload-the-record-page-in-the-same-session"></span>
 
@@ -229,10 +174,7 @@ by kind, inferred from the typed value or set with `--kind PARAM=KIND`:
 | `currency` | reading it as an amount | `$1,250.00` and `1250` |
 
 A numeric date such as `03/04/2026` is uncertain unless `--date-order`
-sets `dmy` or `mdy`. An OCR read that differs only in characters OCR can't
-tell apart, such as `O` and `0` or `l` and `1`, is uncertain, never a match.
-A blank or unreadable field is uncertain too, and an uncertain check stops
-the run.
+sets `dmy` or `mdy`. A blank or unreadable field stops the run.
 
 ### Write your own verifier
 
@@ -243,12 +185,18 @@ built-in kind. See the
 
 ## 4. Attach the checks to the compiled program
 
-```bash
-openadapt flow bind-record-checks bundle --binding record-checks.yaml --check
-openadapt flow bind-record-checks bundle --binding record-checks.yaml --out bundle-checked
-```
+Create `record-checks.yaml` beside the bundle. The draft in
+`checks/effect_contract.yaml` is a worksheet. Binding requires a different schema.
+Copy its reviewed `deployment.effects` into `deploy.yaml` under `effects`.
+For each draft `effects[].step_id`, find the actual save in the compiled
+bundle and copy its step ID and intent. Use the compiled workflow name.
+Convert the draft record selector to `match` using run parameters, and
+each required postcondition to a field comparison.
 
-The binding file names each save step and the checks it gets:
+For example, suppose `step_012` creates a claim identified by `code`
+from `claim_no`. The draft requires one new record and a matching member
+number. Save this complete binding for that bundle, substituting your own
+names, IDs, fields and exclusions.
 
 ```yaml
 schema: openadapt.record-check-binding/v1
@@ -261,6 +209,13 @@ steps:
       - {kind: field_equals, match: {code: {param: claim_no}}, field: member_no, value: {param: member_no}}
 not_compared:
   visit_note: "free text the system stores in a different form"
+```
+
+Check coverage before writing the new bundle.
+
+```bash
+openadapt flow bind-record-checks bundle --binding record-checks.yaml --check
+openadapt flow bind-record-checks bundle --binding record-checks.yaml --out bundle-checked
 ```
 
 Rules the command enforces:

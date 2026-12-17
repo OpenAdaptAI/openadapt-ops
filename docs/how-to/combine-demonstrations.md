@@ -6,9 +6,9 @@ description: >-
 
 # Build a program from several demonstrations
 
-One demonstration compiles into a straight list of steps with fixed values.
-This page covers the ways to turn that into a program that takes inputs,
-handles more than one path, repeats over a list, or crosses applications.
+Use parameters for values that change between runs. Record a second
+demonstration when the steps also change. For repeated entries, use a
+worklist. For tasks that span apps, chain programs.
 
 ## Make typed values into inputs
 
@@ -84,6 +84,12 @@ openadapt flow compose \
 the next one; if that evidence is missing, the run stops. Children run in
 `--child` order unless you give `--after NAME=PRED`. By default a child
 starts only after the one before it ended `VERIFIED`.
+
+[![Composed program with web intake handing off to Linux posting](../assets/screenshots/composed-parent-graph.png){ loading=lazy }](../assets/screenshots/composed-parent-graph.png)
+
+In this synthetic example, follow the handoff from web intake to Linux
+posting. Check the value leaving the first program against the input
+the second program expects.
 
 ## Keep secrets out of programs
 

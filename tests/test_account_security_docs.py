@@ -12,7 +12,8 @@ NAV = (ROOT / "mkdocs.yml").read_text()
 
 
 def test_account_security_guide_explains_sign_in_step_up_and_admin_gates():
-    assert "separates **sign-in** from **privileged session assurance**" in GUIDE_PROSE
+    assert "Sign in to OpenAdapt Cloud with Google or an emailed link" in GUIDE_PROSE
+    assert "Administrators also enter a six-digit authenticator code" in GUIDE_PROSE
     assert "platform-administrator allowlist" in GUIDE_PROSE
     assert "current session must have passed two-factor verification" in GUIDE_PROSE
     assert "asks for one current code" in GUIDE_PROSE

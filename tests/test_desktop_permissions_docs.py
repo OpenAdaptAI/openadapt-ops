@@ -55,16 +55,14 @@ def test_install_page_explains_the_input_monitoring_error() -> None:
     assert "Input Monitoring permission is required" in text
 
 
-def test_install_page_calls_the_release_a_pre_release() -> None:
-    # GitHub marks openadapt-desktop-v0.35.0 as a pre-release. The page may not carry a
-    # static maturity word such as "Beta" (scripts/validate_docs.py derives
-    # product-target state at read time), so it states the release type.
-    text = _flat(INSTALL)
-    sentence = next(
-        s for s in re.split(r"(?<=\.)\s", text) if "`openadapt-desktop-v0.35.0`" in s
-    )
-    assert "pre-release" in sentence, sentence
-    assert "complete" not in text.split("## 2.")[0]
+def test_install_page_matches_the_native_release_assets() -> None:
+    download = _flat(INSTALL).split("## 2.")[0]
+    for marker in ("openadapt-desktop-v0.35.6", "arm64", "x86_64", ".dmg", ".msi",
+                   ".exe", ".AppImage", ".deb", "SHA256SUMS", "Ad hoc signature",
+                   "No publisher signature", "GitHub attestation"):
+        assert marker in download
+    assert "pre-release" not in download
+    assert "complete" not in download
 
 
 def test_install_page_points_at_the_permissions_section() -> None:

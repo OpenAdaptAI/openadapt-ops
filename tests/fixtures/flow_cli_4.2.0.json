@@ -1,6 +1,6 @@
 {
-  "flow_version": "3.3.0",
-  "source": "argparse parser of openadapt-flow 3.3.0 from PyPI (openadapt_flow.__main__.build_parser), long options only. Written by scripts/flow_cli_reference.py snapshot.",
+  "flow_version": "4.2.0",
+  "source": "argparse parser of openadapt-flow 4.2.0 from PyPI (openadapt_flow.__main__.build_parser), long options only. Written by scripts/flow_cli_reference.py snapshot.",
   "global_options": [
     "--help",
     "--version"
@@ -72,6 +72,31 @@
     "approver-grant verify": [
       "--help",
       "--key-dir"
+    ],
+    "at-rest": [
+      "--help"
+    ],
+    "at-rest archive": [
+      "--help"
+    ],
+    "at-rest recovery": [
+      "--help"
+    ],
+    "at-rest recovery create": [
+      "--help",
+      "--replace"
+    ],
+    "at-rest restore": [
+      "--help",
+      "--yes"
+    ],
+    "at-rest shred": [
+      "--help",
+      "--yes"
+    ],
+    "at-rest status": [
+      "--help",
+      "--json"
     ],
     "attach-seal": [
       "--cloud-url",
@@ -162,6 +187,7 @@
       "--help",
       "--name",
       "--no-confirm-params",
+      "--no-encrypt",
       "--out",
       "--params-from",
       "--pixel-verify-enabled"
@@ -235,17 +261,32 @@
       "--storage-backend",
       "--storage-root"
     ],
-    "connector run": [
+    "connector rotate-token": [
       "--control-plane-url",
+      "--help"
+    ],
+    "connector run": [
+      "--admission-key-dir",
+      "--control-plane-url",
+      "--default-secrets-ref",
+      "--egress-audit-log",
       "--help",
+      "--max-workers",
       "--once",
       "--org-id",
       "--policy",
       "--poll-wait",
       "--profile",
+      "--secrets-dir",
       "--storage-backend",
       "--storage-root",
-      "--token"
+      "--token",
+      "--trusted-admission-keys"
+    ],
+    "connector service": [
+      "--config-dir",
+      "--help",
+      "--timeout"
     ],
     "console": [
       "--agent-url",
@@ -266,6 +307,7 @@
       "--effects-root",
       "--headed",
       "--help",
+      "--invocation-challenge",
       "--linux-allow-physical-input",
       "--linux-app",
       "--linux-window-title",
@@ -419,6 +461,52 @@
       "--help",
       "--out"
     ],
+    "encrypt": [
+      "--help",
+      "--out"
+    ],
+    "exceptions": [
+      "--help"
+    ],
+    "exceptions answer": [
+      "--approver-root",
+      "--help",
+      "--json",
+      "--key",
+      "--key-dir",
+      "--registry"
+    ],
+    "exceptions list": [
+      "--help",
+      "--json",
+      "--registry",
+      "--run-ref"
+    ],
+    "exceptions serve": [
+      "--approver-root",
+      "--deadline-s",
+      "--help",
+      "--key-dir",
+      "--registry",
+      "--run-ref",
+      "--task-id"
+    ],
+    "exceptions watch": [
+      "--approver-root",
+      "--cdp",
+      "--config",
+      "--deadline-s",
+      "--help",
+      "--key-dir",
+      "--max-s",
+      "--page-url",
+      "--poll-s",
+      "--registry",
+      "--run-dir",
+      "--run-ref",
+      "--stall-s",
+      "--task-id"
+    ],
     "explain": [
       "--help"
     ],
@@ -480,6 +568,26 @@
       "--help",
       "--json"
     ],
+    "flight": [
+      "--allow-unenforced-egress",
+      "--approval-timeout",
+      "--cdp",
+      "--gate",
+      "--guard-config",
+      "--guard-task",
+      "--help",
+      "--i-accept-unscrubbed",
+      "--json",
+      "--known-value",
+      "--label",
+      "--max-cost-usd",
+      "--no-egress-block",
+      "--no-scrub",
+      "--out",
+      "--safe-label",
+      "--task-id",
+      "--ui-allowlist"
+    ],
     "for-each": [
       "--help",
       "--loop-var",
@@ -490,6 +598,24 @@
       "--records",
       "--relation"
     ],
+    "gate": [
+      "--help"
+    ],
+    "gate disable": [
+      "--by",
+      "--help"
+    ],
+    "gate enable": [
+      "--by",
+      "--help"
+    ],
+    "gate label": [
+      "--help"
+    ],
+    "gate status": [
+      "--help",
+      "--json"
+    ],
     "guard": [
       "--approval",
       "--attach-wait",
@@ -497,6 +623,8 @@
       "--config",
       "--help",
       "--json",
+      "--ledger-row",
+      "--no-ledger-row",
       "--no-teach",
       "--observe-only",
       "--out",
@@ -504,6 +632,77 @@
       "--secret",
       "--task",
       "--timeout"
+    ],
+    "handoff": [
+      "--help"
+    ],
+    "handoff key": [
+      "--help"
+    ],
+    "handoff list": [
+      "--all",
+      "--config",
+      "--help",
+      "--json",
+      "--ledger",
+      "--run",
+      "--sign-updates"
+    ],
+    "handoff send": [
+      "--counterparty",
+      "--detached",
+      "--follow-up-hours",
+      "--help",
+      "--key-field",
+      "--ledger",
+      "--media-type",
+      "--out",
+      "--post",
+      "--public",
+      "--receipt",
+      "--run",
+      "--unbound"
+    ],
+    "handoff trust": [
+      "--help",
+      "--keys",
+      "--org"
+    ],
+    "handoff verify": [
+      "--help",
+      "--json",
+      "--keys",
+      "--payload"
+    ],
+    "hooks": [
+      "--help"
+    ],
+    "hooks approve": [
+      "--deny",
+      "--help",
+      "--project"
+    ],
+    "hooks install": [
+      "--agent",
+      "--help",
+      "--project",
+      "--strict"
+    ],
+    "hooks run": [
+      "--agent",
+      "--event",
+      "--help",
+      "--project"
+    ],
+    "hooks status": [
+      "--help",
+      "--json",
+      "--project"
+    ],
+    "hooks uninstall": [
+      "--agent",
+      "--help",
+      "--project"
     ],
     "induce": [
       "--accept-narrated",
@@ -692,6 +891,44 @@
       "--out",
       "--until-idle"
     ],
+    "learn entities": [
+      "--help"
+    ],
+    "learn entities apply": [
+      "--by",
+      "--faults",
+      "--help"
+    ],
+    "learn entities propose": [
+      "--help",
+      "--manifest",
+      "--out",
+      "--read",
+      "--schema"
+    ],
+    "learn entities stage": [
+      "--help",
+      "--out"
+    ],
+    "learn probe": [
+      "--actor",
+      "--apply",
+      "--base-url",
+      "--extra",
+      "--get",
+      "--head",
+      "--headers-env",
+      "--help",
+      "--kind",
+      "--manifest",
+      "--out",
+      "--read",
+      "--rounds",
+      "--schema",
+      "--user-column",
+      "--users",
+      "--values"
+    ],
     "learn propose": [
       "--episodes",
       "--help",
@@ -702,6 +939,42 @@
       "--schema",
       "--user-column",
       "--users"
+    ],
+    "ledger": [
+      "--help",
+      "--home"
+    ],
+    "ledger add": [
+      "--approvals",
+      "--config",
+      "--help",
+      "--run-ref",
+      "--task-id",
+      "--task-type"
+    ],
+    "ledger export": [
+      "--help",
+      "--out",
+      "--require-scrubber"
+    ],
+    "ledger list": [
+      "--help",
+      "--json"
+    ],
+    "ledger push": [
+      "--dry-run",
+      "--help",
+      "--host"
+    ],
+    "ledger show": [
+      "--help",
+      "--show-values"
+    ],
+    "ledger summary": [
+      "--help",
+      "--json",
+      "--since",
+      "--task-type"
     ],
     "lint": [
       "--help",
@@ -830,10 +1103,14 @@
     ],
     "login": [
       "--allow-plaintext-token",
+      "--browser",
       "--destination-kind",
       "--help",
       "--host",
+      "--no-browser",
       "--no-save",
+      "--open",
+      "--timeout",
       "--token",
       "--trusted-host"
     ],
@@ -879,6 +1156,64 @@
     "no-outbound allow remove": [
       "--help"
     ],
+    "onboard": [
+      "--clean-writes",
+      "--dry-run",
+      "--help",
+      "--json",
+      "--out",
+      "--spec"
+    ],
+    "plan": [
+      "--help"
+    ],
+    "plan apply": [
+      "--help",
+      "--json",
+      "--state",
+      "--tx"
+    ],
+    "plan approve": [
+      "--as",
+      "--automation",
+      "--help",
+      "--json",
+      "--state"
+    ],
+    "plan cancel": [
+      "--help",
+      "--json",
+      "--state"
+    ],
+    "plan create": [
+      "--help",
+      "--json",
+      "--state",
+      "--task",
+      "--tx"
+    ],
+    "plan release": [
+      "--help",
+      "--json",
+      "--state",
+      "--tx"
+    ],
+    "plan show": [
+      "--help",
+      "--json",
+      "--state"
+    ],
+    "plan status": [
+      "--help",
+      "--json",
+      "--state"
+    ],
+    "plan undo": [
+      "--help",
+      "--json",
+      "--state",
+      "--tx"
+    ],
     "process": [
       "--admission",
       "--after",
@@ -898,6 +1233,17 @@
       "--policy-pack",
       "--proposer",
       "--recording"
+    ],
+    "proxy": [
+      "--api",
+      "--auto-approve-max-rows",
+      "--flag",
+      "--help",
+      "--port",
+      "--postgres",
+      "--sqlite",
+      "--state",
+      "--task"
     ],
     "pull": [
       "--allow-test-key",
@@ -1086,6 +1432,7 @@
       "--headed",
       "--help",
       "--inputs",
+      "--invocation-challenge",
       "--key-dir",
       "--linux-allow-physical-input",
       "--linux-app",
@@ -1137,6 +1484,56 @@
       "--key-id",
       "--public-key"
     ],
+    "readiness": [
+      "--help"
+    ],
+    "readiness compare": [
+      "--episodes",
+      "--help",
+      "--ignore-field",
+      "--lens",
+      "--out",
+      "--runs"
+    ],
+    "readiness import": [
+      "--app-url",
+      "--from",
+      "--har",
+      "--help",
+      "--lens",
+      "--out"
+    ],
+    "readiness report": [
+      "--cases",
+      "--help",
+      "--hourly-cost",
+      "--label",
+      "--out",
+      "--task-type"
+    ],
+    "readiness run": [
+      "--agent-cmd",
+      "--app-url",
+      "--browser-allow",
+      "--egress",
+      "--episodes",
+      "--help",
+      "--keep-session",
+      "--label",
+      "--lens",
+      "--linger",
+      "--mode",
+      "--not-save",
+      "--out",
+      "--program",
+      "--reset-cmd",
+      "--screen-selector",
+      "--spend-cap",
+      "--storage-state",
+      "--timeout",
+      "--upstream",
+      "--verify"
+    ],
     "receipt": [
       "--help"
     ],
@@ -1173,6 +1570,7 @@
       "--browser-cdp-endpoint",
       "--browser-page-url",
       "--capture-network",
+      "--capture-network-bodies",
       "--headless",
       "--help",
       "--identifier",
@@ -1306,12 +1704,14 @@
       "--effects-root",
       "--headed",
       "--help",
+      "--invocation-challenge",
       "--linux-allow-physical-input",
       "--linux-app",
       "--linux-window-title",
       "--local-grounding",
       "--macos-app",
       "--macos-window-title",
+      "--no-encrypt",
       "--param",
       "--params-file",
       "--rdp-host",
@@ -1379,6 +1779,7 @@
       "--effects-root",
       "--headed",
       "--help",
+      "--invocation-challenge",
       "--key-dir",
       "--linux-allow-physical-input",
       "--linux-app",
@@ -1485,6 +1886,7 @@
       "--headed",
       "--help",
       "--hold-on-halt",
+      "--invocation-challenge",
       "--key-dir",
       "--linux-allow-physical-input",
       "--linux-app",
@@ -1494,6 +1896,7 @@
       "--macos-window-title",
       "--managed-dispatch-file",
       "--no-auto-repair",
+      "--no-encrypt",
       "--param",
       "--params-file",
       "--permission-trust",
@@ -1841,6 +2244,7 @@
       "--effects-root",
       "--headed",
       "--help",
+      "--invocation-challenge",
       "--linux-allow-physical-input",
       "--linux-app",
       "--linux-window-title",
@@ -1917,6 +2321,51 @@
       "--help",
       "--out",
       "--profile"
+    ],
+    "wrap-dispatch": [
+      "--approver-root",
+      "--fallback",
+      "--fallback-approval-wait-s",
+      "--fallback-approvals-dir",
+      "--fallback-approver-root",
+      "--fallback-approvers-config",
+      "--fallback-command",
+      "--fallback-gate",
+      "--fallback-max-cost-usd",
+      "--fallback-request-id",
+      "--fallback-script",
+      "--help",
+      "--key-dir",
+      "--max-input-bytes",
+      "--max-run-seconds",
+      "--max-turns",
+      "--model",
+      "--param",
+      "--price",
+      "--price-model",
+      "--pricing-source-url",
+      "--pricing-verified-at",
+      "--provider",
+      "--request-id",
+      "--request-timeout-seconds",
+      "--result",
+      "--runs-dir",
+      "--task",
+      "--teach-authorization"
+    ],
+    "wrap-dispatch evict": [
+      "--help",
+      "--key-dir"
+    ],
+    "wrap-dispatch release": [
+      "--after-reconciling",
+      "--help",
+      "--key-dir",
+      "--person"
+    ],
+    "wrap-dispatch status": [
+      "--help",
+      "--key-dir"
     ]
   },
   "help": {
@@ -1933,9 +2382,16 @@
     "approver-grant": "Sign or check a grant that lets named agents or systems answer some saves. Only a registered person signs, at a terminal",
     "approver-grant sign": "Sign a grant with your policy-signer key",
     "approver-grant verify": "Check a signed grant against the registry",
+    "at-rest": "Encryption at rest: show the device keys, policy and recipients, make a recovery key, or crypto-shred an encrypted run",
+    "at-rest archive": "Send key records and pending shreds to the organization archive",
+    "at-rest recovery": "The solo recovery key",
+    "at-rest recovery create": "Make a recovery key; the code is shown once",
+    "at-rest restore": "Let this computer open a backup that only the recovery code opens",
+    "at-rest shred": "Destroy an encrypted set's bucket key; nobody can open it after",
+    "at-rest status": "Where the keys are and who can open new runs",
     "attach-seal": "Attach Cloud's signed Execute receipt (the Seal) to a VERIFIED run report",
-    "bench": "Replay a bundle N times against MockMed and aggregate",
-    "benchmark": "Benchmark compiled replay vs. a Claude computer-use agent on the MockMed triage task (agent arm needs an Anthropic API key and costs real money)",
+    "bench": "Replay a bundle N times against the bundled demo and aggregate",
+    "benchmark": "Benchmark compiled replay vs. a Claude computer-use agent on the bundled demo task (agent arm needs an Anthropic API key and costs real money)",
     "bind-record-checks": "Attach reviewed record checks (system-of-record effect contracts) to a compiled program's save step, in a new bundle; reports which entered fields they compare",
     "browser-accessibility": "Linux: start Chrome, Chromium, Edge and Brave with their page readable to accessibility tools, so record can read clicks in your everyday browser. Writes your own launcher entries only",
     "business-decisions": "Customer-runner typed-decision relay; it never resumes or acts.",
@@ -1955,7 +2411,9 @@
     "connect": "Claim a one-time browser pairing and store the workspace credential in the OS keychain",
     "connector": "BYOC connector: enroll this machine with OpenAdapt Cloud and run governed jobs LOCALLY (customer owns the data boundary; PHI stays on this side)",
     "connector enroll": "Enroll against a mock/development control plane and persist its token",
+    "connector rotate-token": "Swap this connector's token now and persist the new one (0600)",
     "connector run": "Poll the control plane and run governed jobs until interrupted",
+    "connector service": "Install and control the connector as a Windows service",
     "console": "Serve the operator console: a localhost-only web UI over compiled bundles, run reports/halt evidence, and skill-library lineage. Read-only unless --allow-actions; needs `pip install 'openadapt-flow[console]'`",
     "countersign": "Timestamp, countersign, selectively disclose, and export a dispute dossier for a Seal",
     "countersign add": "Add a countersign block: field commitments, RFC 3161 timestamp, countersignature",
@@ -1970,11 +2428,17 @@
     "deferred": "Settle saves that a later report confirms (claims acks, exports)",
     "deferred settle": "Match a report against the waiting checks; expire overdue ones",
     "deferred status": "A run's outcome after its deferred checks settle",
-    "demo": "See the proof in one command: a checked run and a run whose save fails, side by side on one page (fake clinic data, no AI calls)",
-    "demo-record": "Serve MockMed and record the canonical triage demo",
+    "demo": "See the proof in one command: a checked run and a run whose save drops the note, side by side on one page (fake clinic data, no AI calls)",
+    "demo-record": "Serve the bundled demo app and record the canonical demo",
     "disambiguate": "Surface compile-time multiple-choice questions for an ambiguous demo and apply the answers as guards/params (ask, don't guess)",
     "emit-mcp": "Emit a standalone MCP server.py for a bundle",
     "emit-skill": "Emit an Agent Skills folder for a bundle",
+    "encrypt": "Encrypt every file of a bundle that can hold patient data with OPENADAPT_BUNDLE_KEY, bind the whole file set to one encrypted index, verify it, and publish it atomically at a new path",
+    "exceptions": "Let any agent stop and ask a person (2FA, a dialog, a sign-in, a stall, a possible duplicate), and answer from here, Desktop or a phone",
+    "exceptions answer": "Answer a card, signed with your approver key",
+    "exceptions list": "Show cards waiting for a person",
+    "exceptions serve": "Serve the raise_exception MCP tool over stdio",
+    "exceptions watch": "Watch the agent's Chromium, raise cards without the agent, and block its saves while a card is open",
     "explain": "Plain-language read of a completed run dir: what happened, why the outcome is the safe one, and the next suggested command (read-only)",
     "fleet": "Fleet drift patch settings: opt-in per app family, roles, and the signed promotion policy. Off for every app by default.",
     "fleet allow": "Allow patch export and/or import for an app family or domain",
@@ -1986,8 +2450,26 @@
     "fleet roles": "Add a workflow author or a policy approver (never both)",
     "fleet simulate": "Run the three-tenant local simulator",
     "fleet status": "Show opt-in, roles, policy and trust",
+    "flight": "Record any agent you already run: meter and price its model calls, scrub text and PNG/JPEG/GIF/BMP/TIFF/WEBP screenshots before they leave, block other egress (macOS), log its actions, and hold each click not known to be safe for a person",
     "for-each": "Author a DATA-DRIVEN LOOP bundle: wrap an existing single-demonstration bundle's linear body in a LOOP that runs once per record of a worklist (CSV/JSON), binding each record's columns to the workflow's parameters. Emits a program:true bundle the runtime executes bounded, $0, identity-gated and effect-verified per record",
+    "gate": "Show a contract's shadow run of clean checks, label a stop, or turn gating on once it is offered",
+    "gate disable": "go back to shadow",
+    "gate enable": "turn gating on (only once it is offered)",
+    "gate label": "label one stop: caught (a real harm) or false_stop",
+    "gate status": "mode, clean checks in a row, whether gating is offered",
     "guard": "Guard an agent you already run: attach to its Chromium over CDP, hold each save until the right record is on screen, read it back, and record the run for a compiled program",
+    "handoff": "Hand a result to another agent with its run's receipt, verify one on arrival, and follow handoffs to other parties",
+    "handoff key": "Print this computer's receipt key, for another agent to trust",
+    "handoff list": "Open handoffs by state, with who still needs to follow up",
+    "handoff send": "Attach a run's receipt to a payload (inline, detached, or POSTed)",
+    "handoff trust": "Add another party's key (from `handoff key`) to your key registry",
+    "handoff verify": "Verify a handoff's receipt against your pinned keys",
+    "hooks": "Hook Claude Code or Codex so each write to a declared system of record is pre-checked, read back and given a signed receipt",
+    "hooks approve": "approve a held call once, or release a held write",
+    "hooks install": "write the hook settings into the project",
+    "hooks run": "==SUPPRESS==",
+    "hooks status": "show what is installed, held and signed",
+    "hooks uninstall": "remove OpenAdapt's hook entries",
     "induce": "Induce a parameterized PROGRAM bundle from MULTIPLE recordings (multi-trace induction: infer params / loops / branches). Loops: back-to-back repeats and search, open, act, return worklists, including rows that differ; not pagination (a next-page step between rows) or a list nested inside each row. Certified and governed runs refuse a loop that opens each row's record by its values (a record-selecting click) until qualification covers it. REFUSES (nonzero exit, no bundle) when intent is underdetermined, printing a record-next worklist of missing demonstrations",
     "intake": "Fill a workflow's parameters from a referral PDF, fax image, or email",
     "item-approval": "List, approve or decline the per-item approval requests a run is waiting on (Desktop's Run it)",
@@ -2013,7 +2495,19 @@
     "learn": "Learn the app's own per-request writes from checked traffic, propose excuses, and approve them into the contracts",
     "learn approve": "write the approved excuses into contracts",
     "learn collect": "run a shadow and record each check",
+    "learn entities": "scope the whole-database frame to the setup's business entities",
+    "learn entities apply": "write the scope in, if the faults were all caught",
+    "learn entities propose": "derive the entity tables from the setup",
+    "learn entities stage": "a scoped copy of the setup, for the faults",
+    "learn probe": "learn per-request bookkeeping from read-only requests (no approval)",
     "learn propose": "write a proposal a person can read",
+    "ledger": "Per-run accounting rows (outcome, time, cost, fields) for any executor",
+    "ledger add": "Read a run's files and append its row",
+    "ledger export": "Write value-free rows as JSONL",
+    "ledger list": "List rows",
+    "ledger push": "Send value-free run summaries to OpenAdapt Cloud (OPENADAPT_API_KEY)",
+    "ledger show": "Show one row",
+    "ledger summary": "Counts per outcome, minutes, cost, duration",
     "lint": "Report a bundle's coverage gaps (unarmed clicks, vacuous postconditions, under-classified risk); exits nonzero by severity",
     "local-seal": "Offline Seals signed with this machine's key; optional batched timestamps",
     "local-seal anchor": "Log a Seal's digest in Sigstore Rekor (opt-in; sends a digest and the public key, never report content)",
@@ -2035,7 +2529,7 @@
     "local-seal submit": "Timestamp every unsent batch root (sends one 32-byte digest per batch)",
     "local-seal timestamp": "One RFC 3161 token for a Seal or a run authorization (sends a 32-byte digest)",
     "local-seal verify": "Verify a run directory, or a file with --seal",
-    "login": "Validate an ingest token against the hosted control plane and store it in the OS keychain",
+    "login": "Sign in to OpenAdapt Cloud through the browser, or validate an ingest token, and keep the credential in the OS keychain",
     "materialize-approved": "Rebuild an approved derivative from its archive and approval record",
     "narration": "Spoken narration for a recording: transcribe on this machine, scrub, line up with the steps (narration.json), or show it",
     "narration attach": "Transcribe audio on this machine (or read a transcript), scrub it with openadapt-privacy, and line it up with the recording's steps",
@@ -2046,8 +2540,19 @@
     "no-outbound allow derive": "Allow only the host(s) a remote-desktop session profile connects to",
     "no-outbound allow list": "Show every allowed address and where it came from",
     "no-outbound allow remove": "Remove an address or range",
+    "onboard": "Synthesize and planted-fault-qualify a verification pack for any system of record",
+    "plan": "Dry-run a batch of writes to external systems, then apply it, undo it or release it",
+    "plan apply": "apply an approved plan",
+    "plan approve": "approve one plan digest, once (a person at a terminal)",
+    "plan cancel": "cancel held writes before release",
+    "plan create": "read the baseline and print the predicted diff",
+    "plan release": "release held irreversible writes whose holdback passed",
+    "plan show": "print a plan",
+    "plan status": "list held writes and ledger entries",
+    "plan undo": "undo an applied plan and prove it by read-back",
     "process": "Author a ProcessContract parent from independently admitted capabilities. Each --child needs a --admission envelope. certify/run the output directory; replay refuses it.",
     "propose-qualification": "Draft a production-shaped qualification contract from a compiled demo. Alias of `qualify propose`.",
+    "proxy": "Hold the database credentials; give the agent MCP tools that preview, apply once and undo each write",
     "pull": "Download a packaged workflow bundle by name",
     "push": "Upload the exact approved sanitized archive to /api/ingest; raw input is sanitized locally and paused for review",
     "qualify": "Qualify: before a compiled workflow may run unattended on a real system, run it against the normal case and deliberate faults, and confirm it is verified by reading back the system of record and halts on every fault. Also: create, edit, test, explain and certify the qualification project sealed into a bundle.",
@@ -2077,6 +2582,11 @@
     "qualify set-identity": "Set exact/normalized identity fields and their quorum",
     "qualify set-risk": "Confirm an action's reviewed business-risk classification",
     "qualify trust-runner": "Trust an Ed25519 qualification-runner public key",
+    "readiness": "Run a candidate agent or program on tasks a person did, stopped before every save, and write a one-page Readiness Scorecard",
+    "readiness compare": "Compare each proposed write with the person's save",
+    "readiness import": "Turn recorded human tasks into reference episodes",
+    "readiness report": "Write scorecard.json and scorecard.html",
+    "readiness run": "Run the candidate on every episode, stopped before save",
     "receipt": "Check a signed write receipt offline, or export the keys to check it",
     "receipt anchor": "Put the receipt's digest in Sigstore Rekor (sends a digest, the public key and a signature; nothing else)",
     "receipt keys": "Export the public keys a checker pins",
@@ -2111,7 +2621,7 @@
     "run": "Execute a bundle under a deployment config (--config): the replay path wired for a real deployment (backend / effects / actuation / durable / policy) instead of the demo",
     "sanitize": "Create a verified PHI-scrubbed derivative without modifying the original",
     "scaffold-verifier": "Build a record check from the reads the app made after the save and test it against injected bad writes (record_check.proposed.yaml + record_check.proof.json; exit 1 when it misses one). Without a read, drafts effect_contract.yaml for a person to fill in. Never approves; refuses demonstrations with no consequential (write) step",
-    "seal": "Encrypt every file of a bundle that can hold patient data with OPENADAPT_BUNDLE_KEY, bind the whole file set to one sealed index, verify it, and publish it atomically at a new path",
+    "seal": "==SUPPRESS==",
     "sections": "Show a compiled program's named sections (the groups a program map folds), or rename, merge or split them during review",
     "serve-execute": "Host the public Execute v1 HTTP+MCP contract locally. Receipts are self-signed with a local key. They are not OpenAdapt production Seals. Needs `pip install 'openadapt-flow[execute]'`",
     "serve-reward": "Score training episodes by reading the system of record through an independent oracle. Receipts are self-signed reward receipts, not Execute Seals. Needs `pip install 'openadapt-flow[reward]'`",
@@ -2158,6 +2668,10 @@
     "variants author": "Write variant-set.json from a JSON spec",
     "variants show": "Print a variant set",
     "verify-run": "Read the system of record and rule on an effect that an agent, script, or person claims it made; writes an unsigned openadapt.effect-receipt/v1. The executor's own record is hashed, never trusted",
-    "visualize": "See what a demonstration compiled INTO: emit a program-graph view of a bundle or a composed parent (child bundles, --after DAG, effect-bound handoffs) as self-contained HTML, Mermaid, or the shared JSON graph spec"
+    "visualize": "See what a demonstration compiled INTO: emit a program-graph view of a bundle or a composed parent (child bundles, --after DAG, effect-bound handoffs) as self-contained HTML, Mermaid, or the shared JSON graph spec",
+    "wrap-dispatch": "Run a wrapped task's admitted program; on a proved pre-effect drift, optionally hand it to the agent behind a pre-commit gate",
+    "wrap-dispatch evict": "Set the task's program aside (kept as evidence)",
+    "wrap-dispatch release": "A person releases the task's hold (the evidence is kept)",
+    "wrap-dispatch status": "Show the task's hold and fallback runs"
   }
 }

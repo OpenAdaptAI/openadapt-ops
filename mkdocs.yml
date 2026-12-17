@@ -1,11 +1,9 @@
 site_name: OpenAdapt Docs
 site_description: >-
-  OpenAdapt compiles one or more demonstrations of a task into a workflow
-  program, tests it in the target environment, and runs it with a check before
-  and after each save. A run that can't prove a save stops.
+  The computer-use agent harness for regulated work.
+  OpenAdapt checks what browser and desktop agents save.
 site_url: https://docs.openadapt.ai
-# The header star/fork counter reads from repo_url. Point it at the flagship
-# repo so it reflects the project's real GitHub traction, not this docs repo.
+# The drawer links to the product repository.
 repo_url: https://github.com/OpenAdaptAI/OpenAdapt
 repo_name: OpenAdaptAI/OpenAdapt
 # Docs live in this openadapt-ops repo, not the flagship code repo above, so
@@ -17,6 +15,9 @@ copyright: >-
   <a href="https://blog.openadapt.ai">Blog</a> &middot;
   <a href="https://openadapt.ai/security">Security</a>
 
+not_in_nav: |
+  /stylesheets/vendor/semantic-theme/fonts/SOURCES.md
+
 theme:
   name: material
   # Register the local overrides directory so overrides/main.html can inject the
@@ -24,29 +25,24 @@ theme:
   custom_dir: overrides
   logo: assets/logo.svg
   favicon: assets/favicon.ico
-  # Match the public site's local system stacks and avoid a third-party font
-  # request on documentation pages. The canonical tokens define the stacks and
-  # brand.css maps them onto both Material font vars.
+  # Use local fonts only. Material remembers an explicit palette choice.
   font: false
-  icon:
-    repo: fontawesome/brands/github
   palette:
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
+    - scheme: slate
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-sunny
-        name: Switch to dark mode
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
+        name: Switch to light mode
+    - scheme: default
       primary: custom
       accent: custom
       toggle:
         icon: material/weather-night
-        name: Switch to light mode
+        name: Switch to dark mode
   features:
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.sections
     - navigation.top
     - navigation.instant
@@ -64,10 +60,10 @@ extra_css:
   # OpenAdaptAI/openadapt-web. Load them FIRST: brand.css consumes them and
   # defines no colour of its own. See the VENDORED.txt beside the copies.
   - stylesheets/vendor/openadapt-web/tokens.css
-  - stylesheets/brand.css
   - stylesheets/vendor/semantic-theme/semantic-theme.css
   - stylesheets/vendor/semantic-theme/fonts.css
   - stylesheets/semantic-theme.css
+  - stylesheets/brand.css
   - stylesheets/home.css
   - stylesheets/premium.css
 
@@ -248,7 +244,7 @@ extra:
     - icon: fontawesome/solid/globe
       link: https://openadapt.ai
     - icon: fontawesome/solid/rss
-      link: https://blog.openadapt.ai
+      link: https://blog.openadapt.ai/index.xml
 
 # Information architecture (Diataxis) flattened into six top-level tabs:
 # Overview, Guides (Tutorials + How-to guides), Cloud, Reference, Architecture
@@ -263,6 +259,9 @@ nav:
           - Quickstart: tutorials/quickstart.md
           - Automate your first workflow: tutorials/first-workflow.md
       - How-to guides:
+          - Wrap an agent: how-to/wrap.md
+          - Try the Run 0 preview: how-to/run-0-preview.md
+          - Connect an MCP client: how-to/connect-an-agent.md
           - Record a demonstration: how-to/record.md
           - Build from several demonstrations: how-to/combine-demonstrations.md
           - Add record checks: how-to/record-checks.md
@@ -271,7 +270,6 @@ nav:
           - Run a workflow: how-to/run.md
           - Handle a halt: how-to/handle-a-halt.md
           - Answer a halt from a phone: how-to/answer-from-a-phone.md
-          - Connect an agent: how-to/connect-an-agent.md
           - Verify cloud sandboxes and VPCs: how-to/verify-cloud-sandboxes.md
           - Install the desktop app: how-to/desktop.md
           - Chrome Co-Pilot extension: guides/chrome-copilot.md
@@ -280,8 +278,8 @@ nav:
           - Troubleshoot: how-to/troubleshoot.md
   - Cloud:
       - cloud/index.md
-      - PREPARE Sign-Off Queue: cloud/prepare-queue.md
-      - Get told when a run stops: cloud/stop-alerts.md
+      - Prepare sign-off queue: cloud/prepare-queue.md
+      - Get alerts when a run stops: cloud/stop-alerts.md
       - Check a receipt online: cloud/verify-a-receipt.md
       - Review a repair: cloud/review-a-repair.md
       - How hosted runs queue: cloud/hosted-runs.md
@@ -312,9 +310,11 @@ nav:
       - Evidence: security/evidence.md
       - Subprocessors: security/subprocessors.md
       - Release integrity: security/release-integrity.md
-      - Engagements: security/engagements.md
+      - Independent acceptance tests: security/engagements.md
       - Execute: security/execute.md
       - Account security: security/account-security.md
       - Procurement FAQ: security/procurement-faq.md
       - Vulnerability disclosure: security/vulnerability-disclosure.md
   - OpenAdapt.ai ↗: https://openadapt.ai
+  - Blog ↗: https://blog.openadapt.ai
+  - Sign in ↗: https://app.openadapt.ai/login

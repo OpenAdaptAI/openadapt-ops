@@ -1,50 +1,51 @@
 ---
 description: >-
-  OpenAdapt's security posture for security, vendor-risk, and procurement
-  reviewers: architecture, controls, attestations, and where to find detail.
+  Review the deployment, access controls, data handling and agreements
+  for your workflow.
 ---
 
 # Security and procurement
 
-This section is for security reviewers, vendor-risk teams, and procurement.
-Nothing here is a compliance determination. For anything a contract or
-questionnaire must cite, ask for the current signed artifact.
+Review the runner, the data it can see and who can approve each action.
+Ask for the signed agreement or report if you need evidence for a formal
+review. [Compare plans and test fees](engagements.md) or
+[book a workflow test](https://openadapt.ai/book).
 
-## The architecture in one paragraph
+## Where the runner works
 
-OpenAdapt runs on a computer inside your network that can already open the
-application. It replays a compiled program with no model calls on a healthy
-run. Before each consequential action it checks that the right record is
-open, and after each consequential change it checks the target state on a
-four-level ladder: through the application's API, database, or file export
-(`system_of_record`), a separate read-only session (`separate_session`), an
-idempotent reload or reopen (`reopened`), or a bounded check on the settled
-screen (`same_screen` under `Standard`; `Regulated` requires at least
-`separate_session` or `system_of_record`). Every report and receipt records
-`checked_how`, and any check that fails
-or can't tell stops the run. Every run writes a report; on-premises
-deployments add an append-only, hash-chained audit log. The engine is
-open source under the MIT license, so these controls can be read in the
-source.
+For a checked workflow, configure the runner to check the
+record identifier and any required approval before submitting. Afterward
+check that the form closed, no error appeared and the saved values
+match. The runner can reopen the record in a separate read-only session. The
+[report](../reference/artifacts.md) records the method and outcome.
+
+Install and [require masking](data-handling.md#scrubbing) for private fields.
+In `auto` mode text can remain in clear and saved images need separate
+configuration. Local Flow `run` defaults to `each_item`, Cloud dispatch uses
+`not_gated` and [Prepare](../cloud/prepare-queue.md) holds only staged actions.
+`replay` can save without checking. A [signature](../reference/receipts.md)
+authenticates the report even when the save remains uncertain.
+
+The local harness and receipt verifier are MIT licensed.
+[Cloud](../cloud/index.md), Portal Packs and enterprise controls are
+commercial. An agreement covering protected health information requires
+a separate review.
 
 ## Core controls
 
 | Control | What it does |
 |---|---|
-| Local execution | A local or on-premises run sends nothing outside your network by default. `verify-airgap.sh` checks the software side and probes that a public address can't be reached. |
-| Right-record check | Before an armed action, the screen must show the record the inputs name. |
+| Local execution | Run inside a network you control. Review agent, app and model connections separately. `verify-airgap.sh` checks the software side and probes that a public address can't be reached. |
+| Right-record check | Before a protected save, the screen must show the record the inputs name. |
 | Record check | After a consequential change, a graded check confirms the target state and stamps `checked_how`. `refuted` and `indeterminate` both stop the run. |
-| Governed run gate | Under Standard and Regulated, `run` refuses to start without certification, identity coverage, record checks, and a production admission. Regulated also refuses unencrypted bundles. |
-| Encryption at rest | Optional AES-256-GCM for bundles, crops, and checkpoints with `OPENADAPT_BUNDLE_KEY`, on top of your disk encryption. Key management stays yours. |
+| Production requirements | Under Standard and Regulated, `run` refuses to start without certification, identity coverage, record checks, and a production admission. Regulated also refuses unencrypted bundles. |
+| Encryption at rest | Flow encrypts local artifacts by default. Back up the device key. See [data handling](data-handling.md#encryption). |
 | Single-use authorization | Each governed run's authorization is bound to the bundle digest, input digest, policy, and record-check digests. |
 | Secrets | Runtime secret inputs come from the environment or OS keychain. Protect recordings and run artifacts inside the deployment boundary. See [Data handling](data-handling.md). |
-| Model calls | Off by default. Turning them on is an explicit setting, and patient-data mode limits model endpoints to an allowlist. |
+| Model calls | Flow model grounding is off by default. An external agent can call its own provider. Enabling grounding is an explicit setting, and patient-data mode limits model endpoints to an allowlist. |
 | Changes to a program | A repaired program passes review, replay and fault campaigns, approval by a person, and a canary before it replaces the active one. |
 
 ## Security assurance
-
-Readiness work, agreement preparation, and application testing each have a
-scope and evidence record. The current phases are:
 
 | Area | Current phase |
 |---|---|
@@ -69,7 +70,7 @@ For the current security packet or a scoped deployment review, email
   OpenAdapt, and retention.
 - [Release integrity](release-integrity.md): which releases are admitted for
   production, and how to check a download.
-- [Engagements](engagements.md): how a workflow is qualified with OpenAdapt,
+- [Independent acceptance tests](engagements.md): how candidates compare with staff,
   what you provide, and what you get.
 - [Execute](execute.md): the API for software providers.
 - [Procurement FAQ](procurement-faq.md).

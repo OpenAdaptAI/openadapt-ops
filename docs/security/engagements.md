@@ -1,139 +1,92 @@
 ---
-description: >-
-  How OpenAdapt qualifies one of your workflows: the qualification sprint,
-  what you provide, how acceptance is judged, and what you receive.
+description: Compare automation with staff on the same cases and agree on acceptance criteria before testing.
 ---
 
-# Engagements
+# Independent acceptance tests
 
-Most production work starts with a qualification sprint: a fixed-scope
-assessment of one workflow, in one application and one environment, that ends
-in a signed go or no-go decision backed by evidence. "Don't automate this" is
-a valid result. Prices are on the [pricing page](https://openadapt.ai/pricing);
-the written proposal sets the scope, timeline, and payment terms. Start at
-[openadapt.ai/qualify](https://openadapt.ai/qualify).
+Choose one workflow and compare staff with one or two automation candidates
+on the same cases. The fee is **$5,000 for one candidate** over two weeks or
+**$10,000 for two candidates** over four weeks. Timing starts when access
+is ready. Confirm the scope and terms in your written proposal.
+
+[Book a workflow test](https://openadapt.ai/book){ .md-button .md-button--primary }
+[See a sample acceptance report](#sample-acceptance-report){ .md-button }
+
+[Try the sample review queue](https://app.openadapt.ai/prepare?demo=1)
+
+## Run OpenAdapt yourself
+
+| Plan | Price and scope |
+|---|---|
+| Local (MIT Open Source) | **$0** for unlimited local workflows on your machine or infrastructure. Includes local masking and MCP. A workflow that passes its checks can repeat locally without model calls. |
+| Cloud Self-Serve | Non-regulated test data only. Free stops at 100 hosted runs/month. With an active pay-as-you-go subscription, the first 100 runs each month are free, then **$0.05/run**. |
+| Builder | **$79/month** for 2,000 hosted runs/month, then **$0.04/run**. |
+| Dedicated Runner | **$499/month** per runner. |
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
+
+See [how many runs can start at once](../cloud/hosted-runs.md).
+
+## Work with OpenAdapt
+
+- **Independent Acceptance Test** compares one or two candidates with staff
+  on your workload. Measure accuracy and staff review share, and retain
+  signed receipts. The fixed fees above apply regardless of the decision.
+- **Managed Production & Oversight** costs **$2,000-$4,000/month** for
+  local or VPC deployment, team Prepare sign-off and 48-hour workflow
+  repair when portals change. A BAA is available by agreement after review.
+  [Discuss managed production](https://openadapt.ai/book).
 
 ## What you provide
 
-**The workflow**
-
-- One named workflow with a clear start and a clear finish.
-- A person who does it today and can show it end to end.
-- Rough monthly volume and minutes per run, for the cost model.
-- What happens if it goes wrong: the wrong record, a duplicate, a missed
-  entry. This sets how strong the record check must be.
-
-**Access**
-
-- Working credentials in the environment the sprint uses: a test tenant,
-  sandbox, cloned virtual machine, or a production boundary you control, with
-  written approval.
-- For RDP or Citrix, a session an OpenAdapt engineer can reach, with the
-  client, resolution, and display scaling used in production.
-- VPN, MFA, jump-host, and allowlist steps done for the named engineers.
-- Confirmation that automated input is allowed by the application's terms
-  and your policies.
-
-**Test data**
-
-- Records that cover the workflow's real variety, safe to create, change, and
-  delete.
-- De-identified data, or a decision to run inside a boundary you control
-  where real data may appear on screen. See
-  [Deployment boundaries](deployment-boundaries.md).
-- A way to reset test records between trials.
-
-**A way to check the outcome**, strongest available:
-
-- **Direct backend read (`system_of_record`, required for `qualify` certification and Cloud countersigning):**
-  a read-only API (such as REST, GraphQL, or FHIR), read-only database view,
-  scheduled export, or report or file produced after the change.
-- **UI or screen check (`separate_session`, `reopened`, or `same_screen`):** a
-  read-only second session (`separate_session`, minimum floor for `Regulated`),
-  an idempotent reload or reopened record view (`reopened`), or a bounded check
-  on the settled screen (`same_screen`, for in-place UIs, non-idempotent
-  portals, and closed apps under `Standard`). Every report and receipt states
-  `checked_how`.
-
-**People**
-
-- The workflow owner, for the demonstration, a midpoint review, and judging
-  fault results.
-- A security contact and an IT contact.
-- The person who will act on the decision, at the final walkthrough.
+- A staff operator, a decision owner and a test environment you're
+  authorized to use. Confirm access, sign-in and reset procedures.
+- Representative cases and the fields a reviewer should compare.
+  Use synthetic or de-identified data where possible. Agree on
+  [deployment boundaries](deployment-boundaries.md) before testing.
+- The version of each candidate, required approvals and the maximum
+  share of cases staff can review. Keep mandatory reviews in the count.
 
 ## How acceptance is judged
 
-Each trial ends in one of four ways:
+Count every case, including stops and unfinished work. Have an independent
+session reopen each record in the app. Compare the identifier, required
+fields and number of entries. A person spot-checks the results.
 
-- **Verified:** the run finished and the record check confirmed the save.
-- **Stopped:** the run stopped, named what it couldn't confirm, and handed
-  off to a person. For a fault case, this is the correct result.
-- **Reconciled:** a duplicate was found, removed by a configured undo, and
-  the record check then confirmed the result.
-- **Silent wrong success:** the run reported success while the record
-  disagreed. The target is zero in every row. One occurrence fails
-  acceptance.
-
-The acceptance matrix uses at least three trials per row. A typical set:
-
-| Fault | What changes | Expected result |
-|---|---|---|
-| None | Normal run | Verified |
-| Wrong record on screen | A different record is open | Stopped before the save |
-| Ambiguous target | Two plausible buttons or rows | Stopped |
-| Stale target | The recorded control is gone | Stopped |
-| Small layout drift | Theme, position, or label changes | Verified, with the change logged for review |
-| Large layout drift | A redesign beyond what the program can find | Stopped |
-| Duplicate save | The same write happens twice | Reconciled or stopped; one record remains |
-| Rejected save | The write is rejected after the form is submitted | Stopped |
-| Partial save | A field doesn't reach the record | Stopped |
-| Record check unreachable | The API fails or a token expires | Stopped; never read as "no record" |
-| Unexpected dialog | A pop-up appears mid-run | Stopped |
-| Focus stolen | Another window takes focus before an action | Stopped before input |
-
-RDP and Citrix scopes add rows for a disconnected session, a change of
-window size or display scaling, stale frames, and compression artifacts.
-
-A "go" also needs zero model calls on healthy runs, and every gap,
-exclusion, and condition that would require requalification listed in the
-report.
+Report completion, incorrect entries, duplicate submissions, review time
+and the share of cases needing staff. Compare the results with the
+thresholds agreed before the first run. Keep any uncertain submission
+on hold until staff have checked it.
 
 ## No-go criteria
 
-The report recommends against automating a workflow, and says why, when for
-example:
-
-- No check can confirm the target state at the level the workflow's risk or
-  profile requires (for example, a regulated workflow where neither a backend
-  read nor a separate read-only session is available).
-- The work needs judgment that can't be turned into checkable rules, record
-  identities, and expected results.
-- The application changes too often, with no test environment, for a
-  bounded requalification schedule.
-- An API or batch interface already does the job. The report says to use it.
-- The volume and value don't clear an agreed economic threshold.
+Stop if the team cannot confirm required values, meet approval rules or
+stay within the agreed review limit. Document the cases that need staff
+judgment and any conditions that would require a new test.
 
 ## What you receive
 
-1. **A qualification report** with the signed decision:
-    - what was tested: the bundle digest, application and environment, and
-      engine version;
-    - the decision, its reasons, and what would change it;
-    - the workflow's steps, which ones are protected by a right-record check,
-      and which saves have record checks, at what strength;
-    - normal-run and fault-case results;
-    - the deployment analysis and the cost model.
-2. **The evidence:** run reports, fault results, and hashes that tie them to
-   the exact bundle.
-3. **The bundle**, when the decision is go.
+The report records the cases, candidate versions, results and the decision
+for the tested environment. A separate [qualification and admission](../how-to/certify-and-qualify.md)
+is required to run a compiled workflow in production.
 
-When no exceptions are found, a production admission for that bundle can
-follow; see
-[Certify and qualify a workflow](../how-to/certify-and-qualify.md#admission).
+### Sample acceptance report
 
-## What a sprint excludes
+This example illustrates the decision format with synthetic cases.
 
-- Saves to production without written authorization for that workflow.
-- New features or integrations in your application.
-- Any compliance certification. See [Security and procurement](index.md).
+| Case | Staff comparison | Decision |
+|---|---|---|
+| Crown claim | Both selected the dependent's date of birth and the agreed payee. The reopened record matched. | Accept this case and retain the signed receipt. |
+| Missing carrier response | Staff found an existing submission in the portal. The candidate stopped after sending. | Hold for review. Reconcile the existing submission before releasing the case. |
+
+**Decision for this example** · With a requirement for confirmation on
+every case without intervention, the second case blocks deployment.
+Keep staff review in place and retest after the carrier check changes.
+
+## Limits of the test
+
+The test grants no permission to change production data and provides no
+compliance certification. A BAA, deployment support and any fee credit
+require a written agreement. See [Security and procurement](index.md).
+
+[Book a workflow test](https://openadapt.ai/book){ .md-button .md-button--primary }

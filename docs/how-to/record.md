@@ -6,13 +6,9 @@ description: >-
 
 # Record a demonstration
 
-A demonstration is one recording of the task, done by a person or by an
-agent. One recording is enough to compile a program. Several recordings of
-the same task let the compiler work out what changes between runs; see
-[Build a program from several demonstrations](combine-demonstrations.md).
-
-Record against a test copy of the application. A recording performs the task
-for real.
+Use a test copy of the app. Recording performs real actions, including
+saves. Record one path first, then [add demonstrations](combine-demonstrations.md)
+if the steps vary. For an agent's first browser task, use the [released JSON starter](wrap.md).
 
 ## Install for your surface
 

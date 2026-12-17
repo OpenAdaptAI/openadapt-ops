@@ -10,8 +10,8 @@ description: >-
 Execute lets a software or service provider complete an authorized
 transaction in an application it can't integrate with directly. The
 provider's product decides what to do. OpenAdapt runs the qualified workflow
-on a runner in the customer's environment and returns a receipt that
-OpenAdapt Cloud countersigns.
+on a runner in the customer's environment and returns a receipt. Cloud
+signs it when a signing key is configured.
 
 !!! note "Private pilot"
     Execute is available to approved pilot partners. This page describes the
@@ -61,30 +61,31 @@ policy, or reuse an authorization for other inputs.
 | `rejected_policy` | Refused before any save by qualification, authorization, identity, environment, or policy |
 | `rolled_back_verified` | A configured undo ran and was confirmed. This confirms only the undo. |
 
-Only `verified` is business success.
+To confirm a save, require a trusted signer and `outcome: verified` for
+the intended execution. Demo keys and synthetic targets are examples only.
 
 <span id="the-seal"></span>
 
 ## The countersigned receipt
 
-Cloud's countersignature is an `ExecuteEvidenceReceiptV1` signed by
-OpenAdapt Cloud. It names
-the execution, the exact workflow version and digest, the qualification, the
-environment and runner, the outcome, the check level that confirmed the
-save, whether delivery was uncertain, and a digest of the evidence. Only a
-check level of 2 (the system of record) or 3 (a counterparty artifact) can
-back it.
+Cloud can sign any terminal Execute outcome, including failures, refusals
+and uncertain saves. A valid signature tells you who issued the receipt
+and whether it changed. Execute requires an independent read (Cloud tier 2)
+or evidence from the other party (tier 3) to confirm a save.
+`rolled_back_verified` confirms only the undo.
 
-A local run that ends `VERIFIED` is still reported as done, with
-`"proof": "local"`, to an agent; Cloud's countersignature is not required
-for that. To add it to a local run, pass `--cloud-execution-id`. How to get,
-check, timestamp, and countersign a receipt is in
-[Receipts](../reference/receipts.md).
+The `ExecuteEvidenceReceiptV1` identifies the execution, workflow version
+and digest, qualification, environment and runner. It records the outcome,
+how the result was checked, any delivery uncertainty and the evidence digest.
+
+A locally verified Flow run can return `done` with `"proof": "local"`
+without a Cloud signature. To fetch the matching Cloud receipt for a
+locally `VERIFIED` run, use [`--cloud-execution-id` or `attach-seal`](../reference/receipts.md#attach-a-cloud-receipt-to-a-local-run).
 
 Anyone with the receipt can check it online or offline. See
 [Check a receipt online](../cloud/verify-a-receipt.md). To be told when an execution
 stops before any save, subscribe an endpoint to `execution.halted`; see
-[Get told when a run stops](../cloud/stop-alerts.md#the-executionhalted-webhook).
+[Get alerts when a run stops](../cloud/stop-alerts.md#the-executionhalted-webhook).
 
 `openadapt flow encrypt` is a different command: it encrypts a bundle for
 deployment and doesn't write a receipt. `openadapt flow seal` is its older

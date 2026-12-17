@@ -28,9 +28,8 @@ The operating system blocked screen capture without an error.
 
 ## `pip install openadapt` doesn't install the engine
 
-The engine and the MCP server need Python 3.11 or 3.12.
-On Python 3.13 or later, `pip` installs only the launcher. Use a 3.12
-environment, or run directly with `uvx`:
+Check `python --version` and `openadapt version`. Use Python 3.11 through
+3.14 (3.11 through 3.13 on Intel Macs), or let uv select Python 3.12.
 
 ```bash
 uvx --python 3.12 openadapt@latest quickstart
@@ -57,11 +56,16 @@ Add `--dry-run` to see every gate without running.
 
 ## A run stops too often on RDP or Citrix
 
-The right-record check can't read an identifier with confidence from
-pixels, usually because of confusable characters such as `O` and `0`. Teach
-the specific case with `openadapt flow teach`, or use a surface with
-structure if the app offers one. Don't lower the check: a stop is better than
-a save to the wrong record. See [Handle a halt](handle-a-halt.md).
+If the record identifier is hard to read, check the session resolution,
+scaling and readiness text. Confirm the right window is active before
+teaching the step again.
+
+## A wrapped agent cannot start
+
+Check `openadapt wrap --help`. Flow 4.2.0 requires a [JSON task](wrap.md). Check the task path, install Chromium with
+`playwright install chromium` and confirm that the agent executable is
+on your path. In the [Run 0 preview](run-0-preview.md), `APP_UNREACHABLE` means, the agent never started. Correct
+the URL or restore access and retry the same command.
 
 ## A run ended `RECONCILIATION_REQUIRED`
 

@@ -1,0 +1,17 @@
+{
+  "schema": "openadapt.wrap-task/v1",
+  "instruction": "Open the referral for Jane Sample, start a Triage encounter, and save this note: {note}",
+  "parameters": ["note"],
+  "url": "http://127.0.0.1:8765/?fault=ok&idempotency=demo#tasks",
+  "on_screen": ["Jane Sample", "MRN P1"],
+  "expect": {"patient_id": "p1", "type": "Triage"},
+  "verifier": {
+    "kind": "rest",
+    "base_url": "http://127.0.0.1:8765",
+    "records_path": "/api/db",
+    "records_key": "records",
+    "records_complete": true
+  },
+  "canary_params": [{"note": "Synthetic canary note"}],
+  "cache_dir": "cache"
+}

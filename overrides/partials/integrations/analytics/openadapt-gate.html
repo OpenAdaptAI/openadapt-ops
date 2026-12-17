@@ -11,3 +11,10 @@ var __oaHosts = {{ (config.extra.analytics_hosts or []) | tojson }};
 var __oaHost = String(location.hostname || "").toLowerCase().replace(/\.$/, "");
 if (__oaHosts.indexOf(__oaHost) === -1) { return; }
 if (navigator.webdriver === true) { return; }
+
+// Check each signal on its own: a browser can expose more than one, and
+// one that reads "0" or "unspecified" must not hide another that reads "1".
+var signals = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
+for (var i = 0; i < signals.length; i++) {
+  if (signals[i] == "1" || signals[i] == "yes") { return; }
+}

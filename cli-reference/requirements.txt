@@ -3,9 +3,11 @@
 #
 # The Flow pin must name the same version as FLOW_VERSION in
 # scripts/flow_cli_reference.py.
-openadapt==1.23.0
-openadapt-flow==3.3.0  # must equal FLOW_VERSION in scripts/flow_cli_reference.py
-openadapt-agent==2.2.2
+openadapt==1.28.0
+openadapt-flow==4.2.0  # must equal FLOW_VERSION in scripts/flow_cli_reference.py
+openadapt-agent==2.3.0
+# Standalone parser for the kernel guide. The launcher extra selects 0.1.x.
+openadapt-kernel==0.2.0
 # The launcher's help is formatted by click; pin it so a click release can't
 # change the page without a change here.
 click==8.5.1

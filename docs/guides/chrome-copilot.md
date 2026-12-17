@@ -1,8 +1,6 @@
 ---
 description: >-
-  Install the OpenAdapt Co-Pilot Chrome extension, stage form drafts inside your
-  signed-in browser session, keep PHI local, and optionally pair the Native
-  Messaging Host.
+  Inspect a form, review a draft and record a test task in Chrome.
 ---
 
 # Chrome Co-Pilot extension
@@ -13,80 +11,61 @@ normal sign-in flow, review every draft in the tab, and decide what gets saved.
 
 ## 1. Install from the Chrome Web Store
 
-Install the extension in one click from the
-[OpenAdapt Co-Pilot listing on the Chrome Web Store](https://chromewebstore.google.com/detail/openadapt-co-pilot/bcpliibliddclnibacbjbmbpgffkjefd)
-(extension ID `bcpliibliddclnibacbjbmbpgffkjefd`).
+Use the [OpenAdapt Co-Pilot listing](https://chromewebstore.google.com/detail/openadapt-co-pilot/bcpliibliddclnibacbjbmbpgffkjefd).
 
 1. Open the Chrome Web Store link in Google Chrome and select **Add to Chrome**.
 2. Confirm the extension prompt.
 3. Pin **OpenAdapt Co-Pilot** in the Chrome toolbar so you can open the side
    panel on any tab.
 
-No desktop installer, VPN tunnel, or separate staging sandbox is required to use
-the extension in Stage-Only mode.
+## 2. Inspect a form
 
-## 2. Stage-Only (`DRAFT_TO_COMMIT`) in your signed-in session
+1. Open a test form in Chrome.
+2. Open the OpenAdapt side panel.
+3. Select **Inspect this page**.
+4. Compare the detected fields and Submit buttons with the page.
 
-OpenAdapt Co-Pilot runs inside the Chrome profile where you are already signed
-in.
+Inspection runs locally and works without the local engine.
 
-- **Your sign-in flow stays untouched.** 1Password, SSO, and MFA work the way
-  they always do. OpenAdapt never asks for passwords, session cookies, or
-  one-time codes, and you do not need to provision a separate staging sandbox.
-- **Drafts stop before commit.** Under Stage-Only (`DRAFT_TO_COMMIT`), the
-  extension fills fields on the active web form and stops before clicking
-  **Save**, **Submit**, or any other committing action.
-- **You hold the final click.** Inspect the filled fields directly in the page.
-  Click submit yourself when the values look right, or edit or discard the
-  draft if anything is off.
+<span id="2-stage-only-draft_to_commit"></span>
 
-## 3. Zero-PHI local privacy boundary
+## 3. Review a draft before submitting
 
-The Chrome extension enforces a strict local boundary on your workstation:
+Connect the local engine and start a workflow configured for the form.
+In the active tab, check the account, record identifier and proposed
+values. Edit or discard an incorrect draft. You make the final click.
 
-- **No network egress from the extension.** OpenAdapt Co-Pilot does not send
-  page contents, form inputs, screenshots, or credentials to OpenAdapt servers
-  or third-party APIs.
-- **PHI and secrets stay on your machine.** Patient health information (PHI),
-  customer records, and browser credentials remain inside your local Chrome
-  session.
+<span id="3-keep-private-fields-local"></span>
 
-Read the full privacy terms at
-[openadapt.ai/privacy-policy](https://openadapt.ai/privacy-policy) and review
-the broader platform boundary in
-[Data handling](../security/data-handling.md).
+The portal receives the fields you submit. Check the saved values and
+[reopen the record](../explanation/verification.md) if needed. Review
+[data handling](../security/data-handling.md) before recording.
 
 ## 4. Pair the Native Messaging Host (optional)
 
-If you only need browser form staging, you can stop after step 1. Pair the
-optional Native Messaging Host when you want the extension to hand off tasks to
-a local OpenAdapt runner for verified replay or Windows (Win32) practice
-management system (PMS) workflows.
-
-Chrome's Native Messaging channel connects the extension to a local host
-process over standard input and output on your machine, without opening a
-listening network port.
-
-Run the host installer from your Python environment:
+For local evidence capture, the host appends events to
+`extension_evidence.jsonl`. On macOS or Linux, run the following from
+an [OpenAdapt checkout](https://github.com/OpenAdaptAI/OpenAdapt).
+Replace the path with your recording directory.
 
 ```bash
-python -m openadapt_flow.chrome_extension.native_host.install_host
+cd packages/flow
+python chrome_extension/native_host/install_host.py \
+  --browser chrome --recording /path/to/recording
 ```
 
-If you are running from a local source checkout, you can invoke `install_host.py`
-directly instead.
+Restart Chrome. For Windows registration or a development build, see
+[the native host guide](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/docs/CHROME_EXTENSION_NATIVE_HOST.md).
 
-By default, the installer registers the Chrome Web Store extension ID
-`bcpliibliddclnibacbjbmbpgffkjefd` in Chrome's native messaging host manifest.
-Restart Chrome after installing the host so Chrome picks up the new manifest.
+## Record a test form
 
-Once paired, you can:
+1. After pairing the host, open the side panel and select **Check connection**.
+2. Once connected, open a disposable test form and select **Start Recording**.
+3. Enter synthetic values, submit the form and reopen the saved record.
+4. Select **Stop Recording**.
+5. Check that `extension_evidence.jsonl` in the configured recording
+   directory contains events from this session.
 
-- Trigger local verified replays from the extension while keeping before-click
-  and after-save checks on your machine.
-- Bridge browser steps with native Win32 PMS desktop workflows through the
-  local OpenAdapt runner.
-
-For full desktop recording and approval workflows, see
-[Install the desktop app](../how-to/desktop.md) and
-[Run a workflow](../how-to/run.md).
+Before [building a pack](openadapt-kernel.md#prepare-a-test-recording),
+check that the recording contains the fields and page text the kernel
+needs. Keep the matching inputs in `dossier.json` beside the recording.

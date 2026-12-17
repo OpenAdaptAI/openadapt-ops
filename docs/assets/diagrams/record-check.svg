@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 490" width="1100" height="490" role="img" aria-labelledby="title desc">
   <title id="title">How OpenAdapt checks a change</title>
-  <desc id="desc">On the acting surface, the app screen OpenAdapt interacts with, a run checks that the right record is open and then performs the action. It then checks the target state on a four-level ladder. UI and screen checks cover a separate read-only session (separate_session), an idempotent same-session reload or reopen (reopened), or a bounded check on the settled screen (same_screen, eligible for VERIFIED under Standard). A system-of-record read uses the app's API, database, FHIR, or file export (system_of_record). Every report and receipt records checked_how and effect_assurance. If the check matches at or above the required floor, the run ends VERIFIED with a run report and a receipt, and OpenAdapt Cloud countersigns the receipt only after a system-of-record read. If it doesn't match or can't tell, the run ends RECONCILIATION_REQUIRED and a person checks the record before any retry. If the right-record check fails, the run ends HALTED_BEFORE_EFFECT before acting and asks a person.</desc>
+  <desc id="desc">On the acting surface, the app screen OpenAdapt interacts with, a run checks that the right record is open and then performs the action. It then checks the target state on a four-level ladder. UI and screen checks cover a separate read-only session (separate_session), an idempotent same-session reload or reopen (reopened), or a bounded check on the settled screen (same_screen, eligible for VERIFIED under Standard). An optional independent check uses the app's API or file export (system_of_record). Every report and receipt records checked_how and effect_assurance. If the check matches at or above the required floor, the run ends VERIFIED with a run report and a receipt, and OpenAdapt Cloud countersigns the receipt only after a system-of-record read. If it doesn't match or can't tell, the run ends RECONCILIATION_REQUIRED and a person checks the record before any retry. If the right-record check fails, the run ends HALTED_BEFORE_EFFECT before acting and asks a person.</desc>
   <defs>
     <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0,1 L9,5 L0,9 z" class="arrow-fill"/>
@@ -71,8 +71,8 @@
   <text x="366" y="181" class="mono">separate_session / reopened / same_screen</text>
   <rect x="350" y="215" width="300" height="125" rx="12" class="box-ok"/>
   <text x="366" y="241" class="head">System-of-record read (Tier 1)</text>
-  <text x="366" y="263">The system of record: its API,</text>
-  <text x="366" y="283">database, FHIR, or file export</text>
+  <text x="366" y="263">Optional independent check</text>
+  <text x="366" y="283">via an API or file export</text>
   <text x="366" y="303">when available</text>
   <text x="366" y="326" class="mono">system_of_record · independent_readback</text>
   <text x="350" y="368" class="note">Every report and receipt stamps checked_how and effect_assurance.</text>

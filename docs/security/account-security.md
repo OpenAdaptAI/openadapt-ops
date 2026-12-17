@@ -6,11 +6,9 @@ description: >-
 
 # Account security
 
-OpenAdapt Cloud separates **sign-in** from **privileged session assurance**.
-Signing in with Google or an emailed link opens an ordinary session. Pages
-with higher impact can also require a current 6-digit code from an
-authenticator app. This is called step-up authentication: everyday work
-doesn't ask for a code, and platform administration always does.
+Sign in to OpenAdapt Cloud with Google or an emailed link. Administrators
+also enter a six-digit authenticator code. Other protected pages may ask
+for a code too.
 
 ## Set up an authenticator
 

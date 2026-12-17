@@ -6,13 +6,11 @@ description: >-
 
 # Answer a halt from a phone
 
-When a run stops and waits for a person, the question can reach a phone in
-two ways: Flow's hosted lane through OpenAdapt Cloud, or the decision portal
-in OpenAdapt Desktop. In both, the phone sends back one answer. The runner
-then reads the live application again and repeats its checks before anything
-continues. An answer is never proof that a save happened.
+Answer a paused run through OpenAdapt Cloud or the Desktop decision portal.
+The runner checks the app again before continuing. If a save may have
+happened, [check the record](handle-a-halt.md) before authorizing a retry.
 
-| | Hosted lane | Desktop decision portal |
+| | Cloud | Desktop decision portal |
 |---|---|---|
 | The phone opens | `app.openadapt.ai` | An HTTPS address your organization publishes |
 | Network setup | None. The runner makes outbound HTTPS requests only | A reverse proxy or VPN that you run in front of the runner |
@@ -22,7 +20,7 @@ continues. An answer is never proof that a save happened.
 
 ## Which to use
 
-- Use the **hosted lane** if you don't run your own ingress, if the runner is
+- Use **Cloud** if you don't publish your own HTTPS address, if the runner is
   behind NAT, or if staff answer from outside your network.
 - Use the **portal** if the person needs to see the screen to decide, for
   example to compare two records, and your IT team can publish an HTTPS
@@ -30,11 +28,13 @@ continues. An answer is never proof that a save happened.
 
 The two are independent. A deployment can run either one, both, or neither.
 
-## Hosted lane
+<span id="hosted-lane"></span>
+
+## Cloud
 
 1. Connect this computer to OpenAdapt Cloud from Desktop, so it holds a
    runner credential in the keychain.
-2. Turn the lane on in the deployment file, with the tenant and runner IDs
+2. Enable remote decisions in the deployment file, with the tenant and runner IDs
    that Cloud issued for this computer:
 
     ```yaml
@@ -46,12 +46,12 @@ The two are independent. A deployment can run either one, both, or neither.
         # context_tier: remote_identifiers   # optional: send only IDs and counts
     ```
 
-    `enabled` must be the boolean `true`; a string or `1` leaves the lane off.
+    `enabled` must be the boolean `true`; a string or `1` keeps remote decisions off.
     Both IDs are required. The default `context_tier`,
     `remote_closed_context`, adds why the run stopped as fixed codes. Neither
     tier can carry a screenshot.
 
-3. Start the attended console with the lane on. Desktop does this when you
+3. Start the attended console with remote decisions enabled. Desktop does this when you
    start the portal under **Advanced → Phone**. By hand:
 
     ```bash
@@ -59,7 +59,7 @@ The two are independent. A deployment can run either one, both, or neither.
       --attend --allow-actions --remote-decisions --config deployment.yaml
     ```
 
-    The console exits with an error instead of starting without the lane if
+    The console reports an error and exits if
     the token is missing, the setting is off, the console is read-only, or the
     Cloud address isn't HTTPS. Desktop also refuses to start when this
     computer isn't registered with Cloud.
@@ -67,7 +67,7 @@ The two are independent. A deployment can run either one, both, or neither.
 4. On the phone, open `app.openadapt.ai`, sign in, and go to
    **Attention**. To get a notification, press **Notify this browser** there.
    On an iPhone or iPad, add the page to the Home Screen first, open it from
-   there, and then press **Notify this browser**. See [Get told when a run stops](../cloud/stop-alerts.md).
+   there, and then press **Notify this browser**. See [Get alerts when a run stops](../cloud/stop-alerts.md).
 
 Each cycle, the runner publishes every open pause. When an answer comes back,
 the runner applies it only if it names a pause that is open now. An answer for

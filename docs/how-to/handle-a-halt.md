@@ -6,10 +6,9 @@ description: >-
 
 # Handle a halt
 
-A run stops whenever it can't confirm the next step is safe: the screen
-changed, the wrong record is open, two records match, or the record check
-didn't find the save. Stopping is the designed behavior. This page covers
-what happens next.
+Check the whole run before retrying. A stop before the last action
+doesn't rule out an earlier save. If the [Run 0 preview](run-0-preview.md) reports
+`APP_UNREACHABLE`, the agent never started. Restore access and retry.
 
 ## 1. Find out why it stopped
 
@@ -18,12 +17,20 @@ openadapt flow explain runs/<run-dir>
 ```
 
 `explain` names the step, the check that failed, and the next command to
-run. The same detail is in `REPORT.md` in the run directory. A run that
-stopped before a save wrote nothing.
+run. The same detail is in `REPORT.md` in the run directory. Only `HALTED_BEFORE_EFFECT` confirms that every proposed change was
+absent or stopped before delivery.
 
 If the outcome is `RECONCILIATION_REQUIRED`, a save may have gone through.
 Have a person check the record in the application before anything else. No
 command retries that save automatically.
+
+### Compare the recorded and current screens
+
+[![Program State Console comparing the recorded control with its current location](../assets/screenshots/program-state-live-relation.png){ loading=lazy }](../assets/screenshots/program-state-live-relation.png)
+
+In this synthetic trace, **Moved 84 px** describes a change in position.
+Check the label, surrounding controls and record identity before accepting
+the new target. Movement alone says nothing about a save.
 
 ## 2. Decide the paused item
 
@@ -84,9 +91,9 @@ A repaired bundle never replaces the running one just because it exists.
 It goes through a fixed sequence, and no step can be skipped:
 
 <figure class="oa-diagram-frame">
-<svg viewBox="0 0 980 265" role="img" aria-labelledby="oa-rep-title oa-rep-desc">
+<svg viewBox="0 0 980 289" role="img" aria-labelledby="oa-rep-title oa-rep-desc">
   <title id="oa-rep-title">Governed repair promotion pipeline</title>
-  <desc id="oa-rep-desc">A candidate repair moves strictly through human diff review, replay campaign, fault campaign, human approval, hash-pinned staging, canary verification, and active status. Any canary regression reverts to staged, and active rollback restores the prior version.</desc>
+  <desc id="oa-rep-desc">A candidate repair moves strictly through human diff review, replay campaign, fault campaign, human approval, hash-pinned staging, canary verification, and active status. A failed canary or rollback restores the prior bundle.</desc>
   <defs>
     <marker id="rep-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
       <path d="M0,1 L9,5 L0,9 z" class="oa-svg-arrow-accent"/>
@@ -100,7 +107,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </defs>
 
   <!-- Row 1: Candidate -> Review -> Replay -> Fault -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair register" data-input="Repair, prior bundle and halt evidence" data-outcome="Reject a change that weakens an existing check." data-guide="#5-promote-the-repaired-program">
     <rect x="14" y="20" width="206" height="66" rx="10" class="oa-svg-panel"/>
     <text x="28" y="42" font-size="9.5" class="oa-svg-accent">01 · REGISTER</text>
     <text x="28" y="61" font-size="13" class="oa-svg-title">Candidate bundle</text>
@@ -108,7 +115,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M220,53 L262,53" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rep-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair review" data-input="Candidate ID and named reviewer" data-outcome="Inspect the difference from the prior bundle." data-guide="#5-promote-the-repaired-program">
     <rect x="268" y="20" width="206" height="66" rx="10" class="oa-svg-panel-warn"/>
     <circle cx="458" cy="34" r="3.5" class="oa-svg-gate-dot oa-svg-dot-warn"/>
     <text x="282" y="42" font-size="9.5" class="oa-svg-warn-txt">02 · HUMAN GATE</text>
@@ -117,7 +124,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M474,53 L516,53" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rep-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair campaign --kind replay" data-input="Candidate ID and prior evidence" data-outcome="Check that previously supported cases still pass." data-guide="#5-promote-the-repaired-program">
     <rect x="522" y="20" width="206" height="66" rx="10" class="oa-svg-panel"/>
     <text x="536" y="42" font-size="9.5" class="oa-svg-accent">03 · REPLAY</text>
     <text x="536" y="61" font-size="13" class="oa-svg-title">Replay campaign</text>
@@ -125,7 +132,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M728,53 L770,53" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rep-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair campaign --kind fault" data-input="Candidate ID and fault cases" data-outcome="Verify the repair stops on ambiguity or failed checks." data-guide="#5-promote-the-repaired-program">
     <rect x="776" y="20" width="190" height="66" rx="10" class="oa-svg-panel"/>
     <text x="790" y="42" font-size="9.5" class="oa-svg-accent">04 · ADVERSARIAL</text>
     <text x="790" y="61" font-size="13" class="oa-svg-title">Fault campaign</text>
@@ -136,7 +143,7 @@ It goes through a fixed sequence, and no step can be skipped:
   <path d="M871,86 L871,108 L117,108 L117,128" class="oa-svg-line-accent oa-svg-flow-slow" marker-end="url(#rep-arr)"/>
 
   <!-- Row 2: Approved -> Staged -> Canary -> Active -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair approve" data-input="Reviewed candidate and named approver" data-outcome="A person decides whether to allow staging." data-guide="#5-promote-the-repaired-program">
     <rect x="14" y="134" width="206" height="66" rx="10" class="oa-svg-panel-warn"/>
     <circle cx="204" cy="148" r="3.5" class="oa-svg-gate-dot oa-svg-dot-warn"/>
     <text x="28" y="156" font-size="9.5" class="oa-svg-warn-txt">05 · HUMAN GATE</text>
@@ -145,7 +152,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M220,167 L262,167" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rep-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair stage" data-input="Approved candidate ID" data-outcome="Pin the exact bytes for the canary." data-guide="#5-promote-the-repaired-program">
     <rect x="268" y="134" width="206" height="66" rx="10" class="oa-svg-panel"/>
     <text x="282" y="156" font-size="9.5" class="oa-svg-accent">06 · STAGE</text>
     <text x="282" y="175" font-size="13" class="oa-svg-title">Staged by hash</text>
@@ -153,7 +160,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M474,167 L516,167" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rep-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair canary" data-input="Staged repair and run limit" data-outcome="Evaluate the first runs. A regression restores the prior bundle." data-guide="#5-promote-the-repaired-program">
     <rect x="522" y="134" width="206" height="66" rx="10" class="oa-svg-panel-link"/>
     <text x="536" y="156" font-size="9.5" class="oa-svg-accent">07 · CANARY</text>
     <text x="536" y="175" font-size="13" class="oa-svg-title">Canary runs</text>
@@ -161,7 +168,7 @@ It goes through a fixed sequence, and no step can be skipped:
   </g>
   <path d="M728,167 L770,167" class="oa-svg-line-verified oa-svg-flow" marker-end="url(#rep-arr-v)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow repair canary-record" data-input="Canary run directory" data-outcome="Record results for promotion only after the required passes." data-guide="#5-promote-the-repaired-program">
     <rect x="776" y="134" width="190" height="66" rx="10" class="oa-svg-panel-verified"/>
     <circle cx="950" cy="148" r="3.5" class="oa-svg-gate-dot oa-svg-dot-verified"/>
     <text x="790" y="156" font-size="9.5" class="oa-svg-verified-txt">08 · PROMOTED</text>
@@ -169,12 +176,15 @@ It goes through a fixed sequence, and no step can be skipped:
     <text x="790" y="190" font-size="10" class="oa-svg-muted">Serving production</text>
   </g>
 
-  <!-- Regression & Rollback return paths -->
-  <path d="M625,200 C625,232 371,232 371,204" class="oa-svg-line-warn" stroke-dasharray="4 4" marker-end="url(#rep-arr-w)"/>
-  <text x="498" y="236" text-anchor="middle" font-size="9.5" class="oa-svg-warn-txt">canary regression &rarr; auto-revert to prior bundle</text>
-
-  <path d="M871,200 C871,252 371,252 371,204" class="oa-svg-line-warn" stroke-dasharray="4 4" marker-end="url(#rep-arr-w)"/>
-  <text x="750" y="256" text-anchor="middle" font-size="9.5" class="oa-svg-warn-txt">rollback &rarr; prior version restored</text>
+  <!-- Neither return path points back to the staged candidate. -->
+  <path d="M625,200 V219 H478 V240" class="oa-svg-line-warn" marker-end="url(#rep-arr-w)"/>
+  <path d="M871,200 V263 H653" class="oa-svg-line-warn" marker-end="url(#rep-arr-w)"/>
+  <text x="637" y="223" font-size="11" class="oa-svg-warn-txt">Failed canary</text>
+  <text x="693" y="255" font-size="11" class="oa-svg-warn-txt">Manual rollback</text>
+  <g class="oa-svg-node" data-command="openadapt flow repair rollback" data-input="Prior active bundle" data-outcome="Restore the earlier version. Reconcile uncertain writes separately." data-guide="#5-promote-the-repaired-program">
+    <rect x="303" y="245" width="344" height="36" rx="10" class="oa-svg-panel-warn"/>
+    <text x="475" y="267" text-anchor="middle" font-size="13" class="oa-svg-title">Prior bundle restored</text>
+  </g>
 </svg>
 <figcaption class="oa-diagram-caption">
   <span><strong>Governed promotion:</strong> No step can be skipped, and models never review, approve, or promote a repair.</span>
@@ -198,4 +208,7 @@ openadapt flow repair rollback
 must refuse every adversarial case: ambiguity, wrong record, stale target,
 an unexpected dialog, and a failed record check. During the canary, any wrong
 success or failed check switches back to the prior bundle automatically.
+For example, if a canary saves a note but the reopened record lacks the
+expected text, the prior bundle serves future work. Restoring code cannot
+undo a possible save. Reconcile that note before retrying.
 Models never approve or promote a repair.

@@ -6,17 +6,24 @@ description: >-
 
 # Receipts
 
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run.
+An Ed25519 signature lets you check who signed a report and whether it
+changed. Read the recorded outcome separately. A signed `STOPPED` result
+still needs review. For example, a trusted runner can sign a report
+that it refused a wrong-record save. Check the signer, then the outcome
+and the fields actually compared. Approval only authorized the attempt.
 
-Every run gets one, including a run that stopped or couldn't tell whether a
-save landed. The receipt copies the run's outcome and never upgrades it. A
-`STOPPED` run with a valid signature is still a stopped run.
+To inspect the [quickstart](../tutorials/quickstart.md) offline, open
+`openadapt-quickstart/run-1/seal.html` or run
+`openadapt verify openadapt-quickstart/run-1`. The
+[seal-view](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/seal-view)
+viewer checks signatures in your browser without uploading private fields.
+[OpenAdapt Receipts](https://openadapt.ai/receipts) also offers a browser
+verifier.
 
 <figure class="oa-diagram-frame">
 <svg viewBox="0 0 980 245" role="img" aria-labelledby="oa-rcpt-title oa-rcpt-desc">
   <title id="oa-rcpt-title">Ed25519 receipt signing and trust boundary</title>
-  <desc id="oa-rcpt-desc">Inside the customer boundary, the runner writes salted commitments and signs receipt.json with the local computer key and optional organization key while keeping receipt.private.json local (mode 0600). Across the boundary, only digests and public fields flow to OpenAdapt Cloud for optional countersignature, Sigstore Rekor transparency logging, and online verification at app.openadapt.ai/r/id.</desc>
+  <desc id="oa-rcpt-desc">Inside the customer boundary, the runner writes salted commitments and signs receipt.json with the local computer key and optional organization key while keeping receipt.private.json local (mode 0600). Flow downloads the signed Execute receipt by execution ID. Timestamp services receive a digest and a nonce.</desc>
   <defs>
     <marker id="rcpt-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
       <path d="M0,1 L9,5 L0,9 z" class="oa-svg-arrow-accent"/>
@@ -30,7 +37,7 @@ save landed. The receipt copies the run's outcome and never upgrades it. A
   <rect x="14" y="14" width="540" height="216" rx="12" class="oa-svg-panel-verified"/>
   <text x="30" y="34" font-size="9.5" class="oa-svg-verified-txt">CUSTOMER BOUNDARY · RAW VALUES &amp; SALTS STAY LOCAL</text>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="A checked run" data-outcome="Read what the run attempted and how the record was checked." data-guide="../../reference/outcomes/">
     <rect x="30" y="48" width="226" height="72" rx="8" class="oa-svg-panel"/>
     <text x="44" y="69" font-size="12.5" class="oa-svg-title">Run &amp; record check</text>
     <text x="44" y="86" font-size="10" class="oa-svg-muted">Outcome, agent_used, verifier</text>
@@ -38,7 +45,7 @@ save landed. The receipt copies the run's outcome and never upgrades it. A
   </g>
   <path d="M256,84 L302,84" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#rcpt-arr)"/>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="Signed receipt and pinned keys" data-outcome="Verify each signer. A signed stop is still a stop." data-guide="#who-signed-it">
     <rect x="308" y="48" width="230" height="72" rx="8" class="oa-svg-panel"/>
     <circle cx="522" cy="62" r="3.5" class="oa-svg-gate-dot oa-svg-dot-verified"/>
     <text x="322" y="69" font-size="12.5" class="oa-svg-title">Ed25519 signing</text>
@@ -46,7 +53,7 @@ save landed. The receipt copies the run's outcome and never upgrades it. A
     <text x="322" y="102" font-size="9.5" class="oa-svg-mono">receipt.json · receipt.card.json</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow at-rest status" data-input="The local key and private receipt file" data-outcome="Protect the salts and values used to open selected commitments." data-guide="../../security/data-handling/#encryption">
     <rect x="30" y="138" width="508" height="76" rx="8" class="oa-svg-panel-warn"/>
     <text x="44" y="159" font-size="10" class="oa-svg-warn-txt">NEVER UPLOADED (MODE 0600)</text>
     <text x="44" y="178" font-size="12.5" class="oa-svg-title">receipt.private.json</text>
@@ -54,33 +61,33 @@ save landed. The receipt copies the run's outcome and never upgrades it. A
   </g>
 
   <!-- Boundary crossing arrow -->
-  <path d="M554,84 L622,84" class="oa-svg-line-verified oa-svg-flow" marker-end="url(#rcpt-arr-v)"/>
-  <text x="588" y="74" text-anchor="middle" font-size="9" class="oa-svg-verified-txt">digests</text>
+  <path d="M628,84 L560,84" class="oa-svg-line-verified oa-svg-flow" marker-end="url(#rcpt-arr-v)"/>
+  <text x="588" y="74" text-anchor="middle" font-size="9" class="oa-svg-verified-txt">receipt</text>
 
   <!-- External Verification & Countersigning -->
   <rect x="628" y="14" width="338" height="216" rx="12" class="oa-svg-panel-link"/>
   <text x="644" y="34" font-size="9.5" class="oa-svg-accent">OPTIONAL COUNTERSIGNING &amp; VERIFICATION</text>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow attach-seal RUN_DIR --execution-id ID" data-input="A verified local run and the matching execution ID" data-outcome="Fetch the signed Execute receipt and store it in the local report." data-guide="#clouds-countersignature">
     <rect x="644" y="48" width="306" height="50" rx="8" class="oa-svg-panel"/>
     <text x="658" y="69" font-size="12" class="oa-svg-title">OpenAdapt Cloud countersignature</text>
-    <text x="658" y="85" font-size="10" class="oa-svg-muted">Checks runner signature &amp; system-of-record read</text>
+    <text x="658" y="85" font-size="10" class="oa-svg-muted">Check the signer and the Execute outcome</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow countersign add" data-input="Report digest and timestamp service" data-outcome="The timestamp can establish existence at a point in time. It cannot confirm a save." data-guide="#the-timestamp-service">
     <rect x="644" y="108" width="306" height="50" rx="8" class="oa-svg-panel"/>
     <text x="658" y="129" font-size="12" class="oa-svg-title">Sigstore Rekor &amp; RFC 3161 TSA</text>
     <text x="658" y="145" font-size="10" class="oa-svg-muted">Public transparency log over 32-byte digest</text>
   </g>
 
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="A local folder or public URL" data-outcome="Local verification can run offline. Fetching a link needs a network." data-guide="#check-a-receipt">
     <rect x="644" y="168" width="306" height="46" rx="8" class="oa-svg-panel-verified"/>
     <text x="658" y="188" font-size="12" class="oa-svg-title">Offline CLI or app.openadapt.ai/r/&lt;id&gt;</text>
     <text x="658" y="204" font-size="10" class="oa-svg-mono">openadapt verify · pinned key registry</text>
   </g>
 </svg>
 <figcaption class="oa-diagram-caption">
-  <span><strong>Cryptographic proof without data leakage:</strong> Receipts carry SHA-256 commitments, never screenshots or clear values.</span>
+  <span><strong>Public receipt</strong> Field commitments use SHA-256. Keep the private openings on the runner.</span>
   <span><a href="../../cloud/verify-a-receipt/">Verify a receipt online &rarr;</a></span>
 </figcaption>
 </figure>
@@ -96,7 +103,7 @@ line per role, in this order:
 |---|---|
 | Signed by this computer | The computer that ran the program signed its own account of the run. |
 | Signed by `<org>`'s key | Your organization's own key signed it, from a file, the keychain, or a PKCS#11 token. |
-| Countersigned by OpenAdapt Cloud | Cloud checked the runner's signed result and its own read-back of the record, then added its signature. |
+| Countersigned by OpenAdapt Cloud | Cloud signed the Execute receipt. Read its outcome to find out what happened. |
 | Logged publicly | The receipt's digest is in a public transparency log (Sigstore Rekor), so it existed at that time and hasn't changed since. |
 | Demo key: checks only in this demo | An example signed with a demo key. It is never evidence. |
 
@@ -114,7 +121,8 @@ the rest. The other refusals work the same way:
 
 ## What a receipt holds
 
-A run folder holds three receipt files:
+A signed Flow run can produce these three files. Encrypted files have
+an additional `.enc` suffix. Wrapper and Execute receipts use different formats.
 
 | File | What it is |
 |---|---|
@@ -132,14 +140,15 @@ The receipt holds:
   result of the record check, how strong that check was, and what it didn't
   check.
 - Check counts, and digests of the run report and the evidence bundle.
-- A shareable verification link (`https://app.openadapt.ai/r/<id>`) when published to OpenAdapt Cloud.
 
-A receipt never holds screenshots, typed values, URLs, or page text. Evidence
+When you publish, Cloud returns a shareable link (`https://app.openadapt.ai/r/<id>`).
+That URL belongs to the publication metadata, outside the signed payload.
+
+The signed payload excludes screenshots, typed values, URLs and page text. Evidence
 files appear only as SHA-256 digests, and a receipt that embeds an image, a
 link, or long text is refused. Record values never appear in clear. Each one is a salted commitment, and the
 salts stay in a private file beside the receipt, so you can reveal one field
-later and keep the others hidden. How strong a check is, from a screen read
-to a read of the system of record, is in
+later and keep the others hidden. For the available checks, see
 [How a save is checked](../explanation/verification.md#how-strong-a-read-back-is).
 
 A public receipt is the same record with every field that isn't on the public
@@ -151,7 +160,7 @@ doesn't.
 ## Check a receipt
 
 ```bash
-openadapt verify runs/<run>
+openadapt verify openadapt-quickstart/run-1
 ```
 
 `openadapt verify` takes a receipt file, a run folder (or a folder of them,
@@ -159,7 +168,8 @@ such as the quickstart's), or a receipt link. It prints the outcome, each
 line, and the signer lines, and exits 0 only when every signature checks and
 every signer is known. `openadapt receipt verify` is the same command.
 
-It never fetches keys while it checks a file or folder. To trust OpenAdapt
+A link requires a network fetch. Verification of local files and folders
+works offline. The verifier never fetches keys while it checks a file or folder. To trust OpenAdapt
 Cloud's countersignature, pin Cloud's public keys once and compare the
 printed fingerprint with the one OpenAdapt publishes:
 
@@ -174,19 +184,26 @@ browser instead, see [Check a receipt online](../cloud/verify-a-receipt.md).
 
 ## View, publish, and claim a receipt
 
-<figure class="oa-diagram-frame" markdown="span">
-  ![OpenAdapt 3-pane interactive Receipt Viewer in dark mode](../assets/screenshots/receipt-viewer-dark.webp#only-dark){ loading=lazy }
-  ![OpenAdapt 3-pane interactive Receipt Viewer in light mode](../assets/screenshots/receipt-viewer-light.webp#only-light){ loading=lazy }
-  <figcaption class="oa-diagram-caption">
-    <span><strong>Interactive 3-pane Receipt Viewer:</strong> Inspect step-by-step actions, read-back verification evidence, and Ed25519 signatures in one view.</span>
-    <span><a href="https://openadapt.ai/receipts/3fb27257dbc65e58"><strong>Open live interactive receipt &rarr;</strong></a></span>
-  </figcaption>
-</figure>
+This example shows four synthetic referrals in an OpenEMR test copy.
+
+<div class="oa-annotated" markdown>
+
+![OpenEMR receipt viewer with program map, results and signature in dark mode](../assets/screenshots/receipt-viewer-dark.webp#only-dark){ loading=lazy }
+![OpenEMR receipt viewer with program map, results and signature in light mode](../assets/screenshots/receipt-viewer-light.webp#only-light){ loading=lazy }
+
+<span aria-hidden="true">1</span><span aria-hidden="true">2</span><span aria-hidden="true">3</span>
+</div>
+
+1. **Program map** shows the sequence of actions. Select a group to inspect its steps.
+2. **Outcome** shows what the reopened record confirmed. The fourth referral stopped before saving.
+3. **Signature valid** means the signed report is intact. Read the outcome even when the signature checks out.
+
+[Open the browser verifier](https://openadapt.ai/receipts)
 
 | Command | What it does |
 |---|---|
 | `openadapt receipt view RUN_DIR` | Writes the run's receipt as one offline page in the run folder and opens it. The page checks the signatures in the browser and makes no network requests. |
-| `openadapt receipt publish [RUN_DIR]` | Uploads the public receipt (counts, outcomes, and digests only) after you confirm, and prints its link. |
+| `openadapt receipt publish [RUN_DIR]` | Uploads the public receipt (including public fields and commitments) after you confirm, and prints its link. |
 | `openadapt receipt unpublish RUN_DIR` | Takes a published receipt down. |
 | `openadapt receipt claim [RUN_DIR...]` | Adds the receipts you published from this computer to your OpenAdapt Cloud workspace. `openadapt login` does this for you after you sign in. |
 
@@ -213,32 +230,46 @@ Links to published Seals keep working and lead to the same receipt.
 
 ## Cloud's countersignature
 
-OpenAdapt Cloud countersigns the receipt of a run that Cloud Execute tracked.
-A run gets Cloud's countersignature when it ends `VERIFIED` with a record
-check that read the system of record, and it was started with
-`--cloud-execution-id` and `OPENADAPT_EXECUTE_API_KEY` set:
+With a signing key configured, Cloud can sign any terminal Execute outcome,
+including a refusal, a failure or an uncertain save. A valid signature
+identifies the signer and shows whether the receipt changed.
+
+To confirm a save, require a trusted signer and `outcome: verified` for
+the intended execution and target. `rolled_back_verified` confirms an undo.
+Demo keys and synthetic targets are for examples only.
+
+### Attach a Cloud receipt to a local run
+
+Set `OPENADAPT_EXECUTE_API_KEY` in the runner's environment. Supply the
+matching execution ID when you start the run or after it finishes.
 
 ```bash
-export OPENADAPT_EXECUTE_API_KEY=...
 openadapt flow run bundle --config deploy.yaml --cloud-execution-id EXECUTION_ID
 ```
 
-`openadapt flow attach-seal RUN_DIR --execution-id ID` adds Cloud's
-countersignature to a run that has already finished.
+For a finished run, use `openadapt flow attach-seal RUN_DIR --execution-id ID`.
+Both paths fetch the receipt from Cloud with an authenticated GET request.
+Flow 4.2.0 requires a locally `VERIFIED` run and a signed receipt for the
+same execution with outcome `verified` or `rolled_back_verified`. It stores
+the receipt as `execute_receipt` in the local `report.json`.
 
-| Check level | Source | Can Cloud countersign? |
+### How Execute confirms a save
+
+Execute requires Cloud tier 2 or 3 for a verified save. These tiers differ
+from [Flow verification tiers](../explanation/verification.md#how-strong-a-read-back-is).
+
+| Cloud tier | Source | Can this check establish a verified save? |
 |---|---|---|
 | 0 | The screen or OCR | No |
 | 1 | A second session's view of the application | No |
-| 2 | The system of record, such as its API or database | Yes |
+| 2 | An independent read from the app, such as its API | Yes |
 | 3 | A counterparty artifact, such as a payer status or a legal export | Yes |
 
 ## Check a write that something else made
 
-`verify-run` reads the system of record and decides whether a write that an
-agent, a script, or a person reported actually landed. It uses the same
-record checks as `run` and makes no model calls. It's a preview: the effect
-receipt format follows a draft specification and may change.
+Use `verify-run` to check a change made by an agent, script or person.
+It uses the same record checks as `run` and makes no model calls. The
+effect receipt format is still in preview.
 
 ```bash
 # Before the agent starts: read the store, so new rows can be told from old ones.
@@ -434,8 +465,7 @@ A verified token shows that the timestamp service signed this exact hash at
 its stated time. If the service's key and clock were sound, the receipt, its
 evidence digest, and its commitments existed by then and haven't changed.
 
-It doesn't prove that the write happened (the record check and Cloud's
-countersignature carry that), when the write happened, that the baseline came
+It doesn't prove that the write happened, when it happened, that the baseline came
 before the executor, or who asked for the timestamp. Revocation isn't checked
 offline.
 

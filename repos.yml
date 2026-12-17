@@ -4,7 +4,7 @@
 # Private product repositories remain in the registry for release-feed context but
 # opt out of public release-feed aggregation.
 # They intentionally do NOT set `doc_page`: the docs site presents a single
-# curated Ecosystem page (docs/ecosystem/index.md) rather than mirroring each
+# curated Packages page (docs/reference/packages.md) rather than mirroring each
 # repo's README, which drifts out of sync with the product. Add `doc_page:
 # packages/<name>.md` to an entry only if you want its README mirrored as a
 # published page.
@@ -33,13 +33,18 @@ repos:
         - path: packages/types/
           package: openadapt-types
           tag_prefix: openadapt-types-v
+        - path: packages/desktop/
+          package: openadapt-desktop
+          tag_prefix: openadapt-desktop-v
+        - path: packages/privacy/
+          package: openadapt-privacy
+          tag_prefix: openadapt-privacy-v
+        - path: packages/capture/
+          package: openadapt-capture
+          tag_prefix: openadapt-capture-v
 
-  # Flow, Agent, and Types live in the OpenAdapt monorepo under packages/.
-  # Each publishes to PyPI without a GitHub release, so the changelog reads the
-  # package's CHANGELOG.md. Their merged pull requests already appear in What's
-  # New under OpenAdapt, so these entries opt out of public_updates. The
-  # standalone openadapt-flow, openadapt-agent, and openadapt-types repositories
-  # are frozen.
+  # Package histories come from the monorepo. Their pull requests
+  # already appear under OpenAdapt in What's New.
   - name: openadapt-flow
     github: OpenAdaptAI/OpenAdapt
     category: core
@@ -59,16 +64,20 @@ repos:
     public_updates: false
 
   - name: openadapt-desktop
-    github: OpenAdaptAI/openadapt-desktop
+    github: OpenAdaptAI/OpenAdapt
     category: core
     changelog: true
+    changelog_file: packages/desktop/CHANGELOG.md
+    summaries:
+      v0.35.6: Updated the bundled license notices and cryptography dependency.
+      v0.35.5: Simplified the Desktop interface and receipt viewer.
+    public_updates: false
 
   - name: openadapt-agent
     github: OpenAdaptAI/OpenAdapt
     category: core
-    # packages/agent has no CHANGELOG.md yet, and the frozen repository has no
-    # releases. Agent changes ship in Flow and are listed in its changelog.
-    changelog: false
+    changelog: true
+    changelog_file: packages/agent/CHANGELOG.md
     public_updates: false
 
   - name: openadapt-ml
@@ -88,10 +97,16 @@ repos:
     category: core
     changelog: true
     changelog_file: packages/capture/CHANGELOG.md
+    summaries:
+      v1.2.1: Narration stays on the device. Recording stops if local capture is unavailable.
     public_updates: false
 
   - name: openadapt-privacy
-    github: OpenAdaptAI/openadapt-privacy
+    github: OpenAdaptAI/OpenAdapt
+    changelog_file: packages/privacy/CHANGELOG.md
+    summaries:
+      v1.1.1: The PHI scanner stops on errors and no longer requires pip.
+    public_updates: false
     category: library
     lifecycle: experimental
     changelog: true

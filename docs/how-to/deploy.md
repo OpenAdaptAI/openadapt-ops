@@ -6,19 +6,18 @@ description: >-
 
 # Deploy
 
-OpenAdapt runs as one Verified Execution Plane across three execution modes.
-The engine runs where the application is, and every mode enforces the same
-commit-boundary checks and signed Ed25519 receipts.
+Choose a runner that can reach the app and meets your data handling rules.
 
-| Execution mode | Where the runner lives | Use it when |
-|---|---|---|
-| **Local + 4B sidecar** | Your laptop, workstation, or offline VPC (`openadapt wrap` + optional [`Veto-4B-r6`](https://huggingface.co/OpenAdapt/openadapt-veto-4b-r6) ~3.15 GB VRAM sidecar) | Building workflows, local agent wrapping, or regulated / air-gapped data |
-| **OpenAdapt Hosted & BYOC Connector** | Self-serve cloud web runner (`$0.05/run` PAYG, `$79/mo` Builder, `$499/mo` self-managed dedicated runner, no PHI) or `openadapt connect` / `openadapt-flow connector` on your own machine | Shared workspaces, fleet receipts, phone approvals, and non-regulated web runs |
-| **Bring Your Own Sandbox** | Browserbase, E2B, Daytona, or Browser Use connected via `--cdp-url` + `OPENADAPT_CLOUD_KEY` | You already run cloud browser sandboxes and want commit-boundary verification + receipts |
+| Runner | When to use it |
+|---|---|
+| Local workstation or private network | Keep recordings and sensitive fields under your control. |
+| Managed Cloud browser | Run non-regulated web tasks without protected health information. |
+| Connected runner | Use Cloud for scheduling or review while the runner stays on your network. |
+| Remote browser sandbox | Your agent already runs in a separate test environment. |
 
-A run makes no outbound calls by default. Model grounding is off unless the
-deployment file sets `runtime.allow_model_grounding: true` or you pass
-`--allow-model-grounding`.
+Model grounding is off unless you set `runtime.allow_model_grounding: true`
+or pass `--allow-model-grounding`. The application, agent and any configured
+services can still use the network.
 
 ## On-premises, offline
 
@@ -108,37 +107,19 @@ openadapt flow push rec.sanitized --kind recording
 
 A bundle also needs `validate-hosted`, which binds the exact recording,
 bundle, policy, run report, and target to a one-time Cloud challenge before
-`push --kind bundle` accepts it. A run reports to Cloud only with `--report`,
-and that report has no screens, text, or field values.
+`push --kind bundle` accepts it. The `--report` option sends a summary. A connected runner
+can also send job callbacks and [failure signals](../security/subprocessors.md#what-runs-send-to-openadapt).
+Only staged actions go to the [Prepare queue](../cloud/prepare-queue.md).
 
-Stop alerts, the online receipt check, repair review, and the hosted run queue
-are described in [OpenAdapt Cloud](../cloud/index.md). Open Source local runs
-are `$0` under MIT. Cloud Self-Serve starts at `$0.05/run` PAYG
-(first 100/mo free), `$79/mo` Builder, and `$499/mo` for a self-managed
-dedicated runner (non-regulated web workflows only, no PHI). Managed
-Production starts at `$2,000/mo` (beginning with a `$5,000` 30-day pilot
-credited to Year 1) for zero-egress local or VPC software, a 48-hr UI-drift
-SLA, and a BAA. See [openadapt.ai/pricing](https://openadapt.ai/pricing).
+[Cloud](../cloud/index.md) adds shared sign-off, receipt review and
+audit retention. Review [commercial terms](../security/engagements.md#run-openadapt-yourself)
+and the [deployment boundary](../security/deployment-boundaries.md)
+before connecting a runner.
 
 ## Bring your own sandbox
 
-If your agents already run inside **Browserbase**, **E2B**, **Daytona**, or
-**Browser Use**, you don't need to migrate infrastructure. Attach OpenAdapt's
-verification layer over Chrome DevTools Protocol (`--cdp-url`) and set
-`OPENADAPT_CLOUD_KEY` so every run streams signed Ed25519 receipts and human
-approval gates to `app.openadapt.ai`:
-
-```bash
-export OPENADAPT_CLOUD_KEY="oa_live_..."
-openadapt wrap --cdp-url "wss://connect.browserbase.com?apiKey=..." -- <your-agent-command>
-```
-
-- **Zero agent rewrite:** Your agent keeps driving its existing Browserbase,
-  E2B, Daytona, or Browser Use session.
-- **Same commit boundary:** Before a state-changing click or submit, OpenAdapt
-  checks target identity, enforces approval gates, and signs the resulting
-  receipt (`agent_used`, `verifier_adapter`, SHA-256 digests).
-- **Shareable verification:** Each completed run publishes its public receipt
-  link to `https://app.openadapt.ai/r/<id>` without uploading screenshots or
-  clear field values. For provider-specific examples, see
-  [Verify agents in cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).
+For a remote browser, provide the connection through `OPENADAPT_CDP_URL`.
+Check the local replay report and reopen the record in the app. Flow
+4.2.0's [effect report](wrap.md#4-change-one-input-and-check-the-report)
+is incompatible with Cloud's receipt endpoint.
+See [cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).

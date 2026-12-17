@@ -6,133 +6,47 @@ description: >-
 
 # Connect an agent
 
-Your agent decides what to enter. OpenAdapt enters it in the app and checks
-that it saved. The OpenAdapt MCP server gives the agent each compiled
-workflow as one typed tool call. The agent sends inputs and gets back an
-outcome; it doesn't drive the screen, and by default it never sees recorded
-values or screens.
+Use the Model Context Protocol (MCP) server when you have a workflow
+and want the agent to supply inputs and receive an outcome. The local
+server exposes each workflow as a tool. By default, it keeps recordings
+and screenshots out of the response.
 
-The server runs over local stdio on the computer that can open the app. It
-needs Python 3.11 or 3.12 (`uvx --python 3.12` handles this automatically).
-OpenAdapt treats your agent as a black box with zero access to its weights; see
-[Black-box agent wrapping and the local 4B verifier sidecar](../explanation/local-verifier-sidecar.md)
-for how the optional local 4B verifier sidecar ([`Veto-4B-r6`](https://huggingface.co/OpenAdapt/openadapt-veto-4b-r6), `taint-guard`)
-stays completely separate from your calling agent. If your agent runs in
-Browserbase, Browser Use, E2B, Daytona, or a private VPC, see
-[Verify agents in cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).
+To let an agent drive the browser through OpenAdapt for one task, see
+[Wrap an agent](wrap.md). That path starts its own endpoint for each
+command. It needs no persistent client registration.
 
 ## Developer and integration map
 
-<figure class="oa-diagram-frame">
-<svg viewBox="0 0 980 265" role="img" aria-labelledby="oa-int-title oa-int-desc">
-  <title id="oa-int-title">OpenAdapt developer and agent integration map</title>
-  <desc id="oa-int-desc">AI coding agents (Claude Code, Cursor, Codex, Gemini CLI), Python scripts using openadapt.verify and @openadapt.jit, CLI operators, and OpenAdapt Desktop connect through the local MCP server (openadapt agent serve), standalone MCP server exports (openadapt mcpify and emit-mcp), or the verification ledger (openadapt verify serve) to drive web, Windows, macOS, Linux, RDP, and Citrix apps with verified receipts.</desc>
-  <defs>
-    <marker id="int-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" class="oa-svg-arrow-accent"/>
-    </marker>
-    <marker id="int-arr-v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
-      <path d="M0,1 L9,5 L0,9 z" class="oa-svg-arrow-verified"/>
-    </marker>
-  </defs>
-
-  <!-- Callers column -->
-  <g class="oa-svg-node">
-    <rect x="14" y="18" width="230" height="66" rx="10" class="oa-svg-panel"/>
-    <text x="28" y="42" font-size="10" class="oa-svg-accent">MCP CLIENTS</text>
-    <text x="28" y="61" font-size="13" class="oa-svg-title">Claude, Cursor, Codex</text>
-    <text x="28" y="76" font-size="10.5" class="oa-svg-muted">Gemini CLI · Desktop agents</text>
-  </g>
-
-  <g class="oa-svg-node">
-    <rect x="14" y="98" width="230" height="66" rx="10" class="oa-svg-panel"/>
-    <text x="28" y="122" font-size="10" class="oa-svg-accent">PYTHON SDK</text>
-    <text x="28" y="141" font-size="13" class="oa-svg-title">@openadapt.jit &amp; verify</text>
-    <text x="28" y="156" font-size="10.5" class="oa-svg-muted">Contract · begin_write · verify_write</text>
-  </g>
-
-  <g class="oa-svg-node">
-    <rect x="14" y="178" width="230" height="66" rx="10" class="oa-svg-panel"/>
-    <text x="28" y="202" font-size="10" class="oa-svg-accent">OPERATOR TOOLS</text>
-    <text x="28" y="221" font-size="13" class="oa-svg-title">CLI and desktop app</text>
-    <text x="28" y="236" font-size="10.5" class="oa-svg-muted">openadapt · desktop 0.35.0</text>
-  </g>
-
-  <!-- Arrows to bridge -->
-  <path d="M244,51 C278,51 282,86 312,86" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#int-arr)"/>
-  <path d="M244,131 L312,131" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#int-arr)"/>
-  <path d="M244,211 C278,211 282,184 312,184" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#int-arr)"/>
-
-  <!-- Local Bridge -->
-  <rect x="318" y="26" width="318" height="212" rx="12" class="oa-svg-panel-link"/>
-  <text x="334" y="50" font-size="10" class="oa-svg-accent">LOCAL EXECUTION &amp; VERIFICATION LAYER</text>
-  <g class="oa-svg-node">
-    <rect x="334" y="64" width="286" height="52" rx="8" class="oa-svg-panel"/>
-    <text x="346" y="85" font-size="12.5" class="oa-svg-title">MCP workflow server</text>
-    <text x="346" y="103" font-size="10.5" class="oa-svg-mono">openadapt agent serve · mcpify</text>
-  </g>
-
-  <g class="oa-svg-node">
-    <rect x="334" y="124" width="286" height="52" rx="8" class="oa-svg-panel"/>
-    <text x="346" y="145" font-size="12.5" class="oa-svg-title">Write verifier and ledger</text>
-    <text x="346" y="163" font-size="10.5" class="oa-svg-mono">openadapt verify serve · ledger</text>
-  </g>
-
-  <text x="334" y="204" font-size="11" class="oa-svg-muted">Idempotent request_id · approval gates</text>
-  <text x="334" y="221" font-size="11" class="oa-svg-muted">0 model calls on compiled replay</text>
-
-  <!-- Arrows to surfaces & receipts -->
-  <path d="M636,90 L702,90" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#int-arr)"/>
-  <path d="M636,176 L702,176" class="oa-svg-line-verified oa-svg-flow" marker-end="url(#int-arr-v)"/>
-
-  <!-- Surfaces -->
-  <g class="oa-svg-node">
-    <rect x="708" y="26" width="258" height="106" rx="12" class="oa-svg-panel"/>
-    <text x="724" y="50" font-size="10" class="oa-svg-accent">TARGET SURFACES</text>
-    <text x="724" y="72" font-size="13.5" class="oa-svg-title">Web and desktop apps</text>
-    <text x="724" y="93" font-size="11" class="oa-svg-muted">Browser (DOM / CDP) · API</text>
-    <text x="724" y="111" font-size="11" class="oa-svg-muted">Windows · macOS · Linux · RDP · Citrix</text>
-  </g>
-
-  <!-- Verified Output -->
-  <g class="oa-svg-node">
-    <rect x="708" y="146" width="258" height="92" rx="12" class="oa-svg-panel-verified"/>
-    <circle cx="950" cy="162" r="3.5" class="oa-svg-gate-dot oa-svg-dot-verified"/>
-    <text x="724" y="170" font-size="10" class="oa-svg-verified-txt">VERIFIED OUTCOMES</text>
-    <text x="724" y="191" font-size="13.5" class="oa-svg-title">Signed receipts</text>
-    <text x="724" y="211" font-size="11" class="oa-svg-muted">done · needs_review · not_sure_if_saved</text>
-    <text x="724" y="227" font-size="10.5" class="oa-svg-mono">No screens returned to agent</text>
-  </g>
-</svg>
-<figcaption class="oa-diagram-caption">
-  <span><strong>Integration surface:</strong> Turn any compiled web or desktop workflow into a typed MCP tool or verify arbitrary agent writes.</span>
-  <span><a href="../../reference/cli/#agents">Agent CLI options &rarr;</a></span>
-</figcaption>
+<figure class="oa-diagram-frame oa-map" aria-label="Four routes for an agent">
+<div class="oa-choices">
+<a class="oa-stage" href="../wrap/" data-command="openadapt wrap --task task.json -- COMMAND" data-input="JSON task, verifier, canary inputs and an MCP client" data-outcome="The agent uses a per-run endpoint. Only actions through its tools are checked."><strong>Wrap an agent</strong><small>Agent → browser tools</small></a>
+<a class="oa-stage" href="#try-the-sandbox" data-command="openadapt agent serve --sandbox-engine simulated" data-input="A workflow name, request ID and inputs" data-outcome="This command forces simulation. Check proof before interpreting the outcome."><strong>Call a workflow</strong><small>MCP client → program</small></a>
+<a class="oa-stage" href="#wrap-a-python-tool" data-command="openadapt.wrap(...)" data-input="A Python callable, expected change, read-back and identity constraints" data-outcome="Check the result of a tool you control. Configure trust before relying on signed results."><strong>Wrap a Python tool</strong><small>Callable → checked result</small></a>
+<a class="oa-stage" href="../../reference/receipts/#check-a-write-that-something-else-made" data-command="openadapt flow verify-run" data-input="Write record, expected fields and baseline from before the write" data-outcome="Read the configured record source after the external action. This cannot block the original click."><strong>Check an external write</strong><small>App → verifier</small></a>
+</div>
+<figcaption class="oa-diagram-caption">Choose by who controls the action. The first two routes drive a browser or a program. The other routes check a change made by your code.</figcaption>
 </figure>
 
-## Developer primitives
-
-Beyond `openadapt agent serve`, three primitives let you drop verified execution straight into existing Python and MCP codebases:
-
-- **`@openadapt.jit` (Python decorator):** Wrap a Python task function so the first run compiles a verified workflow and subsequent calls replay deterministically with zero model calls.
-- **`openadapt mcpify --from-compiled`:** Package a compiled workflow bundle as a typed MCP server tool ready for Claude Code, Cursor, Codex, or Gemini CLI. You can also export a single-file server script with `openadapt flow emit-mcp bundle --out server.py`.
-- **Starter Skills Registry:** Browse pre-built, schema-typed starter skills at [app.openadapt.ai/registry](https://app.openadapt.ai/registry) and verify arbitrary agent writes in Python with `Contract`, `begin_write`, and `verify_write` from `openadapt.verify` (or `openadapt verify serve` for MCP clients).
+Use `openadapt setup --dry-run` to preview client settings. To run your
+own workflow, [serve a bundle](#serve-your-own-workflows) or
+[package it for a client](../reference/cli.md#agents). For a remote
+browser, see [Cloud sandboxes and private VPCs](verify-cloud-sandboxes.md).
 
 ## Try the sandbox
 
-The sandbox has one workflow, `add_triage_note`, on MockMed, a synthetic
-clinic app. It needs no account. In Claude Code, register the server:
+The default `--sandbox-engine auto` uses Flow when available and simulates
+otherwise. Choose an engine explicitly to test the client or
+[run MockMed locally](#run-mockmed-locally).
+
+To test the `add_triage_note` workflow without opening any application,
+register the simulated server in Claude Code.
 
 ```bash
-claude mcp add --scope user openadapt -- uvx --python 3.12 openadapt-agent serve
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from openadapt-agent==2.3.0 openadapt-agent serve --sandbox-engine simulated
 ```
 
-This only registers the server. It prints `Added stdio MCP server openadapt
-... to user config` and nothing else. Claude Code starts the server the next
-time you run `claude`. `--scope user` makes it available in every folder;
-without it, Claude Code saves it for the current folder only.
-
-Then:
+Claude Code starts the server the next time you run `claude`.
+`--scope user` makes it available in every folder.
 
 1. Run `claude`.
 2. Optional: type `/mcp` to check that `openadapt` is connected.
@@ -153,23 +67,29 @@ The agent calls `list_workflows`, then `run_workflow`. The result includes:
 }
 ```
 
+This `done` result is simulated. No note was saved.
+
 Add `sandbox_case` to the inputs to see each outcome. The tool's input
 schema lists every case, among them `normal`, `duplicate_record`,
 `timeout_after_save`, and `app_offline`. Use a new request id for each try. A used id returns the
 earlier result, or `did_not_run` with `request_id_conflict` if the inputs
 changed.
 
-This sandbox simulates each run. To have the engine drive MockMed in a
-hidden browser, install the `tutorial` extra instead, then restart `claude`:
+### Run MockMed locally
+
+To drive the synthetic clinic in a hidden browser, replace the simulated
+server and restart `claude`. Use a fresh request ID. The `flow` setting requires
+the engine to be installed. If MockMed fails to start, Flow 4.2.0 can
+still switch to simulation. Check `proof` on every result.
 
 ```bash
-claude mcp remove openadapt
-claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]' openadapt-agent serve
+claude mcp remove --scope user openadapt
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]==2.3.0' openadapt-agent serve --sandbox-engine flow
 ```
 
-The first run records the workflow once, so it can return `running`; the
-agent then calls `get_run`. A run that passes returns `done` with
-`"proof": "local"`.
+The first run records the workflow. If it returns `running`, call
+`get_run`. Look for `"proof": "local"` and `"outcome": "done"` to confirm
+a save in MockMed.
 
 For any client that reads an `mcpServers` file, such as Claude Desktop or
 Cursor:
@@ -179,11 +99,51 @@ Cursor:
   "mcpServers": {
     "openadapt": {
       "command": "uvx",
-      "args": ["--python", "3.12", "openadapt-agent", "serve"]
+      "args": [
+        "--python", "3.12",
+        "--from", "openadapt-agent[tutorial]==2.3.0",
+        "openadapt-agent", "serve",
+        "--sandbox-engine", "flow"
+      ]
     }
   }
 }
 ```
+
+## Wrap a Python tool
+
+With the [released CLI environment](wrap.md#1-install-the-released-cli)
+active, run this in Python. It writes only to a temporary directory. The
+caller pins the record ID before the call and reads the file again afterward.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import openadapt
+
+with TemporaryDirectory() as folder:
+    record = Path(folder) / "P1.txt"
+
+    def save(patient, note):
+        (Path(folder) / f"{patient}.txt").write_text(note, encoding="utf8")
+
+    checked_save = openadapt.wrap(
+        save,
+        pinned={"patient": "P1"},
+        check=lambda result: record.read_text(encoding="utf8") == "Follow-up",
+        signing_key=False,
+    )
+    checked_save(patient="P1", note="Follow-up")
+    receipt = checked_save.last_receipt
+    print(receipt.outcome, receipt.checked_how, receipt.signed)
+```
+
+`caller_check` means OpenAdapt ran your check. It cannot establish what
+your function actually read. This example explicitly disables signing.
+For a signed receipt, omit `signing_key=False` and provision a trusted
+signing key first. Without a key the SDK can return a digest alone.
+See the [Python wrapper](https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/openadapt/wrap_sdk.py)
+and [receipt trust](../reference/receipts.md#who-signed-it).
 
 ## Serve your own workflows
 
@@ -210,14 +170,18 @@ The agent can't change `--url`, `--config`, `--policy`, `--timeout`, or
 
 ## The four outcomes
 
+Check `proof` first. If it is `simulated`, no application opened. Report a
+simulation even when `outcome` is `done`. A local MockMed run changes only
+the synthetic clinic.
+
 | `outcome` | What happened | What the agent does next |
 |---|---|---|
-| `done` | Saved, and the record check confirmed it | Mark the request complete. Don't send it again. |
+| `done` | On a real run, the record check confirmed the save | Report completion only for the application that ran. Don't send it again. |
 | `needs_review` | Stopped before a save, waiting for a decision. Nothing was written, unless `record_changed` is `unknown`. | Don't start the work again. Call `get_run` later. |
 | `not_sure_if_saved` | A save may have gone through, but it wasn't confirmed | Never retry. A person checks the record. |
 | `did_not_run` | This call wrote nothing | If `safe_to_retry` is true, fix the cause and resend the same request. |
 
-Only `done` means the save was confirmed. Never summarize a halt as success
+Never summarize a halt as success
 when you report back to a person. While a run is still going, `outcome` is
 `running`; call `get_run` until it changes. Branch on `outcome` and `safe_to_retry`. `next_step` is a fixed
 code: `none`, `call_get_run`, `wait_for_person`, `check_record`,
@@ -309,7 +273,7 @@ text. The agent can't change any of them.
 | `--windows-agent-url URL` | With `--authoring`: record a native Windows app through the Windows agent server. The token comes from `OAFLOW_AGENT_TOKEN`. |
 | `--remote-window APP`, `--citrix`, `--remote-window-title TITLE` | With `--authoring`: record in an RDP or Citrix client window, from pixels |
 | `--authoring-screens off`, `scrubbed`, or `unscrubbed` | With `--authoring`: whether the agent may see the pinned window. `scrubbed` removes identifiers first and shares nothing if that fails. Default `off`. |
-| `--sandbox-engine auto`, `flow`, or `simulated` | Whether the sandbox drives MockMed in a hidden browser (`flow`, needs the `tutorial` extra) or simulates it |
+| `--sandbox-engine auto`, `flow`, or `simulated` | The default `auto` selects `flow` when available and `simulated` otherwise. |
 | `--allow-protected-export` | Sends recorded values, reports, and output to the agent. See [Security](#security). |
 | `--allow-model-grounding` | Allows a configured model grounder; screenshots can leave the computer |
 | `--allow-url-override` | Lets callers pass a `url` per call |
@@ -347,8 +311,8 @@ values, so keep that copy as private as the recording.
 
 A web chat can't start a server on your computer. To record from one:
 
-1. On [openadapt.ai](https://openadapt.ai/#job-box), type the job under
-   **What job do you want to automate?** and click **Get a job page**.
+1. Open [Create a workflow brief](https://openadapt.ai/#job-box), describe
+   the job and create the brief.
 2. On the job page, click **Connect this computer**. Its **Open OpenAdapt**
    link is the runner link (`openadapt://runner?pack=...&bind=oab_...`). It
    opens OpenAdapt Desktop if you have it. The link works once and expires

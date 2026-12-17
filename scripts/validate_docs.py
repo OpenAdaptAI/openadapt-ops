@@ -9,6 +9,7 @@ import yaml
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
+import check_docs_links  # noqa: E402
 import check_private_names  # noqa: E402
 import flow_cli_reference  # noqa: E402
 
@@ -17,19 +18,19 @@ DOCS_DIR = ROOT / "docs"
 MKDOCS_FILE = ROOT / "mkdocs.yml"
 
 REQUIRED_PUBLIC_PAGES = {
-    # The home page routes developers and reviewers, states the demonstration
-    # model plainly, and points at the live release status and the limits.
+    # The home page routes developers and reviewers, states the harness
+    # purpose plainly, and points at the live release status and the limits.
     "index.md": (
-        "one or more demonstrations",
+        "The computer-use agent harness for regulated work.",
         "tutorials/quickstart.md",
         "how-to/connect-an-agent.md",
         "security/release-integrity.md",
         "explanation/limits.md",
     ),
-    # Fault-first onboarding: the first run shows a refused false success.
+    # The install-free sample shows when a person needs to check the record.
     "tutorials/quickstart.md": (
         "pip install",
-        "--break-it",
+        "uvx --python 3.12 openadapt@latest quickstart",
         "RECONCILIATION_REQUIRED",
     ),
     "how-to/connect-an-agent.md": (
@@ -466,12 +467,17 @@ def run_mkdocs_build(strict=False):
     result = subprocess.run(
         cmd, capture_output=True, text=True, cwd=str(ROOT), check=False
     )
-    # Clean up
     site_dir = ROOT / "_site_check"
-    if site_dir.exists():
-        import shutil
-        shutil.rmtree(site_dir)
-    return result.returncode == 0, result.stdout + result.stderr
+    try:
+        if result.returncode:
+            return False, result.stdout + result.stderr
+        # Diagram links live in data-guide until JavaScript builds the panel.
+        errors = check_docs_links.check(site_dir)
+        return not errors, "\n".join(errors) if errors else result.stdout + result.stderr
+    finally:
+        if site_dir.exists():
+            import shutil
+            shutil.rmtree(site_dir)
 
 
 def validate():
@@ -494,7 +500,7 @@ def validate():
     # Run mkdocs build
     success, output = run_mkdocs_build(strict=True)
     if not success:
-        issues.append(f"mkdocs build --strict failed:\n{output}")
+        issues.append(f"mkdocs build --strict or internal link check failed:\n{output}")
 
     if issues:
         print(f"Validation found {len(issues)} issue(s):")

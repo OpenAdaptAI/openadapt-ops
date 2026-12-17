@@ -1,14 +1,21 @@
 ---
 description: >-
-  What OpenAdapt has been tested on, on which surface, and how, with the
-  retained report for each result.
+  Test results and source reports for browser, desktop, RDP and Citrix runs.
 ---
 
 # Evidence
 
-This page lists what has been tested and how. The systems OpenAdapt has been
-validated on, and its engineering limits, are in
-[Limits](../explanation/limits.md#validated-on).
+Each report covers the named task and environment. See
+[Limits](../explanation/limits.md#validated-on) before applying a result to
+your workflow.
+
+## Duplicate submissions
+
+In a scripted test across four applications, static CommitJIT verified
+23 of 32 commits and produced no duplicates. The comparison method checked
+the record and escalated without retrying. It verified 8 of 32 commits and
+produced 8 duplicates. Duplicate counts alone don't measure silent errors.
+[Read the experiment and its limitations in version 3 of the paper](https://arxiv.org/abs/2611.39728v3).
 
 ## Surfaces
 
@@ -16,15 +23,17 @@ validated on, and its engineering limits, are in
 |---|---|---|
 | Web | Required CI and field runs | The full pipeline on every CI build, plus third-party OpenEMR and openIMIS runs on test copies with synthetic data |
 | macOS desktop | Counted trials | 3 of 3 TextEdit runs with exact file contents checked; refused a case with two matching windows without changing either file |
-| Windows desktop | Counted trials | 3 of 3 WinForms runs with the saved rows confirmed in SQLite; 3 of 3 refusals for stale and ambiguous targets |
+| Windows desktop | Counted trials | 3 of 3 WinForms runs completed. OpenAdapt refused 3 of 3 stale targets and 3 of 3 ambiguous targets. |
 | Linux desktop | Required CI and counted trials | A real GTK3 workflow in CI: three confirmed saves, three refusals for an ambiguous target, three for a stale one |
 | RDP | Counted trials | 3 of 3 runs over a real network into Windows 11 through the Aardwolf client, with the files checked through guest tools |
 | Citrix | Required CI and a stand-in | 3 normal and 3 drift runs on a Citrix stand-in with no web page structure, driven from pixels |
 
-The detail and the retained reports for each row:
+These reports describe specific lab setups. In your app, check the form
+closed without an error and the saved values are visible. Reopen the
+record when needed. See [How verification works](../explanation/verification.md).
 
-**Windows.** The counted `20260717-candidate-56759c8-v2` WinForms run
-completed 3/3 trials, an independent SQLite read confirmed 3/3 saves, and
+**Windows lab.** The counted `20260717-candidate-56759c8-v2` WinForms run
+completed 3/3 trials. In this test fixture an independent SQLite read confirmed 3/3 saves. The
 stale-target and ambiguous-target controls each refused 3/3, with 0 silent
 incorrect successes, 0 over-halts, and 0 model calls. The report also keeps
 earlier diagnostic runs that were rejected; they aren't counted. It covers
@@ -89,12 +98,15 @@ testing. None is a customer workflow.
 
 ## The managed runner
 
-The managed browser runner installs a pinned engine release.
-As of 2026-10-17, the managed runner's runtime manifest pins Flow 1.34.0
-at release commit `30fc60e55778a0e0f92b9776117cafcfe2512249`, wheel SHA-256
-`56d32818989cb3a92830080ead39e10b08718c55e00988117f22cbfeaac98854`, and sdist
-SHA-256 `a941a70015fe91897e655bfc9bf83e6cf8fbcf8bd4e4c7206ffb133c505203f8`.
-This value is read from OpenAdapt Cloud's source config and does not query the
-live service. Runs on your own computer use whatever version you install.
+As of 2026-12-16, the Cloud runner's runtime manifest pins Flow 4.1.0
+at release commit `02aa6887b25ce21eb5000f4f2a9c08c0018204a9`.
+
+- Wheel SHA-256 `c1ea3374adf4ae788a36824d33e1384c359a051db690da05c825fb8c1b79e365`
+- Source archive SHA-256 `d3f411f2d4794263b00554e72d228fb69ff0ea5616773d10b7e591eba5813df9`
+
+These pins come from the source configuration in `runner/runtime-version.json`.
+Check the deployed version
+separately. Local runs use the version you install.
+
 The managed runner is only for browser workflows; desktop, RDP, and Citrix
 runs happen on a runner you control.

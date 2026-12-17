@@ -1,9 +1,45 @@
-/* Chosen website palette on Material's existing light/dark controls. */
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: url("vendor/jetbrains-mono/JetBrainsMono-Variable.woff2") format("woff2");
+}
+
+/* Keep flags such as --url legible as two hyphens. */
+code, kbd, pre { font-variant-ligatures: none; }
+
+/* Site-v3 adjusts the shared semantic roles. Keep the licensed snapshots intact. */
+:root, [data-md-color-scheme="slate"] {
+  --oa-text: #edf2fa;
+  --oa-text-muted: #9fb0c9;
+  --oa-surface: #0b111d;
+  --oa-surface-raised: var(--oa-surface);
+  --oa-surface-sunken: #080d17;
+  --oa-border: rgba(148, 179, 224, 0.16);
+  --oa-action: #2e66d6;
+  --oa-action-hover: #326cdc;
+  --oa-pointer: var(--oa-verified);
+}
+[data-md-color-scheme="default"] {
+  --oa-canvas: #f7f9fc;
+  --oa-surface: #ffffff;
+  --oa-surface-sunken: #eef3fa;
+  --oa-border: rgba(15, 23, 34, 0.12);
+  --oa-text-muted: #42526b;
+  --oa-action: var(--oa-link);
+  --oa-action-hover: var(--oa-link-hover);
+  --oa-pointer: var(--oa-text);
+  --oa-verified: #0d8a5f;
+}
+
 /* Material sets the scheme on body. The root controls viewport scrollbars. */
 html:has(> body[data-md-color-scheme="default"]) { color-scheme: light; }
 html:has(> body[data-md-color-scheme="slate"]) { color-scheme: dark; }
 
 :root, [data-md-color-scheme] {
+  --oa-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --oa-on-action: #ffffff;
   --oa-ground: var(--oa-canvas);
   --oa-panel: var(--oa-surface-raised);
   --oa-sunken: var(--oa-surface-sunken);
@@ -23,6 +59,19 @@ html:has(> body[data-md-color-scheme="slate"]) { color-scheme: dark; }
   --oa-display-font: var(--oa-font-display);
   --oa-body-font: var(--oa-font-body);
   --oa-mono-font: var(--oa-font-mono);
+  --md-code-bg-color: var(--oa-surface-sunken);
+  --md-code-fg-color: var(--oa-text);
+  --md-code-hl-comment-color: var(--oa-text-muted);
+  --md-code-hl-string-color: var(--oa-verified-strong);
+  --md-code-hl-name-color: var(--oa-text);
+  --md-code-hl-special-color: var(--oa-reconcile);
+  --md-code-hl-number-color: var(--oa-stopped-strong);
+  --md-code-hl-function-color: var(--oa-link);
+  --md-code-hl-constant-color: var(--oa-link);
+  --md-code-hl-keyword-color: var(--oa-link);
+  --md-code-hl-operator-color: var(--oa-text-muted);
+  --md-code-hl-punctuation-color: var(--oa-text-muted);
+  --md-code-hl-generic-color: var(--oa-text-muted);
   --md-text-font: var(--oa-font-body);
   --md-code-font: var(--oa-font-mono);
   --md-primary-fg-color: var(--oa-surface);
@@ -39,6 +88,3 @@ html:has(> body[data-md-color-scheme="slate"]) { color-scheme: dark; }
   --md-footer-bg-color: var(--oa-surface);
   --md-footer-bg-color--dark: var(--oa-surface-sunken);
 }
-.md-header, [data-md-color-scheme="default"] .md-header { background: var(--oa-header-bg); color: var(--oa-text); }
-[data-md-color-scheme] .md-typeset .md-button--primary { background: var(--oa-action); border-color: var(--oa-action); color: var(--oa-on-action); border-radius: var(--oa-radius-action); }
-[data-md-color-scheme] .md-typeset .md-button--primary:hover { background: var(--oa-action-hover); border-color: var(--oa-action-hover); color: var(--oa-on-action); }

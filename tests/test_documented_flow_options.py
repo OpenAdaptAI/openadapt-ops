@@ -31,6 +31,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 from flow_cli_reference import FLOW_VERSION, SNAPSHOT as FIXTURE  # noqa: E402
 
+KERNEL_FIXTURE = ROOT / "tests/fixtures/kernel_cli.json"
 AGENT_FIXTURE = ROOT / "tests/fixtures/agent_cli.json"
 REQUIREMENTS = ROOT / "cli-reference/requirements.txt"
 
@@ -38,11 +39,8 @@ REQUIREMENTS = ROOT / "cli-reference/requirements.txt"
 # may show them only where it labels them as unreleased; each entry names the
 # page that does. Remove an entry when the release that ships it is pinned.
 UNRELEASED_OPTIONS: dict[str, set[str]] = {}
-# Subcommands that exist on OpenAdapt `main` but not in the pinned release,
-# with their long options. `encrypt` is the new name of `seal` (the receipt
-# rename, openadapt-internal#265). Remove an entry when the release that ships
-# it is pinned.
-UNRELEASED_COMMANDS: dict[str, set[str]] = {"encrypt": {"--out"}}
+# Remove preview commands from this list once the pinned parser includes them.
+UNRELEASED_COMMANDS: dict[str, set[str]] = {}
 # Flow rewrites `qualify <bundle> ...` to `qualify campaign <bundle> ...`
 # (`_qualify_default_form`), so that form takes the campaign's options.
 DEFAULT_SUBCOMMANDS = {"qualify": "qualify campaign"}
@@ -86,7 +84,7 @@ def _doc_pages() -> list[Path]:
 
 
 def _code_snippets(text: str) -> list[tuple[int, str]]:
-    """Return (line number, code) for fenced lines and inline code spans."""
+    """Read fenced code, inline spans and commands shown in diagram panels."""
     snippets: list[tuple[int, str]] = []
     in_fence = False
     pending = ""
@@ -106,6 +104,7 @@ def _code_snippets(text: str) -> list[tuple[int, str]]:
             pending = ""
             continue
         snippets.extend((number, span) for span in _INLINE.findall(line))
+        snippets.extend((number, command) for command in re.findall(r'data-command="([^"]+)"', line))
     return snippets
 
 
@@ -236,3 +235,49 @@ def test_documented_agent_commands_use_only_shipped_options() -> None:
         for problem in _problems(text, global_options, commands, _AGENT_COMMAND, {}):
             problems.append(f"{page.relative_to(ROOT)} {problem}")
     assert problems == [], "\n".join(problems)
+
+
+def test_kernel_examples_use_the_standalone_parser_and_matching_inputs() -> None:
+    version = _pins()["openadapt-kernel"]
+    snapshot = json.loads(KERNEL_FIXTURE.read_text())
+    assert snapshot["version"] == version
+    for page in ("guides/openadapt-kernel.md", "reference/packages.md"):
+        text = (DOCS / page).read_text()
+        assert f"python -m pip install 'openadapt-kernel[browser]=={version}'" in text
+        assert "openadapt[kernel]" not in text
+
+    guide = (DOCS / "guides/openadapt-kernel.md").read_text()
+    pattern = re.compile(r"^openadapt-kernel\s+(.*)$")
+    commands = _flow_commands(guide, pattern)
+    assert {args[0] for _, _, args in commands} >= {
+        "shadow-sync", "qualify", "run", "serve-mcp", "verify-receipt",
+    }
+    assert not _problems(guide, *_cli(KERNEL_FIXTURE), pattern, {})
+    assert "--evidence recordings/run_1/extension_evidence.jsonl" in guide
+    assert "--dossier recordings/run_1/dossier.json" in guide
+    assert guide.index("## Verify an existing signed receipt") < guide.index("verify-receipt")
+
+
+def test_wrap_guide_distinguishes_preview_from_released_flow():
+    released = (DOCS / "how-to/wrap.md").read_text()
+    preview = (DOCS / "how-to/run-0-preview.md").read_text()
+    assert "(run-0-preview.md)" in released
+    assert "570d10d2294e5f7f02b3c2afc844c4e240eef7f8" in preview
+    for path in _doc_pages():
+        if path.name != "run-0-preview.md":
+            assert not re.search(r"openadapt wrap (?:--url|init|pin)\b", path.read_text()), path
+    assert f"Flow {FLOW_VERSION}" in released
+    assert "openadapt wrap --task task.json" in released
+    assert "openadapt wrap --help" in released
+    assert "openadapt wrap --url" in preview
+    assert "openadapt wrap init" in preview
+    assert "openadapt wrap pin" in preview
+    assert "`verified: false`" in preview
+    assert "`SCREEN_TASK_ATTENDED_ONLY`" in preview
+
+
+def test_wrap_recovery_is_consistent_across_entry_points():
+    for page in ["how-to/wrap.md", "how-to/troubleshoot.md", "reference/outcomes.md"]:
+        guide = (DOCS / page).read_text()
+        assert "`APP_UNREACHABLE`" in guide
+        assert "`RECONCILIATION_REQUIRED`" in guide

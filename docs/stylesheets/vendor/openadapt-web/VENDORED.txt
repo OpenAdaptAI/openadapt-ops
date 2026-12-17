@@ -1,5 +1,5 @@
-Vendored design tokens — canonical source is OpenAdaptAI/openadapt-web
-======================================================================
+OpenAdaptAI/openadapt-web design tokens
+======================================
 
 openadapt-web owns the OpenAdapt design tokens. styles/tokens.json there is the
 single source of truth for palette, type scale, spacing, radii, elevation, and
@@ -30,12 +30,10 @@ Changing a token
 What the docs theme adds on top
 -------------------------------
 
-mkdocs.yml loads tokens.css first, then docs/stylesheets/brand.css. brand.css
-maps the canonical tokens onto the Material for MkDocs variables and defines
-only what Material needs and the canonical set does not carry: the slate
-scheme's chrome tones, and a few component tints. Every colour there is
-derived from a canonical token with var() or color-mix(). brand.css never
-redefines a canonical colour token, and a test enforces that.
+mkdocs.yml loads tokens.css and the shared semantic theme first.
+The local stylesheets/semantic-theme.css maps the site-v3 palette and fonts
+to Material variables. The layout in brand.css uses these roles without
+redefining the upstream tokens.
 
 What enforces this
 ------------------
@@ -48,4 +46,4 @@ What enforces this
   recorded palette family is not cool.
 - `python scripts/vendor_design_tokens.py --check` runs in CI with network
   access. It fails when a vendored copy differs from the canonical file on
-  openadapt-web@main — that is, when the surfaces have drifted apart.
+  openadapt-web@main.

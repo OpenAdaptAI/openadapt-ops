@@ -9,6 +9,14 @@ uv sync --locked --extra dev
 
 ## Docs build checks
 
+### `check_docs_links.py`
+
+After `mkdocs build --strict`, run `python scripts/check_docs_links.py`
+to check the rendered HTML offline. It follows internal page and asset
+references, including the SVG `data-guide` links that become clickable
+when the diagram script runs. A missing file or fragment returns exit 1.
+The same check runs as part of `validate_docs.py`.
+
 ### `flow_cli_reference.py`: the command reference follows the Flow release
 
 `docs/reference/flow-commands.md` is generated from the argparse parser of the

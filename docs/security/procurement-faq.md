@@ -10,31 +10,31 @@ do.
 ## Buying
 
 **What does it cost?**
-See the [pricing page](https://openadapt.ai/pricing). The engine is free to
-run on your own computers.
+[Compare plans and test fees](engagements.md#run-openadapt-yourself).
+The local MIT harness costs $0.
 
-**What do we get from a qualification sprint?**
-A signed go or no-go decision for one workflow, with the evidence behind it.
-See [Engagements](engagements.md).
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
 
-**Does a sprint fee count toward production?**
-Only if your written proposal says so.
+**What does an acceptance test cover?**
+Compare one implementation or two candidates with staff on the same
+cases. See [scope and fees](engagements.md). There is no automatic credit
+toward the first year. [Book a workflow test](https://openadapt.ai/book).
 
 ## License and lock-in
 
 **What license is the software under?**
-The engine, recorder, agent, and launcher are MIT-licensed and public. The
-hosted service is proprietary. Bundles and evidence produced for you are
-yours.
+The [MIT license](../reference/packages.md#what-the-mit-license-covers)
+covers the local harness, masking code and receipt verifier. Portal Packs,
+customer procedures, Cloud and fleet services are commercial.
 
 **What happens if we stop paying?**
 The engine keeps running on your computers. You lose the hosted services and
 support. There is no license key that turns it off.
 
-**Can we run everything ourselves?**
-Yes, including fully offline deployments. See
-[Deployment boundaries](deployment-boundaries.md) and
-[Deploy](../how-to/deploy.md).
+**Can we run offline?**
+Yes. The local harness can run offline when the app and any dependencies
+are available locally. Hosted sign-off needs Cloud connectivity.
+See [Deployment boundaries](deployment-boundaries.md).
 
 ## Security and compliance
 
@@ -46,7 +46,7 @@ See [Security assurance](index.md#security-assurance).
 
 **Will you sign a BAA or process patient data in your cloud?**
 The managed cloud runner is for data that isn't regulated. Workflows with
-patient data run inside a boundary you control, where that data stays.
+patient data run inside a boundary you control. Review application and model destinations before use.
 HIPAA readiness is underway, and a BAA is decided per engagement.
 
 **Has OpenAdapt been penetration tested?**
@@ -63,7 +63,7 @@ See [Subprocessors](subprocessors.md). A fully local deployment uses none at
 run time.
 
 **How do we audit what it did?**
-Every run writes a readable report and a machine-readable one: which record
+A Flow workflow run writes a readable report and a machine-readable one: which record
 was checked, what each record check found, any repairs, model calls, and why
 it stopped. On-premises deployments add an append-only, hash-chained audit
 log. See [Files and evidence](../reference/artifacts.md).
@@ -71,37 +71,30 @@ log. See [Files and evidence](../reference/artifacts.md).
 ## Operation
 
 **Does a person approve every save?**
-Not necessarily. Each workflow is certified and admitted once before it runs
-in production. Separately, the approval mode decides whether a run pauses
-before each save: `openadapt flow run` pauses (`each_item`) unless the
-deployment chooses another mode. Runs dispatched from OpenAdapt Cloud don't
-pause per save; they
-rely on certification, the right-record check, and the record check, and
-stop when any of them can't confirm. See
-[Verification](../explanation/verification.md#how-a-save-is-approved).
+The default `openadapt flow run` mode is `each_item`. Check the actual
+[approval mode](../explanation/verification.md#how-a-save-is-approved)
+in the run report. Cloud-dispatched Flow jobs use `not_gated`. Workflows
+that stage actions for [Prepare](../cloud/prepare-queue.md) hold those
+actions until a reviewer decides.
 
 **What is a receipt? Is it a clinician's signature?**
-A receipt is a signed, itemized record of one run: what it changed, how each
-change was checked, and who signed it. It doesn't grade the run. It isn't a
+A signed run receipt records the reported outcome and checks. A valid
+signature can accompany a stop or an uncertain save. It doesn't grade the run. It isn't a
 signature by a person, and it doesn't make OpenAdapt the legal actor. See
 [Receipts](../reference/receipts.md).
 
 **What if it gets something wrong without noticing?**
-The acceptance target is zero runs that report success while the record
-disagrees. Each consequential change is checked on a four-level ladder
-(`system_of_record`, `separate_session`, `reopened`, or bounded `same_screen`
-under `Standard`; `separate_session` or `system_of_record` under `Regulated`),
-every report and receipt records `checked_how`, and anything other than a
-confirmation stops the run. Your numbers come from
-your own qualification.
+A check covers only the declared fields. Reopen the record in the app and
+compare the fields your staff normally review. Use independent sessions
+and staff spot-checks when evaluating a workflow.
 
 **What are the known limits?**
 See [Limits](../explanation/limits.md).
 
 **Can another tool, such as Copilot or Power Automate, do the clicking?**
-OpenAdapt is built to run the steps itself, so that it can check the record
-before acting and read the save back after. Ask about your setup during
-scoping.
+An [agent](../how-to/wrap.md) can use OpenAdapt's browser tools. If
+another program submits a change itself, define a separate
+[check for that write](../reference/receipts.md#check-a-write-that-something-else-made).
 
 **What support and requalification do we get?**
 The production agreement sets the support channel, response targets, what

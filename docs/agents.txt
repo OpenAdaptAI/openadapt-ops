@@ -1,36 +1,58 @@
 # OpenAdapt docs: agents.txt
 
-> OpenAdapt runs a compiled, tested workflow in an application that has no usable API, checks the right record is open before each save, and reads each save back. Healthy runs make no model calls. Never summarize a halt as success.
+> OpenAdapt checks what browser and desktop agents save. Never summarize a halt as success.
+
+Start with `uvx --python 3.12 openadapt@latest quickstart`.
+Use the [wrap guide](https://docs.openadapt.ai/how-to/wrap/) for released JSON tasks and the Run 0 preview.
+In the preview, fix connectivity before retrying `APP_UNREACHABLE`. On `RECONCILIATION_REQUIRED`, have a person reopen the record before any retry.
+Flow 4.2.0 wrapper replays can produce unsigned local effect reports. For signed Flow runs, check the signature with `openadapt verify RUN_DIR` and read the outcome separately.
 
 Site-wide contract: https://openadapt.ai/agents.txt
 Connect an agent: https://docs.openadapt.ai/how-to/connect-an-agent/
-Run outcomes: https://docs.openadapt.ai/reference/outcomes/
 
 ## Connect
 
-Sandbox (no real application):
+The default `--sandbox-engine auto` runs Flow when available and simulates otherwise. Register one of these servers in Claude Code, then restart the client.
 
-```
-claude mcp add --scope user openadapt -- uvx --python 3.12 openadapt-agent serve
-```
+### Simulate without opening an application
 
-This only registers the server. Claude Code starts it at the next `claude` session. Then ask it to run the sandbox workflow `add_triage_note` with a made-up note and a request id.
-
-The real engine driving the synthetic MockMed app:
-
-```
-claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]' openadapt-agent serve
+```bash
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from openadapt-agent==2.3.0 openadapt-agent serve --sandbox-engine simulated
 ```
 
-Your own compiled workflows: `openadapt agent serve --mode production --bundles DIR --runs-dir RUNS --config deploy.yaml`.
+### Run MockMed locally
+
+```bash
+claude mcp add --scope user openadapt -- uvx --python 3.12 --from 'openadapt-agent[tutorial]==2.3.0' openadapt-agent serve --sandbox-engine flow
+```
+
+If MockMed fails to start, even `--sandbox-engine flow` can return simulated results. Check `proof` on every call.
+
+Ask the agent to run `add_triage_note` with a made-up note and a new request ID.
+
+### Serve your own workflows
+
+```bash
+openadapt agent serve --mode production --bundles DIR --runs-dir RUNS --config deploy.yaml
+```
 
 ## Outcomes
 
-MCP `outcome`: `done` | `needs_review` | `not_sure_if_saved` | `did_not_run`, and `running` while a run is in progress. Branch on `outcome`, `next_step`, and `safe_to_retry`. Reuse the same `request_id` when you retry a call.
+Check `proof` first. If it is `simulated`, no application opened. Report a
+simulation even when `outcome` is `done`. A local MockMed run changes only
+the synthetic clinic.
 
-Engine `transaction_outcome`: `VERIFIED` | `HALTED_BEFORE_EFFECT` | `RECONCILIATION_REQUIRED` | `REJECTED_POLICY` | `CANCELED` | `FAILED_PLATFORM` | `COMPLETED_UNVERIFIED` | `ROLLED_BACK`.
+For an application run, read the MCP `outcome`, `next_step` and `safe_to_retry` together.
 
-`done` means every declared check passed at or above the profile's and workflow's `minimum_readback` (`system_of_record`, `separate_session`, `reopened`, or bounded `same_screen` under Standard; `separate_session` or `system_of_record` under Regulated), with `checked_how` naming the level reached. A halt is not success. `not_sure_if_saved` (`RECONCILIATION_REQUIRED` or a check below `minimum_readback`) means a change may have happened without meeting the required check level: don't retry; a person checks the record.
+| MCP `outcome` | What to do |
+|---|---|
+| `done` | Report the confirmed change only for the application that ran. |
+| `running` | Poll `get_run`. |
+| `needs_review` | Wait for a decision. Don't start a second run. |
+| `not_sure_if_saved` | Don't retry. Have a person check the record. |
+| `did_not_run` | Fix the cause. Retry with the same `request_id` only if `safe_to_retry` is true. |
+
+Read `transaction_outcome` in the Flow report and `checked_how` for the level of the record check. A check below the required `minimum_readback` cannot establish a verified save. See [Run outcomes](https://docs.openadapt.ai/reference/outcomes/).
 
 ## What you may resolve
 

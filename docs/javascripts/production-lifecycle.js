@@ -26,7 +26,7 @@
 })(typeof globalThis === "undefined" ? this : globalThis, function factory() {
   "use strict";
 
-  const TARGET_REQUIREMENT = "No current verified Production admission.";
+  const TARGET_REQUIREMENT = "Not checked. This page needs JavaScript and network access.";
   const PRODUCT_REQUIREMENT =
     "Not currently Production across all seven targets.";
   const PROJECTION_URL = "/production-lifecycle.json";
@@ -508,7 +508,7 @@
     return manifestBytes !== null && (await sha256(manifestBytes)) === manifest.sha256;
   }
 
-  async function verifyPypiArtifacts(active, artifacts, fetchImpl, now) {
+  async function verifyPypiArtifacts(active, artifacts, fetchImpl, now, detail) {
     if (!artifacts.length) return true;
     const project = active.target.package_index_project;
     if (project !== PYPI_PROJECTS[active.targetId]) return false;
@@ -517,6 +517,7 @@
       `https://pypi.org/pypi/${encodeURIComponent(project)}/json`,
       now,
     );
+    noteVersion(detail, metadata, active.releaseVersion);
     if (
       !metadata ||
       !isObject(metadata.info) ||
@@ -610,7 +611,7 @@
     return checks.every(Boolean);
   }
 
-  async function verifyArtifactAuthorities(active, fetchImpl, now) {
+  async function verifyArtifactAuthorities(active, fetchImpl, now, detail) {
     const release = active.admission.release;
     const requiredKinds = active.target.required_artifact_kinds;
     const artifacts = release.kind === "private_deployment" ? [] : release.artifacts;
@@ -624,18 +625,18 @@
     const byAuthority = (authority) =>
       artifacts.filter((artifact) => artifact.authority === authority);
     const [pypi, github, managed] = await Promise.all([
-      verifyPypiArtifacts(active, byAuthority("pypi"), fetchImpl, now),
+      verifyPypiArtifacts(active, byAuthority("pypi"), fetchImpl, now, detail),
       verifyGithubArtifacts(active, byAuthority("github_release"), fetchImpl, now),
       verifyManagedArtifacts(byAuthority("managed_evidence"), fetchImpl, now),
     ]);
     return pypi && github && managed;
   }
 
-  async function verifyTargetAuthorities(active, fetchImpl, now) {
+  async function verifyTargetAuthorities(active, fetchImpl, now, detail) {
     try {
       const [evidence, artifacts] = await Promise.all([
         verifyEvidenceAuthority(active, fetchImpl, now),
-        verifyArtifactAuthorities(active, fetchImpl, now),
+        verifyArtifactAuthorities(active, fetchImpl, now, detail),
       ]);
       return evidence && artifacts;
     } catch (_error) {
@@ -871,7 +872,7 @@
     return object?.type === "commit" && object.sha === release.source_commit;
   }
 
-  async function verifyV2Artifacts(active, fetchImpl, now) {
+  async function verifyV2Artifacts(active, fetchImpl, now, detail) {
     const { release, admission } = active;
     const staging = admission.publication_staging;
     const artifacts = release.artifacts;
@@ -886,6 +887,7 @@
       fetchJson(fetchImpl, `https://pypi.org/pypi/${encodeURIComponent(PYPI_PROJECTS[active.targetId])}/json`, now),
       verifyV2Tag(active, fetchImpl, now),
     ]);
+    noteVersion(detail, pypi, release.version);
     if (!tag || !metadata || String(metadata.id) !== staging.draft_release_id || metadata.tag_name !== release.tag ||
       metadata.draft !== false || metadata.prerelease !== false || !Array.isArray(metadata.assets) ||
       metadata.author?.login !== staging.release_author_login || !pypi || pypi.info?.version !== release.version ||
@@ -924,12 +926,15 @@
     return checks.every(Boolean);
   }
 
-  async function loadV2Verification(fetchImpl, now, projection) {
+  async function loadV2Verification(fetchImpl, now, projection, detail) {
     const [document, head] = await Promise.all([
       fetchJson(fetchImpl, VERIFICATIONS_URL, now),
       fetchJson(fetchImpl, `${CANONICAL_API}/git/ref/heads/main`, now),
     ]);
     const commit = head?.object?.sha;
+    if (document?.source_commit && document.source_commit !== projection.source.source_commit) {
+      detail.issue = "stale";
+    }
     if (!hasExactKeys(document, ["schema_version", "source_commit", "records"]) ||
       document.schema_version !== "openadapt.public-production-lifecycle-verifications/v1" ||
       document.source_commit !== projection.source.source_commit || !Array.isArray(document.records) || !HEX40.test(commit)) return null;
@@ -942,15 +947,26 @@
     return { records, registry, commit };
   }
 
-  async function verifyTargetV2(active, verification, liveAdmissions, fetchImpl, now) {
+  async function verifyTargetV2(active, verification, liveAdmissions, fetchImpl, now, detail) {
     try {
       const record = verification?.records.get(active.targetId);
-      if (!record) return false;
+      if (!verification) return false;
+      if (!record) {
+        detail.issue ??= "missing";
+        return false;
+      }
+      const receipt = record.verification_receipt;
+      if (receipt?.admission_id_sha256 !== active.admission.admission_id_sha256) {
+        detail.issue = "stale";
+        return false;
+      }
+      if (parseTimestamp(receipt.verified_at) !== null) detail.evidenceDate = receipt.verified_at;
       const evidenceKeys = await verifyV2Receipt(active, record, liveAdmissions, fetchImpl, now);
       if (!evidenceKeys) return false;
       const [state, artifacts] = await Promise.all([
-        currentV2State(record, fetchImpl, now, verification, evidenceKeys), verifyV2Artifacts(active, fetchImpl, now),
+        currentV2State(record, fetchImpl, now, verification, evidenceKeys), verifyV2Artifacts(active, fetchImpl, now, detail),
       ]);
+      if (!state) detail.issue ??= "trust";
       return state && artifacts;
     } catch (_error) { return false; }
   }
@@ -959,24 +975,86 @@
     return Object.keys(PYPI_PROJECTS).every((targetId) => activeTargets.has(targetId));
   }
 
-  async function load(fetchImpl, now = Date.now()) {
+  // Diagnostics belong to one refresh. Only verified results can add a
+  // target to activeTargets, never the dates or labels shown alongside it.
+  const reasons = {
+    missing: "Missing evidence. No matching verification record is available.",
+    network: "Network check unavailable. Retry when the evidence services are reachable.",
+    stale: "Stale evidence. The published files do not match the current ledger.",
+    trust: "Trust check failed. Authority, key or revocation evidence is invalid or out of date.",
+    expired: "Admission expired. A new admission is required.",
+    revoked: "Admission revoked. Earlier releases cannot take its place.",
+    future: "Admission is not yet in effect.",
+    incompatible: "Incompatible release. The current PyPI version differs from the recorded release.",
+    deployment: "Deployment unverified. Package checks cannot confirm a running deployment.",
+    invalid: "Verification failed. The evidence did not pass all integrity and release checks.",
+  };
+
+  function noteVersion(detail, metadata, expected) {
+    const version = metadata?.info?.version;
+    if (detail && VERSION.test(version) && version !== expected) {
+      detail.issue = "incompatible";
+      detail.published = version;
+    }
+  }
+
+  function trackRequests(fetchImpl, detail) {
+    return async (url, options) => {
+      try {
+        const response = await fetchImpl(url, {
+          ...options,
+          signal: globalThis.AbortSignal?.timeout?.(15000),
+        });
+        if (!response.ok) detail.unavailable = response.status === 404 ? "missing" : "network";
+        return response;
+      } catch (error) {
+        detail.unavailable = "network";
+        throw error;
+      }
+    };
+  }
+
+  function describe(target, now) {
+    const admission = target.latest_admission;
+    const release = admission?.release;
+    const expires = parseTimestamp(admission?.expires_at);
+    const info = {
+      release: release?.version || release?.deployment_id || release?.deployment_release_id,
+      issued: admission?.issued_at,
+    };
+    if (!admission) info.issue = "missing";
+    else if (admission.revoked_at) info.issue = "revoked";
+    else if (expires !== null && expires <= now) info.issue = "expired";
+    else if (parseTimestamp(admission.issued_at) > now) info.issue = "future";
+    else if (release?.kind === "deployment") info.issue = "deployment";
+    return info;
+  }
+
+  async function load(request, now = Date.now(), report = {}) {
+    const fetchImpl = trackRequests(request, report);
+    const details = new Map();
+    report.details = details;
     try {
-      const projectionRequestUrl = cacheBustedUrl(PROJECTION_URL, now);
-      const admissionsRequestUrl = cacheBustedUrl(ADMISSIONS_URL, now);
       const [projectionResponse, admissionsResponse] = await Promise.all([
-        fetchImpl(projectionRequestUrl, {
-          cache: "no-store",
-          credentials: "same-origin",
+        fetchImpl(cacheBustedUrl(PROJECTION_URL, now), {
+          cache: "no-store", credentials: "same-origin",
         }),
-        fetchImpl(admissionsRequestUrl, { cache: "no-store", credentials: "omit" }),
+        fetchImpl(cacheBustedUrl(ADMISSIONS_URL, now), {
+          cache: "no-store", credentials: "omit",
+        }).catch(() => null),
       ]);
-      if (!projectionResponse.ok || !admissionsResponse.ok) return null;
+      if (!projectionResponse.ok) return null;
       const projection = await projectionResponse.json();
       const targets = validateProjection(projection);
       if (!targets) return null;
+      for (const [id, target] of targets) details.set(id, describe(target, now));
+      if (!admissionsResponse?.ok) return null;
       const admissionsBytes = await admissionsResponse.arrayBuffer();
       const expectedDigest = projection.source.files.admissions.sha256;
-      if ((await sha256(admissionsBytes)) !== expectedDigest) return null;
+      if ((await sha256(admissionsBytes)) !== expectedDigest) {
+        report.issue = "stale";
+        return null;
+      }
       const liveAdmissions = JSON.parse(new TextDecoder().decode(admissionsBytes));
       let policy = null;
       if (liveAdmissions.policy_sha256 !== projection.source.files.policy.sha256) {
@@ -1007,16 +1085,27 @@
         if (active) candidates.set(targetId, active);
       }
 
+      const shared = {};
       const verification = [...candidates.values()].some((active) => active.untilRevoked)
-        ? await loadV2Verification(fetchImpl, now, projection).catch(() => null) : null;
+        ? await loadV2Verification(trackRequests(request, shared), now, projection, shared).catch(() => null)
+        : null;
       const authorityChecks = await Promise.all(
-        [...candidates.entries()].map(async ([targetId, active]) => [
-          targetId,
-          active,
-          active.untilRevoked === true
-            ? await verifyTargetV2(active, verification, liveAdmissions, fetchImpl, now)
-            : await verifyTargetAuthorities(active, fetchImpl, now),
-        ]),
+        [...candidates.entries()].map(async ([targetId, active]) => {
+          const detail = details.get(targetId);
+          const fetchTarget = trackRequests(request, detail);
+          if (active.untilRevoked) Object.assign(detail, shared);
+          const verified = active.untilRevoked === true
+            ? await verifyTargetV2(active, verification, liveAdmissions, fetchTarget, now, detail)
+            : await verifyTargetAuthorities(active, fetchTarget, now, detail);
+          if (verified === true) {
+            detail.checked = new Date(now).toISOString();
+            if (active.untilRevoked) {
+              const ref = active.admission.production_acceptance_summary_reference;
+              detail.summaryUrl = [CANONICAL_RAW, ref.registry_source_commit, ref.object_path].join("/");
+            }
+          }
+          return [targetId, active, verified];
+        }),
       );
       const activeTargets = new Map(
         authorityChecks
@@ -1025,6 +1114,7 @@
       );
       return Object.freeze({
         activeTargets,
+        details,
         defaultInstallVerified: verifyDefaultInstallAuthority(activeTargets),
       });
     } catch (_error) {
@@ -1032,26 +1122,46 @@
     }
   }
 
-  function renderTarget(element, active) {
+  function renderTarget(element, active, detail, failure) {
     element.textContent = "";
-    if (!active) {
+    if (!active && !detail && !failure) {
       element.textContent = TARGET_REQUIREMENT;
       return;
     }
-    element.append("Production: ", active.releaseLabel, ". ");
-    if (!isHttpsUrl(active.summaryUrl)) return;
-    const link = element.ownerDocument.createElement("a");
-    link.href = active.summaryUrl;
-    link.rel = "noopener noreferrer";
-    link.textContent = "acceptance evidence";
-    element.append(link);
+    if (active) {
+      element.append("Production: ", active.releaseLabel, ". ");
+      const url = active.summaryUrl || detail?.summaryUrl;
+      if (isHttpsUrl(url)) {
+        const link = element.ownerDocument.createElement("a");
+        link.href = url;
+        link.rel = "noopener noreferrer";
+        link.textContent = "Acceptance evidence";
+        element.append(link);
+      }
+    } else {
+      const reason = failure || detail?.unavailable || detail?.issue || "invalid";
+      element.textContent = reasons[reason];
+    }
+    if (!detail) return;
+    const lines = [];
+    if (!active && detail.release) lines.push("Recorded release · " + detail.release);
+    if (detail.published) lines.push("PyPI · " + detail.published);
+    if (detail.issued) lines.push("Admission issued · " + detail.issued);
+    if (detail.evidenceDate) lines.push("Evidence dated · " + detail.evidenceDate);
+    lines.push("Last successful check here · " + (detail.checked || "none this visit"));
+    for (const line of lines) {
+      const meta = element.ownerDocument.createElement("small");
+      meta.textContent = line;
+      element.append(meta);
+    }
   }
 
   function render(document, state) {
     const active =
       state?.activeTargets instanceof Map ? state.activeTargets : new Map();
     for (const element of document.querySelectorAll("[data-openadapt-production-target]")) {
-      renderTarget(element, active.get(element.dataset.openadaptProductionTarget));
+      const id = element.dataset.openadaptProductionTarget;
+      renderTarget(element, active.get(id), state?.details?.get(id), state?.failure);
     }
     const productIsProduction =
       state?.defaultInstallVerified === true &&
@@ -1092,7 +1202,14 @@
       refreshGeneration += 1;
       return false;
     }
-    return refreshWithLoader(document, () => load(fetchImpl, now));
+    for (const element of document.querySelectorAll("[data-openadapt-production-target]")) {
+      element.textContent = "Checking release evidence…";
+    }
+    const report = {};
+    return refreshWithLoader(document, async () => (await load(fetchImpl, now, report)) || {
+      details: report.details,
+      failure: report.unavailable || report.issue || "invalid",
+    });
   }
 
   return Object.freeze({

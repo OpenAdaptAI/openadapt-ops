@@ -9,8 +9,7 @@
     mkdocs.yml `extra.analytics_hosts`, or when navigator.webdriver is true
     (partials/integrations/analytics/openadapt-gate.html, shared with PostHog).
   - Do-Not-Track: when the browser sends it, nothing loads. No gtag.js request
-    and no `config` command, so no _ga cookies. Same check as PostHog in
-    overrides/main.html.
+    and no `config` command, so no _ga cookies. The shared gate checks this for both trackers.
   - Google signals and ad personalization signals are off on every `config`
     command, as the OpenAdapt privacy policy says.
   - Search sends only the query length, never the query text (ANALYTICS.md).
@@ -25,13 +24,6 @@
   function __md_analytics() {
     // Production hostnames only, and never under automation.
     {% include "partials/integrations/analytics/openadapt-gate.html" %}
-
-    // Check each signal on its own: a browser can expose more than one, and
-    // one that reads "0" or "unspecified" must not hide another that reads "1".
-    var signals = [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack];
-    for (var i = 0; i < signals.length; i++) {
-      if (signals[i] == "1" || signals[i] == "yes") { return; }
-    }
 
     var settings = {
       allow_google_signals: false,

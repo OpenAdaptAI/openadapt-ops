@@ -8,15 +8,13 @@ first_write_admission: qualification_required
 
 # Automate your first workflow
 
-In this tutorial you record a short task in your own web application, compile
-it into a workflow program, read what it compiled into, and replay it. You'll
-use a task that only reads data, so nothing you do here can change a record.
-Workflows that save data need a record check and qualification first; the
-last section points to those guides.
+Record a read-only task, inspect the steps and replay it in a test app.
+Choose a task that makes no changes. A workflow that saves data needs
+record checks and qualification before production use.
 
 You need:
 
-- Python 3.11 or 3.12 (`uvx --python 3.12` manages this for you).
+- [A supported Python version](../reference/compatibility.md), such as 3.12.
 - A test or staging copy of a web application you can sign in to.
 - A short task in it that doesn't save anything, such as opening a test
   record and viewing one field.
@@ -90,19 +88,16 @@ has a few warnings and informational notes.
 
 ## 5. Replay it
 
+!!! warning "Replay performs every recorded action without asking"
+    Use a read-only task on a test copy. Exit code 0 means the steps
+    finished. Replay doesn't check what the application saved.
+
 ```bash
 openadapt flow replay bundle --url https://staging.your-app.example --run-dir run
 ```
 
-`replay` drives the real app at `--url` and performs every recorded step. It
-doesn't ask first and it isn't a dry run, which is why this tutorial uses a
-task that only reads. Point it at a test copy, never at production data.
-
-When it finishes, it prints a summary and writes `run/REPORT.md` and
-`run/report.json`. A replay ends `COMPLETED_UNVERIFIED`: the steps finished,
-but nothing read a saved record back, because `replay` doesn't check saves.
-Exit code 0 from `replay` only means the steps finished; it does not confirm
-that anything persisted.
+Read the summary in `run/REPORT.md` or `run/report.json`. Expect
+`COMPLETED_UNVERIFIED` for this replay.
 
 If a screen has changed since you recorded, the step tries other ways to find
 its target, logs a proposed repair, and stops if nothing matches. Run
@@ -124,3 +119,40 @@ normal and faulty cases in the environment where it will run. In order:
 1. [Add record checks](../how-to/record-checks.md).
 2. [Certify and qualify the workflow](../how-to/certify-and-qualify.md).
 3. [Run it in production](../how-to/run.md).
+
+## More examples
+
+### Inspect a program across interfaces
+
+The same kind of map connects steps to their inputs and checks. These
+captures use separate synthetic examples. Select a view to inspect it.
+
+=== "CLI export"
+
+    [![HTML output from Flow showing the loop and its steps](../assets/screenshots/program-workbench-cli.png){ loading=lazy }](../assets/screenshots/program-workbench-cli.png)
+
+    Follow one pass through the loop in the exported HTML.
+
+=== "Desktop"
+
+    [![Desktop qualification preview with a synthetic program graph](../assets/screenshots/program-workbench-desktop.png){ loading=lazy }](../assets/screenshots/program-workbench-desktop.png)
+
+    Inspect the graph before qualification. This development preview has no live trace.
+
+=== "Cloud"
+
+    [![Cloud Program map showing connected steps with generic labels](../assets/screenshots/program-workbench-cloud.png){ loading=lazy }](../assets/screenshots/program-workbench-cloud.png)
+
+    Follow the connections in the Cloud preview. This is a sample program map, separate from Prepare.
+
+### Watch an eligibility check
+
+This 12-second recording uses synthetic data in openIMIS 25.10. Compare
+the eligible policy, which passes the check, with the expired policy,
+which stops the run. This is a separate example of checked execution.
+
+<div class="oa-showcase" markdown>
+
+[Play openIMIS demo](../assets/showcase/demo.gif){ .md-button .oa-play }
+
+</div>

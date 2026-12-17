@@ -440,6 +440,7 @@ test("an expired latest admission does not retain Production", async () => {
   const fixture = makeFixture({ flow: [expired] });
   const state = await lifecycle.load(fetchFixture(fixture), NOW);
 
+  assert.equal(state.details.get("flow").issue, "expired");
   assert.ok(state.activeTargets instanceof Map);
   assert.equal(state.activeTargets.has("flow"), false);
   assert.equal(state.defaultInstallVerified, false);
@@ -451,6 +452,7 @@ test("a revoked latest admission never falls back to an older active release", a
   const fixture = makeFixture({ flow: [old, revoked] });
   const state = await lifecycle.load(fetchFixture(fixture), NOW);
 
+  assert.equal(state.details.get("flow").issue, "revoked");
   assert.ok(state.activeTargets instanceof Map);
   assert.equal(state.activeTargets.has("flow"), false);
 });
@@ -508,6 +510,7 @@ test("PyPI drift and yanks remove the affected target from Production", async ()
     fetchFixture(fixture, { pypiVersions: { "openadapt-flow": "1.2.4" } }),
     NOW,
   );
+  assert.equal(drifted.details.get("flow").issue, "incompatible");
   assert.equal(drifted.activeTargets.has("flow"), false);
   assert.equal(drifted.activeTargets.size, 6);
   assert.equal(drifted.defaultInstallVerified, false);
@@ -674,7 +677,7 @@ test("an inactive target uses the exact neutral lifecycle term", () => {
 test("the ecosystem page uses the runtime target fallback label", () => {
   assert.equal(
     lifecycle.TARGET_REQUIREMENT,
-    "No current verified Production admission.",
+    "Not checked. This page needs JavaScript and network access.",
   );
   assert.equal(
     lifecycle.PRODUCT_REQUIREMENT,
@@ -1079,6 +1082,7 @@ test("V2 packages require verified records and live authority/artifact checks, i
   assert.equal(state.activeTargets.has("cloud"), false);
   fixture.document.records = fixture.document.records.filter((record) => record.target !== "flow"); fixture.refresh();
   const missing = await lifecycle.load(fixture.fetch, AFTER_ISSUE);
+  assert.equal(missing.details.get("flow").issue, "missing");
   assert.equal(missing.activeTargets.has("flow"), false);
   assert.equal(missing.defaultInstallVerified, false);
 });
@@ -1176,4 +1180,36 @@ test("the current signer check includes keys used only by dependent evidence", a
   const fixture = makeVerifiedV2Fixture({ evidenceKeyRevokedAt: "2026-09-02T19:30:00Z" });
   assert.equal((await lifecycle.load(fixture.fetch, Date.parse("2026-09-02T19:15:00Z"))).activeTargets.has("flow"), true);
   assert.equal((await lifecycle.load(fixture.fetch, AFTER_ISSUE)).activeTargets.has("flow"), false);
+});
+
+test("stale projections, network errors and missing evidence have distinct messages", async () => {
+  const fixture = makeFixture();
+  const target = {
+    dataset: { openadaptProductionTarget: "flow" },
+    ownerDocument: { createElement() { return {}; } },
+    append(item) { this.textContent += item.textContent; },
+  };
+  const page = {
+    querySelectorAll(selector) {
+      return selector === "[data-openadapt-production-target]" ? [target] : [];
+    },
+  };
+  await lifecycle.refresh(page, fetchFixture(fixture, {bytes: Buffer.from("stale")}), NOW);
+  assert.match(target.textContent, /^Stale evidence/);
+  assert.match(target.textContent, /Recorded release · 1.2.3/);
+  await lifecycle.refresh(page, async () => { throw new Error("offline"); }, NOW);
+  assert.match(target.textContent, /^Network check unavailable/);
+  await lifecycle.refresh(page, async () => ({ok: false, status: 404}), NOW);
+  assert.match(target.textContent, /^Missing evidence/);
+});
+
+test("only live verification supplies a check date and matching V2 evidence URL", async () => {
+  const fixture = makeVerifiedV2Fixture();
+  const state = await lifecycle.load(fixture.fetch, AFTER_ISSUE);
+  const info = state.details.get("flow");
+  assert.equal(info.checked, new Date(AFTER_ISSUE).toISOString());
+  const ref = state.activeTargets.get("flow").admission.production_acceptance_summary_reference;
+  assert.ok(info.summaryUrl.endsWith(ref.registry_source_commit + "/" + ref.object_path));
+  assert.equal(state.details.get("cloud").checked, undefined);
+  assert.equal(state.details.get("cloud").issue, "deployment");
 });

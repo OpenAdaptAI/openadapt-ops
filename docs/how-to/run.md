@@ -6,11 +6,12 @@ description: >-
 
 # Run a workflow
 
-`openadapt flow replay` performs every step against the app you point it at,
-including saves. It never checks the record and ends `COMPLETED_UNVERIFIED` at
-best. `openadapt flow run` is the governed path. Before the first step it checks the program against its
-policy and, under the Standard and Regulated profiles, its seal and
-production admission. It refuses to start when a check fails.
+Use `openadapt flow run` for checked work. It checks the policy before
+starting and requires production admission for Standard and Regulated.
+
+`openadapt flow replay` performs the steps, including saves, without
+checking the record. Use it only on test data. Its best result is
+`COMPLETED_UNVERIFIED`.
 
 ## 1. Write a deployment file
 
@@ -36,6 +37,12 @@ secret values in the file; it takes environment variable names.
 Flags can make a profile stricter but never weaker. Select the profile with
 `--profile` or `runtime.profile` in the deployment file.
 
+Request the signed admission for this exact bundle, runtime and environment
+from the qualification authority trusted by your deployment. Provide the
+[qualification results](certify-and-qualify.md#admission) and bundle digest.
+Replace `/secure/admission.json` with the file it issues. A local test key
+cannot authorize a production run.
+
 ```bash
 openadapt flow certify bundle --config deploy.yaml
 openadapt flow run bundle --profile standard --config deploy.yaml \
@@ -58,7 +65,7 @@ happens once per workflow before production runs.
 `runtime.approval_mode` names another mode, under every profile. The MCP
 server passes the mode its operator set with `serve --approval-mode`; callers
 can't change it. Runs that OpenAdapt Cloud dispatches pass `not_gated`
-explicitly, and their reports say so. A run that waits longer than
+explicitly. [Prepare](../cloud/prepare-queue.md) separately holds staged actions for team review. A run that waits longer than
 `--approval-wait` (default 900 seconds, at most 14,400) stops before the
 save; `resume` can still use an answer given later.
 
@@ -79,8 +86,8 @@ openadapt flow item-approval approve RUN_DIR --request-id ID \
 `wrong_record`, or `screen_problem`. `--unauthenticated` records the answer
 without a name; to name the approver instead, pass their OpenAdapt Cloud user
 id with `--approver-id` and how they signed in with `--auth-method cloud_aal2`
-or `cloud_aal1`. OpenAdapt Desktop shows the same request as a form
-in its next build; see [Install the desktop app](desktop.md#approving-saves).
+or `cloud_aal1`. In [OpenAdapt Desktop](desktop.md#approving-saves), review the
+filled form in **Watch Run** and approve or decline the save.
 
 ### Let an agent or system answer
 

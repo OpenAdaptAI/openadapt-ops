@@ -4,11 +4,10 @@ description: >-
   notification, and the opt-in execution.halted webhook.
 ---
 
-# Get told when a run stops
+# Get alerts when a run stops
 
-When a run in your Cloud organization stops, Cloud can tell you in three ways.
-None of them names the workflow, the step, the reason, or the record. Each
-links back into the signed-in dashboard, where the details are.
+Open the alert and sign in to Cloud to see what stopped. The message
+omits the workflow, step, reason and record.
 
 | Channel | Who gets it | Turn it on or off |
 |---|---|---|

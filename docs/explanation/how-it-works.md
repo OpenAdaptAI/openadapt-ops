@@ -6,11 +6,10 @@ description: >-
 
 # How OpenAdapt works
 
-OpenAdapt is a compiler and a runtime for data-entry work in applications
-that have no usable API. A person or an agent shows OpenAdapt the task one or
-more times. OpenAdapt compiles what it saw into a program. The program runs the
-same steps every time, checks each one, and stops when it can't confirm the
-next step is safe.
+OpenAdapt checks what an agent does in an app. It can mask private inputs
+locally, hold a submission for approval and reopen the record to check the
+saved values. [Wrap an agent](../how-to/wrap.md) for a task, or
+[record a workflow](../how-to/record.md) to repeat it with new inputs.
 
 <figure class="oa-diagram-frame">
 <svg viewBox="0 0 980 280" role="img" aria-labelledby="oa-how-title oa-how-desc">
@@ -29,7 +28,7 @@ next step is safe.
   </defs>
 
   <!-- Stage 1 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow record" data-input="A test application and a demonstration" data-outcome="Inspect the captured actions and identify inputs that vary." data-guide="../../how-to/record/">
     <rect x="12" y="34" width="128" height="92" rx="10" class="oa-svg-panel"/>
     <text x="24" y="58" font-size="10" class="oa-svg-accent">DEMONSTRATE</text>
     <text x="24" y="78" font-size="13.5" class="oa-svg-title">Show task</text>
@@ -39,19 +38,19 @@ next step is safe.
   <path d="M140,80 L164,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 2 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow compile" data-input="A recording and reviewed parameters" data-outcome="Build a bundle with the steps to repeat." data-guide="../../tutorials/first-workflow/">
     <rect x="170" y="34" width="118" height="92" rx="10" class="oa-svg-panel"/>
     <text x="182" y="58" font-size="10" class="oa-svg-accent">BUILD</text>
     <text x="182" y="78" font-size="13.5" class="oa-svg-title">Compile</text>
-    <text x="182" y="98" font-size="11" class="oa-svg-muted">Workflow IR</text>
+    <text x="182" y="98" font-size="11" class="oa-svg-muted">Steps &amp; inputs</text>
     <text x="182" y="114" font-size="11" class="oa-svg-muted">+ checks</text>
   </g>
   <path d="M288,80 L312,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 3 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow certify" data-input="A bundle and policy" data-outcome="Find missing checks before testing the workflow." data-guide="../../how-to/certify-and-qualify/">
     <rect x="318" y="34" width="126" height="92" rx="10" class="oa-svg-panel"/>
-    <text x="330" y="58" font-size="10" class="oa-svg-accent">GATE 1</text>
+    <text x="330" y="58" font-size="10" class="oa-svg-accent">POLICY</text>
     <text x="330" y="78" font-size="13.5" class="oa-svg-title">Certify</text>
     <text x="330" y="98" font-size="11" class="oa-svg-muted">Policy rules</text>
     <text x="330" y="114" font-size="11" class="oa-svg-muted">&amp; coverage</text>
@@ -59,9 +58,9 @@ next step is safe.
   <path d="M444,80 L468,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 4 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow qualify" data-input="The proposed checks and a resettable test environment" data-outcome="Run normal and fault cases to evaluate the checks." data-guide="../../how-to/certify-and-qualify/">
     <rect x="474" y="34" width="132" height="92" rx="10" class="oa-svg-panel"/>
-    <text x="486" y="58" font-size="10" class="oa-svg-accent">GATE 2</text>
+    <text x="486" y="58" font-size="10" class="oa-svg-accent">TRIALS</text>
     <text x="486" y="78" font-size="13.5" class="oa-svg-title">Qualify</text>
     <text x="486" y="98" font-size="11" class="oa-svg-muted">Normal + 5</text>
     <text x="486" y="114" font-size="11" class="oa-svg-muted">planted faults</text>
@@ -69,12 +68,12 @@ next step is safe.
   <path d="M606,80 L630,80" class="oa-svg-line-accent oa-svg-flow" marker-end="url(#how-arr)"/>
 
   <!-- Stage 5 -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow run bundle" data-input="A certified bundle, profile and exact admission" data-outcome="Apply the configured approval and record checks." data-guide="../../how-to/run/">
     <rect x="636" y="34" width="118" height="92" rx="10" class="oa-svg-panel-link"/>
     <circle cx="738" cy="50" r="4" class="oa-svg-gate-dot oa-svg-gate-dot--accent"/>
     <text x="648" y="58" font-size="10" class="oa-svg-accent">EXECUTE</text>
-    <text x="648" y="78" font-size="13.5" class="oa-svg-title">Admit &amp; run</text>
-    <text x="648" y="98" font-size="11" class="oa-svg-muted">0 model calls</text>
+    <text x="648" y="78" font-size="13.5" class="oa-svg-title">Run if approved</text>
+    <text x="648" y="98" font-size="11" class="oa-svg-muted">Healthy repeats</text>
     <text x="648" y="114" font-size="11" class="oa-svg-muted">Read-back check</text>
   </g>
 
@@ -84,7 +83,7 @@ next step is safe.
   <path d="M754,108 C768,108 764,226 792,226" class="oa-svg-line-stopped oa-svg-flow-slow" marker-end="url(#how-arr-s)"/>
 
   <!-- Outcome 1: VERIFIED -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt verify RUN_DIR" data-input="A signed receipt and trusted keys" data-outcome="Check who signed the report and which fields were confirmed." data-guide="../../reference/receipts/">
     <rect x="798" y="20" width="170" height="68" rx="10" class="oa-svg-panel-verified"/>
     <circle cx="952" cy="36" r="4" class="oa-svg-gate-dot oa-svg-gate-dot--verified"/>
     <text x="812" y="45" font-size="12" class="oa-svg-verified-txt">VERIFIED</text>
@@ -92,7 +91,7 @@ next step is safe.
   </g>
 
   <!-- Outcome 2: HALTED_BEFORE_EFFECT -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="Run-level transaction outcome" data-outcome="Confirm that all changes were absent or blocked before retrying." data-guide="../../reference/outcomes/">
     <rect x="798" y="106" width="170" height="72" rx="10" class="oa-svg-panel-stopped"/>
     <text x="812" y="131" font-size="10.5" class="oa-svg-stopped-txt">HALTED_BEFORE_EFFECT</text>
     <text x="812" y="150" font-size="11" class="oa-svg-muted">Stopped before save</text>
@@ -100,7 +99,7 @@ next step is safe.
   </g>
 
   <!-- Outcome 3: RECONCILIATION_REQUIRED -->
-  <g class="oa-svg-node">
+  <g class="oa-svg-node" data-command="openadapt flow explain RUN_DIR" data-input="The original request and application record" data-outcome="Reconcile possible saves with a person before retrying." data-guide="../../how-to/handle-a-halt/">
     <rect x="798" y="192" width="170" height="72" rx="10" class="oa-svg-panel-reconcile"/>
     <text x="812" y="216" font-size="9.5" class="oa-svg-reconcile-txt">RECONCILIATION_REQUIRED</text>
     <text x="812" y="235" font-size="11" class="oa-svg-muted">Save not confirmed</text>
@@ -112,7 +111,7 @@ next step is safe.
   <text x="415" y="182" font-size="11" class="oa-svg-muted">teach a guarded fix -> review -> re-qualify -> canary</text>
 </svg>
 <figcaption class="oa-diagram-caption">
-  <span><strong>Lifecycle:</strong> Compilation, certification, and qualification are separate gates before production execution.</span>
+  <span><strong>Before production</strong> build the program, check its policy and test it against both normal and faulty cases.</span>
   <span><a href="../verification/">How a save is checked &rarr;</a></span>
 </figcaption>
 </figure>
@@ -121,39 +120,20 @@ next step is safe.
 
 ## Compiled replay without a model loop
 
-A computer-use agent decides each click by sending screenshots to a model.
-OpenAdapt makes those decisions once, at compile time, from the
-demonstrations. At run time it replays the compiled steps. A healthy run makes
-zero model calls, so it costs nothing per step, does the same thing every
-time, and sends no screens anywhere.
-
-The compiled program is a file you can read. `openadapt flow visualize`
-draws each step, how it finds its target, and which checks guard it.
+A compiled workflow stores the steps, targets and checks in a bundle.
+Inspect them with `openadapt flow visualize`. A workflow that has passed its checks can run
+locally without sending each step to a model.
 
 ## Three checks around every save
 
-Each step that changes a record is guarded three ways:
+1. Match the identifier on screen to the record the task names.
+2. Review the proposed action and values when the approval policy asks.
+3. Check that the form closed without an error and the intended values
+   appear. Reopen the record when necessary. The report names the
+   [check method](verification.md) in `checked_how`.
 
-1. **Before acting**, a right-record check confirms the screen shows the
-   record the inputs name, for example the right patient.
-2. **The action** itself: the click or the typing, on a target found the
-   same way it was found in the demonstration.
-3. **After acting**, a record check confirms the target state on a graded
-   four-level ladder. When the app exposes an API, database view, FHIR
-   endpoint, or file export, OpenAdapt reads the system of record directly
-   (`system_of_record`). Otherwise it checks through a separate read-only
-   session (`separate_session`), an idempotent same-session reload or reopen
-   (`reopened`), or a bounded check on the settled screen (`same_screen`, for
-   in-place edits, non-idempotent flows, and closed apps without reload). Every
-   report and receipt stamps `checked_how` so you see how the change was
-   checked; `Standard` accepts any confirmed level at or above
-   `minimum_readback`, while `Regulated` requires at least `separate_session`
-   or `system_of_record`.
-
-If any check fails or can't tell, the run stops. When it stops before the
-save, nothing was written. When the save may have gone through but couldn't
-be confirmed, the run ends `RECONCILIATION_REQUIRED` and never retries on its
-own; a person checks the record.
+If a save may have gone through, the run stops for reconciliation.
+Check the record before anyone retries.
 
 ## From demonstration to production
 
@@ -163,9 +143,6 @@ own; a person checks the record.
 | Certified | The program meets a policy's rules, for example every save has a right-record check. |
 | Qualified | In a test copy of the real environment, the program saved correctly on the normal case and stopped on five deliberate faults. |
 | Admitted | A signed admission lets that exact program version run under the Standard or Regulated profile. |
-
-Compiling isn't certifying, and certifying isn't qualifying. Each stage is a
-separate gate, and the run report says which ones a run passed.
 
 ## When the screen changes
 
@@ -184,12 +161,10 @@ replaces the old one. See [Handle a halt](../how-to/handle-a-halt.md).
 
 ## What a run leaves behind
 
-Every run writes a report with each step, how its target was found, every
-check and its result, and the number of model calls. A `VERIFIED` run also
-writes a receipt that's safe to share: a signed, itemized record of what the
-run changed, how each change was checked, and who signed it. A run that
-OpenAdapt Cloud Execute tracked can also carry Cloud's countersignature.
-Anyone can check a receipt offline. See [Files and evidence](../reference/artifacts.md).
+Flow records the steps, checks, outcome and model calls in the run report.
+The signed [receipt](../reference/receipts.md) lets you verify the signer
+and the reported result offline. Keep [private files](../reference/artifacts.md)
+on the runner.
 
 ## Where it runs
 
