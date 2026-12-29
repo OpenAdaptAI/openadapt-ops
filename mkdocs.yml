@@ -274,6 +274,7 @@ nav:
           - Install the desktop app: how-to/desktop.md
           - Chrome Co-Pilot extension: guides/chrome-copilot.md
           - openadapt-kernel: guides/openadapt-kernel.md
+          - Compare systems before a cutover: guides/parity.md
           - Deploy: how-to/deploy.md
           - Troubleshoot: how-to/troubleshoot.md
   - Cloud:

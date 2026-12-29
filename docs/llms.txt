@@ -20,6 +20,7 @@ The [public workflow ledger](https://docs.openadapt.ai/production-workflow-admis
 ## How-to guides
 - [Chrome Co-Pilot](https://docs.openadapt.ai/guides/chrome-copilot/) shows how to inspect and record a test form.
 - [Standalone kernel](https://docs.openadapt.ai/guides/openadapt-kernel/) prepares a draft and checks an existing signed receipt.
+- [Compare systems before a cutover](https://docs.openadapt.ai/guides/parity/) links work events into cases and compares old and new outputs. It requires a separate source installation.
 - [Wrap an agent](https://docs.openadapt.ai/how-to/wrap/) covers released JSON tasks with a runnable example.
 - [Run 0 preview](https://docs.openadapt.ai/how-to/run-0-preview/) requires a separate source installation.
 - [Prepare sign-off](https://docs.openadapt.ai/cloud/prepare-queue/) covers team review before submission.

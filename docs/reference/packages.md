@@ -23,6 +23,7 @@ File issues and pull requests there.
 | `openadapt-capture` | The desktop recorder | [`packages/capture`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/capture) | For recording desktop apps: `openadapt[capture]` |
 | `openadapt-privacy` | Scrubbing and redaction of identifiers in text and images | [`packages/privacy`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/privacy) | For scrubbing: `openadapt[privacy]` |
 | `openadapt-kernel` | Build and check form instructions from Chrome recordings | [`packages/kernel`](https://github.com/OpenAdaptAI/OpenAdapt/tree/openadapt-kernel-v0.2.0/packages/kernel) | For browser drafts, use the [standalone kernel](#standalone-kernel). |
+| `openadapt-parity` | Compare old and new system outputs before a cutover | [`packages/parity`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/parity) | For a system migration; follow the [cutover guide](../guides/parity.md) to install from source. |
 | `openadapt-desktop` | The OpenAdapt Desktop app | [`packages/desktop`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/desktop) | For the desktop app; installers at [openadapt.ai/download](https://openadapt.ai/download) |
 
 ## What the MIT license covers
